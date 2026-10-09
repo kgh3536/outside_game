@@ -4,9 +4,12 @@ using TMPro;
 
 public class RoomManager : MonoBehaviour
 {
+    // 배경 이미지
     public Image backgroundImage;
+    // 상태 텍스트
     public TMP_Text dialogueText;
 
+    // 배경 스프라이트
     public Sprite forestPath;
     public Sprite forestCrossroad;
     public Sprite forestLeft;
@@ -15,10 +18,12 @@ public class RoomManager : MonoBehaviour
     public Sprite oldCabin;
     public Sprite forestDoor;
 
+    // 선택 버튼
     public GameObject leftButton;
     public GameObject frontButton;
     public GameObject rightButton;
 
+    // 배경들
     public enum RoomType
     {
         ForestPath,
@@ -48,11 +53,11 @@ public class RoomManager : MonoBehaviour
                 break;
 
             case RoomType.ForestCrossroad:
-                currentRoom = RoomType.DeepForest;
+                currentRoom = RoomType.FoggyForest;
                 break;
 
             case RoomType.ForestLeft:
-                currentRoom = RoomType.ForestLeft;
+                currentRoom = RoomType.ForestDoor;
                 break;
 
             case RoomType.OldCabin:
@@ -123,7 +128,7 @@ public class RoomManager : MonoBehaviour
             case RoomType.DeepForest:
                 backgroundImage.sprite = deepForest;
                 dialogueText.text = "* 숲이 깊어진다.";
-                frontButton.SetActive(true);
+                frontButton.SetActive(false); // 아직 다음 장소를 정하지 못함.
                 break;
 
             case RoomType.OldCabin:
@@ -144,6 +149,11 @@ public class RoomManager : MonoBehaviour
                 leftButton.SetActive(false);
                 frontButton.SetActive(false);
                 rightButton.SetActive(false);
+                break;
+
+            case RoomType.CabinEntrance:
+                backgroundImage.sprite = oldCabin;
+                dialogueText.text = "* 오두막 입구 앞에 섰다.";
                 break;
         }
     }
