@@ -9,6 +9,9 @@ public class RoomManager : MonoBehaviour
     // 상태 텍스트
     public TMP_Text dialogueText;
 
+    // Dialogue System
+    public DialogueManager dialogueManager;
+
     // 배경 스프라이트
     public Sprite forestPath;
     public Sprite forestCrossroad;
@@ -22,6 +25,8 @@ public class RoomManager : MonoBehaviour
     public GameObject leftButton;
     public GameObject frontButton;
     public GameObject rightButton;
+
+    private bool foggyStoryCompleted = false;
 
     // 배경들
     public enum RoomType
@@ -66,6 +71,10 @@ public class RoomManager : MonoBehaviour
 
             case RoomType.ForestDoor:
                 currentRoom = RoomType.ForestDoor;
+                break;
+
+            case RoomType.FoggyForest:
+                currentRoom = RoomType.DeepForest;
                 break;
 
             default:
@@ -139,8 +148,31 @@ public class RoomManager : MonoBehaviour
 
             case RoomType.FoggyForest:
                 backgroundImage.sprite = foggyForest;
-                dialogueText.text = "* 안개가 짙어진다.";
-                frontButton.SetActive(true);
+                leftButton.SetActive(false);
+                frontButton.SetActive(false);
+                rightButton.SetActive(false);
+
+                if (!foggyStoryCompleted)
+                {
+                    string[] foggyDialogues =
+                    {
+                        "* 안개가 점점 짙어지고 있다.",
+                        "유나: 이상해... 아까부터 같은 곳을 걷고 있는 것 같아...",
+                        "유나: 분명 앞으로 걸어왔는데...",
+                        "* [터벅] [터벅]...",
+                        "* 뒤쪽에서 희미한 발소리가 들린다.",
+                        "유나: ... 누구 있어?"
+                    };
+
+                    dialogueManager.StartDialogue(
+                        foggyDialogues,
+                        () =>
+                        {
+                            // 모든 대사가 끝나면 앞으로 버튼 표시
+                            frontButton.SetActive(true);
+                        }
+                    );
+                }
                 break;
 
             case RoomType.ForestDoor:
