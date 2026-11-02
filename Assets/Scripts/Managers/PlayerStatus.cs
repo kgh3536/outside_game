@@ -13,6 +13,22 @@ public class PlayerStatus : MonoBehaviour
         UpdateHP();
     }
 
+    public void Heal(int amount)
+    {
+        // 음수 또는 0 회복 방지
+        if(amount <= 0)
+        {
+            return;
+        }
+
+        // 현재 HP 회복(최대 HP 초과 방지)
+        currentHP = Mathf.Min(currentHP + amount, maxHP);
+
+        // 화면의 HP 텍스트 갱신
+        UpdateHP();
+
+        Debug.Log("HP 회복! 현재 HP: " + currentHP);
+    }
     public void TakeDamage(int damage)
     {
         currentHP -= damage;
@@ -25,6 +41,11 @@ public class PlayerStatus : MonoBehaviour
         UpdateHP();
 
         Debug.Log("플레이어 HP : " + currentHP);
+    }
+
+    public void TestHeal()
+    {
+        Heal(30);
     }
     // Update is called once per frame
     void UpdateHP()

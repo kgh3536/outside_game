@@ -32,6 +32,13 @@ public class InventoryManager : MonoBehaviour
     {
         return items.Contains(itemName);
     }
+
+    public void TestAddHealItem()
+    {
+        AddItem("반창고");
+
+        Debug.Log("반창고를 얻었다.");
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

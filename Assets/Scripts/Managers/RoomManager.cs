@@ -21,6 +21,9 @@ public class RoomManager : MonoBehaviour
     // Inventory System
     public InventoryManager inventoryManager;
 
+    // Battle System
+    public BattleManager battleManager;
+
 
     // 배경 스프라이트
     public Sprite forestPath;
@@ -69,6 +72,12 @@ public class RoomManager : MonoBehaviour
 
     public void MoveForward()
     {
+        // 게임 오버 상태라면 정지
+        if (battleManager.isGameOver)
+        {
+            return;
+        }
+
         switch (currentRoom)
         {
             case RoomType.ForestPath:
@@ -118,6 +127,12 @@ public class RoomManager : MonoBehaviour
 
     public void MoveBack()
     {
+        // 게임 오버 상태라면 정지
+        if (battleManager.isGameOver)
+        {
+            return;
+        }
+
         switch (currentRoom)
         {
             case RoomType.ForestLeft:
@@ -166,7 +181,13 @@ public class RoomManager : MonoBehaviour
 
     public void MoveLeft()
     {
-        if(currentRoom != RoomType.ForestCrossroad)
+        // 게임 오버 상태라면 정지
+        if (battleManager.isGameOver)
+        {
+            return;
+        }
+
+        if (currentRoom != RoomType.ForestCrossroad)
         {
             return;
         }
@@ -177,13 +198,29 @@ public class RoomManager : MonoBehaviour
 
     public void MoveRight()
     {
-        if(currentRoom != RoomType.ForestCrossroad)
+        // 게임 오버 상태라면 정지
+        if (battleManager.isGameOver)
+        {
+            return;
+        }
+
+        if (currentRoom != RoomType.ForestCrossroad)
         {
             return;
         }
 
         currentRoom = RoomType.OldCabin;
         ShowRoom();
+    }
+
+    // 탐험 버튼 복구
+    public void RestoreExplorationButtons()
+    {
+        // 깊은 숲에서 전투가 끝났을 때
+        if (currentRoom == RoomType.DeepForest)
+        {
+            backButton.SetActive(true);
+        }
     }
 
     void ShowRoom()
@@ -380,14 +417,22 @@ public class RoomManager : MonoBehaviour
             break;
 
             case EncounterManager.EncounterType.Enemy:
+
+                // 전투 인카운터 발생시 돌아가기 비활성화
+                backButton.SetActive(false);
                 dialogueManager.StartDialogue(new string[]
                 {
                     "* 숲속에서 이상한 기척이 느껴진다.",
                     "* 어둠 속에서 누군가 모습을 드러냈다.",
                     "유나: 누구야...?",
                     "* 야생개 한 마리가 당신을 덮쳤다!"
-                });
-                break;
+                },
+                () =>
+                {
+                    battleManager.StartBattle();
+                }
+            );
+            break;
         }
     }
 
