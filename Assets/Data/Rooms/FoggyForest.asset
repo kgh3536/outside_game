@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 461e72259d23534419c3e3146787edc6, type: 3}
+  m_Name: FoggyForest
+  m_EditorClassIdentifier: Assembly-CSharp::RoomData
+  roomID: FoggyForest
+  background: {fileID: 21300000, guid: dfa80c9b6a185554c80dd564a7d47f5b, type: 3}
+  defaultDialogue: "* \uC9D9\uC740 \uC548\uAC1C\uAC00 \uC232\uC744 \uB4A4\uB36E\uACE0 \uC788\uB2E4."
+  choices:
+  - choiceText: "\uC55E\uC73C\uB85C"
+    targetRoom: {fileID: 11400000, guid: 30aa08c5cc92bba4cb7c685547c1299b, type: 2}
+  - choiceText: "\uB4A4\uB85C\uAC00\uAE30"
+    targetRoom: {fileID: 11400000, guid: 546e8fc170dd91e4eab11fb5d7ab4c0f, type: 2}

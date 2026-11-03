@@ -3,10 +3,15 @@ using TMPro;
 
 public class PlayerStatus : MonoBehaviour
 {
+    // HP 텍스트
     public TMP_Text hpText;
 
+    // 최대 HP
     public int maxHP = 100;
+    
+    // 현재 HP
     public int currentHP = 100;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

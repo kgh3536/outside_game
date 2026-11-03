@@ -1,0 +1,22 @@
+using UnityEngine;
+
+[CreateAssetMenu(
+    fileName = "NewRoom",
+    menuName = "OUTSIDE/Room Data"
+)]
+
+public class RoomData : ScriptableObject
+{
+    // 장소 정보
+    public string roomID;
+
+    // 배경
+    public Sprite background;
+
+    // 기본 대사
+    [TextArea(2, 5)]
+    public string defaultDialogue;
+
+    // 이동 선택지
+    public RoomChoice[] choices;
+}

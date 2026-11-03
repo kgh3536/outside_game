@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 461e72259d23534419c3e3146787edc6, type: 3}
+  m_Name: ForestCrossroad
+  m_EditorClassIdentifier: Assembly-CSharp::RoomData
+  roomID: ForestCrossroad
+  background: {fileID: -5226731463618487223, guid: 14485b4b4a23c694080f1c2ed53ef2f8, type: 3}
+  defaultDialogue: "* \uC138 \uAC08\uB798 \uAE38\uC774 \uB098\uD0C0\uB0AC\uB2E4."
+  choices:
+  - choiceText: "\uC67C\uCABD\uC73C\uB85C"
+    targetRoom: {fileID: 11400000, guid: 5b67771a4e98fe84682fc28ff74b5c97, type: 2}
+  - choiceText: "\uC55E\uC73C\uB85C"
+    targetRoom: {fileID: 11400000, guid: 1d97c01142ba93c4eaa17c70040a6e4d, type: 2}
+  - choiceText: "\uC624\uB978\uCABD\uC73C\uB85C"
+    targetRoom: {fileID: 11400000, guid: 53d8238c7b2b93c43b9183df78734522, type: 2}
