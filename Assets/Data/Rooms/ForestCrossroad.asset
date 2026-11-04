@@ -16,9 +16,9 @@ MonoBehaviour:
   background: {fileID: -5226731463618487223, guid: 14485b4b4a23c694080f1c2ed53ef2f8, type: 3}
   defaultDialogue: "* \uC138 \uAC08\uB798 \uAE38\uC774 \uB098\uD0C0\uB0AC\uB2E4."
   choices:
-  - choiceText: "\uC67C\uCABD\uC73C\uB85C"
+  - choiceText: "\uC67C\uCABD"
     targetRoom: {fileID: 11400000, guid: 5b67771a4e98fe84682fc28ff74b5c97, type: 2}
   - choiceText: "\uC55E\uC73C\uB85C"
     targetRoom: {fileID: 11400000, guid: 1d97c01142ba93c4eaa17c70040a6e4d, type: 2}
-  - choiceText: "\uC624\uB978\uCABD\uC73C\uB85C"
+  - choiceText: "\uC624\uB978\uCABD"
     targetRoom: {fileID: 11400000, guid: 53d8238c7b2b93c43b9183df78734522, type: 2}

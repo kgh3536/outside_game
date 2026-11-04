@@ -17,4 +17,6 @@ MonoBehaviour:
   defaultDialogue: "* \uC5B4\uB450\uC6B4 \uC232\uAE38\uC774 \uC774\uC5B4\uC9C4\uB2E4."
   choices:
   - choiceText: "\uC55E\uC73C\uB85C"
+    targetRoom: {fileID: 11400000, guid: 31bc21a54eb3f974aa6a03a94356433c, type: 2}
+  - choiceText: "\uB4A4\uB85C\uAC00\uAE30"
     targetRoom: {fileID: 11400000, guid: 546e8fc170dd91e4eab11fb5d7ab4c0f, type: 2}

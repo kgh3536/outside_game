@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoomData
   roomID: CabinEntrance
   background: {fileID: 21300000, guid: bbd0eb795869dc340aa44dc2dbd7488a, type: 3}
-  defaultDialogue: "* \uC624\uB450\uB9C9 \uC785\uAD6C\uC5D0 \uC218\uC0C1\uD55C \uD754\uC801\uC774 \uB0A8\uC544\uC788\uB2E4."
+  defaultDialogue: "* \uC624\uB450\uB9C9 \uC785\uAD6C\uC5D0 \uB3C4\uCC29\uD588\uB2E4."
   choices:
   - choiceText: "\uB4A4\uB85C\uAC00\uAE30"
     targetRoom: {fileID: 11400000, guid: 53d8238c7b2b93c43b9183df78734522, type: 2}

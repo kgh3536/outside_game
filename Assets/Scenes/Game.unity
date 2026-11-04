@@ -1925,6 +1925,15 @@ MonoBehaviour:
   inventoryManager: {fileID: 1833431491}
   battleManager: {fileID: 1345448710}
   currentRoomData: {fileID: 11400000, guid: 1e7f68e008ed3fa47b7c010da74f02c0, type: 2}
+  allRooms:
+  - {fileID: 11400000, guid: 1e7f68e008ed3fa47b7c010da74f02c0, type: 2}
+  - {fileID: 11400000, guid: 546e8fc170dd91e4eab11fb5d7ab4c0f, type: 2}
+  - {fileID: 11400000, guid: 5b67771a4e98fe84682fc28ff74b5c97, type: 2}
+  - {fileID: 11400000, guid: 31bc21a54eb3f974aa6a03a94356433c, type: 2}
+  - {fileID: 11400000, guid: 1d97c01142ba93c4eaa17c70040a6e4d, type: 2}
+  - {fileID: 11400000, guid: 30aa08c5cc92bba4cb7c685547c1299b, type: 2}
+  - {fileID: 11400000, guid: 53d8238c7b2b93c43b9183df78734522, type: 2}
+  - {fileID: 11400000, guid: 5bdca7eeea5034b4fad732ae62ff77ee, type: 2}
   forestPathData: {fileID: 11400000, guid: 1e7f68e008ed3fa47b7c010da74f02c0, type: 2}
   forestCrossroadData: {fileID: 11400000, guid: 546e8fc170dd91e4eab11fb5d7ab4c0f, type: 2}
   forestPath: {fileID: -1343518637512107228, guid: e1a7d19045ff19b4395c56e30a0c596b, type: 3}

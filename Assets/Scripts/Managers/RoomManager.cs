@@ -34,16 +34,6 @@ public class RoomManager : MonoBehaviour
     public RoomData forestPathData;
     public RoomData forestCrossroadData;
 
-
-    // 배경 스프라이트
-    public Sprite forestPath;
-    public Sprite forestCrossroad;
-    public Sprite forestLeft;
-    public Sprite deepForest;
-    public Sprite foggyForest;
-    public Sprite oldCabin;
-    public Sprite forestDoor;
-
     // 선택 버튼
     public GameObject leftButton;
     public GameObject frontButton;
@@ -69,6 +59,12 @@ public class RoomManager : MonoBehaviour
     public bool crossroadClueEventCompleted = false;
 
     private bool crossroadClueEventPlaying = false;
+
+    // 마지막으로 인카운터를 검사한 장소
+    private RoomType lastEncounterRoom;
+
+    // 이전 장소 기록 여부
+    private bool hasEncounterRoom = false;
 
     private void ApplyRoomBackground(RoomData roomData)
     {
@@ -110,8 +106,22 @@ public class RoomManager : MonoBehaviour
 
             if(choice.choiceText == choiceText)
             {
+                Debug.Log(
+                    "[이동 목적지] " +
+                    (choice.targetRoom != null
+                        ? choice.targetRoom.name
+                        : "None")
+                );
+
                 return choice.targetRoom;
             }
+
+            Debug.Log(
+                "[뒤로가기 검사] 현재 RoomType: " + currentRoom +
+                " / 현재 RoomData: " +
+                (currentRoomData != null ? currentRoomData.name : "None") +
+                " / 선택한 방향: " + choiceText
+            );
         }
 
         return null;
@@ -190,6 +200,7 @@ public class RoomManager : MonoBehaviour
                 room.roomID,
                 true,
                 out RoomType parsedType)
+            && System.Enum.IsDefined(typeof(RoomType), parsedType)
             && parsedType == roomType)
             {
                 return room;
@@ -197,6 +208,95 @@ public class RoomManager : MonoBehaviour
         }
 
         return null;
+    }
+
+    private void ShowChoicesFromData()
+    {
+        if(currentRoomData == null)
+        {
+            Debug.LogWarning("현재 RoomData가 없습니다.");
+            return;
+        }
+
+        // 일단 모든 방향 버튼 숨기기
+        leftButton.SetActive(false);
+        frontButton.SetActive(false);
+        rightButton.SetActive(false);
+        backButton.SetActive(false);
+        
+        if(currentRoomData.choices == null)
+        {
+            return;
+        }
+
+        // RoomData에 등록된 선택지만 표시
+        foreach(RoomChoice choice in currentRoomData.choices)
+        {
+            if(choice == null || choice.targetRoom == null)
+            {
+                continue;
+            }
+
+            switch (choice.choiceText)
+            {
+                case "왼쪽":
+                    leftButton.SetActive(true);
+                    break;
+
+                case "앞으로":
+                    frontButton.SetActive(true);
+                    break;
+
+                case "오른쪽":
+                    rightButton.SetActive(true);
+                    break;
+
+                case "뒤로가기":
+                    backButton.SetActive(true);
+                    break;
+            }
+        }
+    }
+
+    private void ShowDefaultDialogue()
+    {
+        if(currentRoomData == null)
+        {
+            Debug.LogWarning("현재 RoomData가 없습니다.");
+            return;
+        }
+
+        dialogueText.text = currentRoomData.defaultDialogue;
+    }
+
+    private void CheckRoomEncounter()
+    {
+        // 게임 오버 상태에서는 검사하지 않음
+        if (battleManager.isGameOver)
+        {
+            return;
+        }
+
+        // DeepForest에서만 랜덤 인카운터 검사
+        if(currentRoom != RoomType.DeepForest)
+        {
+            return;
+        }
+
+        lastEncounterRoom = currentRoom;
+        hasEncounterRoom = true;
+
+        EncounterManager.EncounterType encounter = encounterManager.CheckEncounter();
+
+        if(encounter != EncounterManager.EncounterType.None)
+        {
+            leftButton.SetActive(false);
+            frontButton.SetActive(false);
+            rightButton.SetActive(false);
+            backButton.SetActive(false);
+
+            HandleEncounter(encounter);
+        }
     }
 
     // 배경들
@@ -239,20 +339,20 @@ public class RoomManager : MonoBehaviour
                 return;
 
             case RoomType.ForestLeft:
-                currentRoom = RoomType.ForestDoor;
-                break;
+                TryMoveByChoice("앞으로");
+                return;
 
             case RoomType.OldCabin:
-                currentRoom = RoomType.CabinEntrance;
-                break;
+                TryMoveByChoice("앞으로");
+                return;
 
             case RoomType.ForestDoor:
                 currentRoom = RoomType.ForestDoor;
                 break;
 
             case RoomType.FoggyForest:
-                currentRoom = RoomType.DeepForest;
-                break;
+                TryMoveByChoice("앞으로");
+                return;
 
             default:
                 return;
@@ -301,17 +401,26 @@ public class RoomManager : MonoBehaviour
             return false;
         }
 
-        // 현재 장소 변경
+        RoomType previousRoom = currentRoom;
+
+        // 목적지 설정
         currentRoom = targetType;
         currentRoomData = targetRoom;
+
+        // 다른 장소로 이동했다면 인카운터 검사 기록 초기화
+        if(previousRoom != currentRoom)
+        {
+            hasEncounterRoom = false;
+        }
 
         // 배경, 대사 및 장소 이벤트 갱신
         ShowRoom();
 
-        Debug.Log(
-            "데이터 기반 이동 성공: " + targetRoom.roomID
-        );
-
+        // 새로운 장소 진입 시 인카운터 검사
+        if(previousRoom != currentRoom)
+        {
+            CheckRoomEncounter();
+        }
         return true;
     }
 
@@ -326,20 +435,12 @@ public class RoomManager : MonoBehaviour
         switch (currentRoom)
         {
             case RoomType.ForestLeft:
-                currentRoom = RoomType.ForestCrossroad;
-                break;
-
             case RoomType.FoggyForest:
-                currentRoom = RoomType.ForestCrossroad;
-                break;
-
             case RoomType.OldCabin:
-                currentRoom = RoomType.ForestCrossroad;
-                break;
-
             case RoomType.ForestDoor:
-                currentRoom = RoomType.ForestLeft;
-                break;
+            case RoomType.CabinEntrance:
+                TryMoveByChoice("뒤로가기");
+                return;
 
             case RoomType.DeepForest:
                 if(inventoryManager.RemoveItem("귀환의 부적"))
@@ -356,17 +457,12 @@ public class RoomManager : MonoBehaviour
 
                     Debug.Log("일반 경로로 돌아갑니다.");
                 }
-                break;
-
-            case RoomType.CabinEntrance:
-                currentRoom = RoomType.OldCabin;
-                break;
+                ShowRoom();
+                return;
 
             default:
                 return;
         }
-
-        ShowRoom();
     }
 
     public void MoveLeft()
@@ -414,11 +510,19 @@ public class RoomManager : MonoBehaviour
 
     private void ShowRoom()
     {
+        // 현재 RoomType에 맞는 RoomData 검색
         RoomData foundData = FindRoomData(currentRoom);
 
         if(foundData != null)
         {
             currentRoomData = foundData;
+            ApplyRoomBackground(currentRoomData);
+        }
+        else
+        {
+            Debug.LogWarning(
+                "현재 장소의 RoomData를 찾지 못했습니다: " + currentRoom
+            );
         }
 
         leftButton.SetActive(false);
@@ -432,15 +536,17 @@ public class RoomManager : MonoBehaviour
             case RoomType.ForestPath:
                 currentRoomData = forestPathData;
                 ApplyRoomBackground(forestPathData);
-                dialogueText.text = "* 당신은 숲길에 서 있습니다.";
-                frontButton.SetActive(true);
+
+                // 대사 출력
+                ShowDefaultDialogue();
+                // 선택지 보여주기
+                ShowChoicesFromData();
 
                 backButton.SetActive(false);
                 break;
 
             case RoomType.ForestCrossroad:
                 currentRoomData = forestCrossroadData;
-                ApplyRoomBackground(forestCrossroadData);
 
                 if(cabinClueFound && !crossroadClueEventCompleted)
                 {
@@ -448,6 +554,9 @@ public class RoomManager : MonoBehaviour
                 }
                 else
                 {
+                    // RoomData에 따라 방향 버튼 표시
+                    ShowChoicesFromData();
+
                     if (forestDoorOpened)
                     {
                         dialogueText.text =
@@ -462,52 +571,42 @@ public class RoomManager : MonoBehaviour
                     }
                     else
                     {
-                        dialogueText.text =
-                            "* 길이 갈라져 있다. 어디로 가야 할까...";
-
+                        // 일반적인 갈림길 대사
+                        ShowDefaultDialogue();
                     }
-                    leftButton.SetActive(true);
-                    frontButton.SetActive(true);
-                    rightButton.SetActive(true);
-                    break;
                 }
                 break;
 
             case RoomType.ForestLeft:
-                backgroundImage.sprite = forestLeft;
-                dialogueText.text = "* 왼쪽 숲길에 들어섰다.";
-                frontButton.SetActive(true);
 
-                backButton.SetActive(true);
+                ShowDefaultDialogue();
+                ShowChoicesFromData();
                 break;
 
             case RoomType.DeepForest:
-                backgroundImage.sprite = deepForest;
-                dialogueText.text = "* 숲이 깊어진다.";
-                frontButton.SetActive(false); // 아직 다음 장소를 정하지 못함.
+      
+                ShowDefaultDialogue();
 
+                // 최초 방문 시 귀환의 부적 지급
                 if (!returnCharmGiven)
                 {
                     inventoryManager.AddItem("귀환의 부적");
                     returnCharmGiven = true;
                 }
-
-                backButton.SetActive(true);
+                ShowChoicesFromData();
                 break;
 
             case RoomType.OldCabin:
-                backgroundImage.sprite = oldCabin;
                 dialogueText.text = "* 낡은 오두막을 발견했다.";
-                frontButton.SetActive(true);
-
-                backButton.SetActive(true);
+                ShowChoicesFromData();
                 break;
 
             case RoomType.FoggyForest:
-                backgroundImage.sprite = foggyForest;
+                // 스토리가 시작되기 전에는 이동 버튼 숨기기
                 leftButton.SetActive(false);
                 frontButton.SetActive(false);
                 rightButton.SetActive(false);
+                backButton.SetActive(false);
 
                 if (!foggyStoryCompleted)
                 {
@@ -525,40 +624,41 @@ public class RoomManager : MonoBehaviour
                         foggyDialogues,
                         () =>
                         {
+                            // 첫 방문 스토리 완료
                             foggyStoryCompleted = true;
-                            // 모든 대사가 끝나면 앞으로 버튼 표시
-                            frontButton.SetActive(true);
-                            // 대화 종료 후 활성화
-                            backButton.SetActive(true);
+
+                            // 대사가 끝났을 때 선택지 표시
+                            ShowChoicesFromData();
                         }
                     );
                 }
                 else
                 {
-                    dialogueText.text = " * 여전히 짙은 안개가 숲을 뒤덮고 있다.";
-                    frontButton.SetActive(true);
-                    backButton.SetActive(true);
+                    ShowDefaultDialogue();
+
+                    // RoomData에 등록된 이동 버튼 표시
+                    ShowChoicesFromData();
                 }
                 break;
 
             case RoomType.ForestDoor:
-                backgroundImage.sprite = forestDoor;
-                dialogueText.text = forestDoorOpened 
-                    ? "* 문은 이미 열려 있다."
-                    : "* 숲 한가운데 낯선 문이 서 있다.";
-                leftButton.SetActive(false);
-                frontButton.SetActive(false);
-                rightButton.SetActive(false);
+                if (forestDoorOpened)
+                {
+                    dialogueText.text = "* 문은 이미 열려 있다.";
+                }
+                else
+                {
+                    ShowDefaultDialogue();
+                    ShowChoicesFromData();
+                }
+                ShowChoicesFromData();
                 doorButton.SetActive(!forestDoorOpened);
-
-                backButton.SetActive(true);
                 break;
 
             case RoomType.CabinEntrance:
-                backgroundImage.sprite = oldCabin;
                 dialogueText.text = "* 오두막 입구 앞에 섰다.";
 
-                backButton.SetActive(true);
+                ShowChoicesFromData();
                 break;
         }
 
