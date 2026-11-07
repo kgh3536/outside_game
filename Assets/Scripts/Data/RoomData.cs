@@ -19,4 +19,17 @@ public class RoomData : ScriptableObject
 
     // 이동 선택지
     public RoomChoice[] choices;
+
+    // 장소 이벤트
+    public RoomEventType roomEvent;
+}
+
+public enum RoomEventType
+{
+    None,
+    FoggyStory,
+    RandomEncounter,
+    CabinClue,
+    ForestDoor,
+    CrossroadClue
 }

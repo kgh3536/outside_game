@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoomData
   roomID: ForestPath
   background: {fileID: -1343518637512107228, guid: e1a7d19045ff19b4395c56e30a0c596b, type: 3}
-  defaultDialogue: "* \uC5B4\uB450\uC6B4 \uC232\uAE38\uC774 \uC774\uC5B4\uC9C4\uB2E4."
+  defaultDialogue: "* \uB2F9\uC2E0\uC740 \uC5B4\uB450\uC6B4 \uC232\uAE38\uC5D0 \uC11C \uC788\uB2E4."
   choices:
   - choiceText: "\uC55E\uC73C\uB85C"
     targetRoom: {fileID: 11400000, guid: 546e8fc170dd91e4eab11fb5d7ab4c0f, type: 2}
+  roomEvent: 0

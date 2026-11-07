@@ -20,3 +20,4 @@ MonoBehaviour:
     targetRoom: {fileID: 11400000, guid: 30aa08c5cc92bba4cb7c685547c1299b, type: 2}
   - choiceText: "\uB4A4\uB85C\uAC00\uAE30"
     targetRoom: {fileID: 11400000, guid: 546e8fc170dd91e4eab11fb5d7ab4c0f, type: 2}
+  roomEvent: 1

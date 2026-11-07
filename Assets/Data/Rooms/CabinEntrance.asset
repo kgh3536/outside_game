@@ -18,3 +18,4 @@ MonoBehaviour:
   choices:
   - choiceText: "\uB4A4\uB85C\uAC00\uAE30"
     targetRoom: {fileID: 11400000, guid: 53d8238c7b2b93c43b9183df78734522, type: 2}
+  roomEvent: 3

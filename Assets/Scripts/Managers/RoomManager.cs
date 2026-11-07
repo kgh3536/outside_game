@@ -30,10 +30,6 @@ public class RoomManager : MonoBehaviour
     // 모든 장소 데이터
     public RoomData[] allRooms;
 
-    // 데이터 기반 레벨 디자인
-    public RoomData forestPathData;
-    public RoomData forestCrossroadData;
-
     // 선택 버튼
     public GameObject leftButton;
     public GameObject frontButton;
@@ -59,12 +55,6 @@ public class RoomManager : MonoBehaviour
     public bool crossroadClueEventCompleted = false;
 
     private bool crossroadClueEventPlaying = false;
-
-    // 마지막으로 인카운터를 검사한 장소
-    private RoomType lastEncounterRoom;
-
-    // 이전 장소 기록 여부
-    private bool hasEncounterRoom = false;
 
     private void ApplyRoomBackground(RoomData roomData)
     {
@@ -144,23 +134,21 @@ public class RoomManager : MonoBehaviour
         ) && System.Enum.IsDefined(typeof(RoomType), roomType);
     }
 
-    private bool TryModeByChoice(string choiceText)
+    private bool TryMoveByChoice(string choiceText)
     {
-        // 현재 RoomData에서 선택지 찾기
+        // 현재 장소의 선택지에서 목적지 검색
         RoomData targetRoom = GetTargetRoom(choiceText);
 
-        if(targetRoom == null)
+        if (targetRoom == null)
         {
             Debug.LogWarning(
                 "이동할 장소가 없습니다: " + choiceText
-            );
+           );
             return false;
         }
 
-        // 기존 RoomType과 연결
-        RoomType targetType;
-
-        if(!TryGetRoomType(targetRoom, out targetType))
+        // RoomData의 ID를 RoomType으로 변환
+        if (!TryGetRoomType(targetRoom, out RoomType targetType))
         {
             Debug.LogWarning(
                 "RoomType 변환 실패: " + targetRoom.roomID
@@ -168,16 +156,23 @@ public class RoomManager : MonoBehaviour
             return false;
         }
 
-        // 실제 장소 이동
+        // 이동 전 장소 저장
+        RoomType previousRoom = currentRoom;
+
+        // 새로운 장소로 이동
         currentRoom = targetType;
         currentRoomData = targetRoom;
 
-        // 기존 장소 갱신 및 이벤트 유지
+        // 배경, 대사 및 버튼 갱신
         ShowRoom();
 
-        Debug.Log(
-            "데이터 기반 이동 성공: " + targetRoom.roomID
-        );
+        // 실제로 장소가 변경되었다면 인카운터 검사
+        if(previousRoom != currentRoom)
+        {
+            CheckRoomEncounter();
+        }
+
+        Debug.Log("데이터 기반 이동 성공: " + targetRoom.roomID);
 
         return true;
     }
@@ -269,6 +264,16 @@ public class RoomManager : MonoBehaviour
         dialogueText.text = currentRoomData.defaultDialogue;
     }
 
+    private bool HasRoomEvent(RoomEventType eventType)
+    {
+        if(currentRoomData == null)
+        {
+            return false;
+        }
+
+        return currentRoomData.roomEvent == eventType;
+    }
+
     private void CheckRoomEncounter()
     {
         // 게임 오버 상태에서는 검사하지 않음
@@ -278,13 +283,10 @@ public class RoomManager : MonoBehaviour
         }
 
         // DeepForest에서만 랜덤 인카운터 검사
-        if(currentRoom != RoomType.DeepForest)
+        if(!HasRoomEvent(RoomEventType.RandomEncounter))
         {
             return;
         }
-
-        lastEncounterRoom = currentRoom;
-        hasEncounterRoom = true;
 
         EncounterManager.EncounterType encounter = encounterManager.CheckEncounter();
 
@@ -298,6 +300,7 @@ public class RoomManager : MonoBehaviour
             HandleEncounter(encounter);
         }
     }
+
 
     // 배경들
     public enum RoomType
@@ -346,10 +349,6 @@ public class RoomManager : MonoBehaviour
                 TryMoveByChoice("앞으로");
                 return;
 
-            case RoomType.ForestDoor:
-                currentRoom = RoomType.ForestDoor;
-                break;
-
             case RoomType.FoggyForest:
                 TryMoveByChoice("앞으로");
                 return;
@@ -357,71 +356,6 @@ public class RoomManager : MonoBehaviour
             default:
                 return;
         }
-
-        ShowRoom();
-
-        // 장소 = "깊은 숲"이라면
-        if(currentRoom == RoomType.DeepForest)
-        {
-            // 랜덤 이벤트 결과 저장
-            EncounterManager.EncounterType result =
-                encounterManager.CheckEncounter();
-
-            // 이벤트 발생 여부 확인 (None이 아니면 실행)
-            if (result != EncounterManager.EncounterType.None)
-            {
-                HandleEncounter(result);
-            }
-        }
-    }
-
-    private bool TryMoveByChoice(string choiceText)
-    {
-        // 현재 장소의 선택지 데이터 확인
-        RoomData targetRoom = GetTargetRoom(choiceText);
-
-        if(targetRoom == null)
-        {
-            Debug.LogWarning(
-                "이동할 장소가 없습니다: " + choiceText
-            );
-            return false;
-        }
-
-        // RoomData의 ID를 기존 RoomType으로 변환
-        RoomType targetType;
-
-        if(!System.Enum.TryParse(
-            targetRoom.roomID, true, out targetType)
-            || !System.Enum.IsDefined(typeof(RoomType), targetType))
-        {
-            Debug.LogWarning(
-                "RoomType 변환 실패: " + targetRoom.roomID
-            );
-            return false;
-        }
-
-        RoomType previousRoom = currentRoom;
-
-        // 목적지 설정
-        currentRoom = targetType;
-        currentRoomData = targetRoom;
-
-        // 다른 장소로 이동했다면 인카운터 검사 기록 초기화
-        if(previousRoom != currentRoom)
-        {
-            hasEncounterRoom = false;
-        }
-
-        // 배경, 대사 및 장소 이벤트 갱신
-        ShowRoom();
-
-        // 새로운 장소 진입 시 인카운터 검사
-        if(previousRoom != currentRoom)
-        {
-            CheckRoomEncounter();
-        }
-        return true;
     }
 
     public void MoveBack()
@@ -523,6 +457,8 @@ public class RoomManager : MonoBehaviour
             Debug.LogWarning(
                 "현재 장소의 RoomData를 찾지 못했습니다: " + currentRoom
             );
+
+            return;
         }
 
         leftButton.SetActive(false);
@@ -534,8 +470,6 @@ public class RoomManager : MonoBehaviour
         switch (currentRoom)
         {
             case RoomType.ForestPath:
-                currentRoomData = forestPathData;
-                ApplyRoomBackground(forestPathData);
 
                 // 대사 출력
                 ShowDefaultDialogue();
@@ -546,10 +480,17 @@ public class RoomManager : MonoBehaviour
                 break;
 
             case RoomType.ForestCrossroad:
-                currentRoomData = forestCrossroadData;
 
-                if(cabinClueFound && !crossroadClueEventCompleted)
+                // 오두막 단서를 발견했고, 갈림길 이벤트가 등록되어 있으며, 아직 이벤트를 완료하지 않은 경우
+                if(HasRoomEvent(RoomEventType.CrossroadClue) && cabinClueFound && !crossroadClueEventCompleted)
                 {
+                    // 이벤트 진행 중 이동 버튼 숨기기
+                    leftButton.SetActive(false);
+                    frontButton.SetActive(false);
+                    rightButton.SetActive(false);
+                    backButton.SetActive(false);
+
+
                     PlayCrossroadClueEvent();
                 }
                 else
@@ -593,11 +534,13 @@ public class RoomManager : MonoBehaviour
                     inventoryManager.AddItem("귀환의 부적");
                     returnCharmGiven = true;
                 }
+
+                // 일반 탐험 선택지 표시
                 ShowChoicesFromData();
                 break;
 
             case RoomType.OldCabin:
-                dialogueText.text = "* 낡은 오두막을 발견했다.";
+                ShowDefaultDialogue();
                 ShowChoicesFromData();
                 break;
 
@@ -608,7 +551,7 @@ public class RoomManager : MonoBehaviour
                 rightButton.SetActive(false);
                 backButton.SetActive(false);
 
-                if (!foggyStoryCompleted)
+                if (HasRoomEvent(RoomEventType.FoggyStory) && !foggyStoryCompleted)
                 {
                     string[] foggyDialogues =
                     {
@@ -634,6 +577,7 @@ public class RoomManager : MonoBehaviour
                 }
                 else
                 {
+                    // 일반 대사는 RoomData에서 불러오기
                     ShowDefaultDialogue();
 
                     // RoomData에 등록된 이동 버튼 표시
@@ -642,6 +586,7 @@ public class RoomManager : MonoBehaviour
                 break;
 
             case RoomType.ForestDoor:
+
                 if (forestDoorOpened)
                 {
                     dialogueText.text = "* 문은 이미 열려 있다.";
@@ -649,22 +594,27 @@ public class RoomManager : MonoBehaviour
                 else
                 {
                     ShowDefaultDialogue();
-                    ShowChoicesFromData();
                 }
+
+                // 일반 이동 선택지
                 ShowChoicesFromData();
-                doorButton.SetActive(!forestDoorOpened);
+
+                // 해당 장소에 ForestDoor 이벤트가 있고, 아직 문을 열지 않았을 때만 조사 버튼 표시
+                doorButton.SetActive(
+                    HasRoomEvent(RoomEventType.ForestDoor)
+                    && !forestDoorOpened
+                );
                 break;
 
             case RoomType.CabinEntrance:
-                dialogueText.text = "* 오두막 입구 앞에 섰다.";
-
+                ShowDefaultDialogue();
                 ShowChoicesFromData();
                 break;
         }
 
         // 오두막 입구에서만 조사 버튼 표시
         inspectButton.SetActive(
-            currentRoom == RoomType.CabinEntrance
+            HasRoomEvent(RoomEventType.CabinClue)
         );
     }
 
@@ -749,6 +699,12 @@ public class RoomManager : MonoBehaviour
 
     public void InspectForestDoor()
     {
+        // 문 이벤트가 설정된 장소인지 검사
+        if (!HasRoomEvent(RoomEventType.ForestDoor))
+        {
+            return;
+        }
+
         // 이미 문을 열었다면
         if (forestDoorOpened)
         {
@@ -814,6 +770,11 @@ public class RoomManager : MonoBehaviour
 
     public void InspectCabin()
     {
+        if (!HasRoomEvent(RoomEventType.CabinClue))
+        {
+            return;
+        }
+
         // 단서를 아직 발견하지 못한 경우
         if (!cabinClueFound)
         {
@@ -849,12 +810,13 @@ public class RoomManager : MonoBehaviour
     private void PlayCrossroadClueEvent()
     {
         // 아직 단서를 발견하지 않았다면 실행하지 않음.
-        if (!cabinClueFound || crossroadClueEventCompleted || crossroadClueEventPlaying)
+        if (!HasRoomEvent(RoomEventType.CrossroadClue) || !cabinClueFound || crossroadClueEventCompleted || crossroadClueEventPlaying)
         {
             return;
         }
 
-        crossroadClueEventCompleted = true;
+        // 이벤트 진행 중임을 기록
+        crossroadClueEventPlaying = true;
 
         // 대화 도중 이동하지 못하도록 버튼 숨기기
         leftButton.SetActive(false);
@@ -872,6 +834,7 @@ public class RoomManager : MonoBehaviour
             },
             () =>
             {
+                // 대화가 완료되었을 때만 완료 처리
                 crossroadClueEventCompleted = true;
                 crossroadClueEventPlaying = false;
 
