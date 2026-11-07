@@ -1898,6 +1898,7 @@ GameObject:
   m_Component:
   - component: {fileID: 489265390}
   - component: {fileID: 489265389}
+  - component: {fileID: 489265391}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -1934,15 +1935,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 30aa08c5cc92bba4cb7c685547c1299b, type: 2}
   - {fileID: 11400000, guid: 53d8238c7b2b93c43b9183df78734522, type: 2}
   - {fileID: 11400000, guid: 5bdca7eeea5034b4fad732ae62ff77ee, type: 2}
-  forestPathData: {fileID: 11400000, guid: 1e7f68e008ed3fa47b7c010da74f02c0, type: 2}
-  forestCrossroadData: {fileID: 11400000, guid: 546e8fc170dd91e4eab11fb5d7ab4c0f, type: 2}
-  forestPath: {fileID: -1343518637512107228, guid: e1a7d19045ff19b4395c56e30a0c596b, type: 3}
-  forestCrossroad: {fileID: -5226731463618487223, guid: 14485b4b4a23c694080f1c2ed53ef2f8, type: 3}
-  forestLeft: {fileID: 21300000, guid: be818e176ddee7c429efac1691e17c6a, type: 3}
-  deepForest: {fileID: 6888969592235408377, guid: f4b4a0312738fe542ba23bb5e2eed722, type: 3}
-  foggyForest: {fileID: 21300000, guid: dfa80c9b6a185554c80dd564a7d47f5b, type: 3}
-  oldCabin: {fileID: 21300000, guid: bbd0eb795869dc340aa44dc2dbd7488a, type: 3}
-  forestDoor: {fileID: 21300000, guid: cb028bca42ce3da418d77b9fffb167c9, type: 3}
   leftButton: {fileID: 10499571}
   frontButton: {fileID: 1868868561}
   rightButton: {fileID: 354045050}
@@ -1951,6 +1943,7 @@ MonoBehaviour:
   doorButton: {fileID: 1375423573}
   cabinClueFound: 0
   crossroadClueEventCompleted: 0
+  horrorEffect: {fileID: 489265391}
 --- !u!4 &489265390
 Transform:
   m_ObjectHideFlags: 0
@@ -1966,6 +1959,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &489265391
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 489265388}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 776923c4be7a27e4187a50cd4490947b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HorrorEffectController
+  horrorOverlay: {fileID: 1656968276}
 --- !u!1 &552666231
 GameObject:
   m_ObjectHideFlags: 0
@@ -2767,6 +2773,51 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 290.95496, y: 172.63625, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &770596777
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 770596779}
+  - component: {fileID: 770596778}
+  m_Layer: 0
+  m_Name: HorrorEffectController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &770596778
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 770596777}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 776923c4be7a27e4187a50cd4490947b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HorrorEffectController
+  horrorOverlay: {fileID: 0}
+--- !u!4 &770596779
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 770596777}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 254.79993, y: 146.2354, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4731,6 +4782,81 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1546597456}
   m_CullTransparentMesh: 1
+--- !u!1 &1656968274
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1656968275}
+  - component: {fileID: 1656968277}
+  - component: {fileID: 1656968276}
+  m_Layer: 5
+  m_Name: HorrorOverlay
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1656968275
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1656968274}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2071555840}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1656968276
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1656968274}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1656968277
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1656968274}
+  m_CullTransparentMesh: 1
 --- !u!1 &1725076086
 GameObject:
   m_ObjectHideFlags: 0
@@ -5944,6 +6070,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 384428435}
+  - {fileID: 1656968275}
   - {fileID: 616312669}
   - {fileID: 803024679}
   - {fileID: 1467283918}
@@ -6386,3 +6513,4 @@ SceneRoots:
   - {fileID: 1833431492}
   - {fileID: 758589918}
   - {fileID: 1345448711}
+  - {fileID: 770596779}

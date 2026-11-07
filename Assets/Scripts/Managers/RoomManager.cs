@@ -54,7 +54,11 @@ public class RoomManager : MonoBehaviour
     // 칼림길의 단서 관련 대화를 완료했는가?
     public bool crossroadClueEventCompleted = false;
 
+    // 단서를 얻었는가?
     private bool crossroadClueEventPlaying = false;
+
+    // 공포 화면 효과
+    public HorrorEffectController horrorEffect;
 
     private void ApplyRoomBackground(RoomData roomData)
     {
@@ -553,6 +557,12 @@ public class RoomManager : MonoBehaviour
 
                 if (HasRoomEvent(RoomEventType.FoggyStory) && !foggyStoryCompleted)
                 {
+                    // 첫 방문 시 공포 화면 효과 실행
+                    if(horrorEffect != null)
+                    {
+                        horrorEffect.PlayFoggyEffect();
+                    }
+
                     string[] foggyDialogues =
                     {
                         "* 안개가 점점 짙어지고 있다.",
@@ -761,9 +771,19 @@ public class RoomManager : MonoBehaviour
             },
             () =>
             {
+                // 문 개방 상태 저장
                 forestDoorOpened = true;
 
                 Debug.Log("숲속의 문을 열었다.");
+
+                // 문이 열린 상태로 화면 갱신
+                ShowRoom();
+
+                // 문 개방 공포 연출 실행
+                if(horrorEffect != null)
+                {
+                    horrorEffect.PlayDoorEffect();
+                }
             }
         );
     }
