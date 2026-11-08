@@ -60,6 +60,17 @@ public class RoomManager : MonoBehaviour
     // 공포 화면 효과
     public HorrorEffectController horrorEffect;
 
+    private bool houseBrightened = false;
+
+    // 어두운 집 첫 방문 스토리 완료 여부
+    private bool beyondDoorStoryCompleted = false;
+
+    // 어두운 집 스토리 진행 중 여부
+    private bool beyondDoorStoryPlaying = false;
+
+    // 집에서 뒤로가기를 시도했는지 확인
+    private bool beyondDoorReturnAttempted = false;
+
     private void ApplyRoomBackground(RoomData roomData)
     {
         if(roomData == null)
@@ -316,7 +327,10 @@ public class RoomManager : MonoBehaviour
         FoggyForest,
         OldCabin,
         ForestDoor,
-        CabinEntrance
+        CabinEntrance,
+
+        // 문 너머의 새로운 장소
+        BeyondDoor
     }
 
     private RoomType currentRoom = RoomType.ForestPath;
@@ -357,6 +371,17 @@ public class RoomManager : MonoBehaviour
                 TryMoveByChoice("앞으로");
                 return;
 
+            case RoomType.ForestDoor:
+                if (!forestDoorOpened)
+                {
+                    Debug.Log("문이 잠겨 있어 이동할 수 없다.");
+                    return;
+                }
+
+                // RoomData를 이용해 문 너머로 이동
+                TryMoveByChoice("앞으로");
+                return;
+
             default:
                 return;
         }
@@ -364,6 +389,32 @@ public class RoomManager : MonoBehaviour
 
     public void MoveBack()
     {
+        // BeyondDoor에서는 숲으로 돌아갈 수 없음
+        if(currentRoom == RoomType.BeyondDoor)
+        {
+            // 뒤로가기를 시도한 상태 저장
+            beyondDoorReturnAttempted = true;
+
+            string[] livingRoomDialogues =
+                    {
+                        "* 유나는 다시 돌아갈려고 했다.",
+                        "* 하지만 어찌된 일인지 문이 열리지 않는다.",
+                        "유나: 잠긴건가...?",
+                        "* 문 손잡이에 힘을 주었지만 소용없었다.",
+                        "유나: ...아무래도 다른 출구를 찾아봐야 할 것 같아."
+                    };
+
+            dialogueManager.StartDialogue(
+                livingRoomDialogues,
+                () =>
+                {
+                    backButton.SetActive(false);
+                }
+            );
+
+            // 실제 장소 이동 방지
+            return;
+        }
         // 게임 오버 상태라면 정지
         if (battleManager.isGameOver)
         {
@@ -377,6 +428,7 @@ public class RoomManager : MonoBehaviour
             case RoomType.OldCabin:
             case RoomType.ForestDoor:
             case RoomType.CabinEntrance:
+            case RoomType.BeyondDoor:
                 TryMoveByChoice("뒤로가기");
                 return;
 
@@ -597,6 +649,7 @@ public class RoomManager : MonoBehaviour
 
             case RoomType.ForestDoor:
 
+                // 문 개방 여부에 따른 대사
                 if (forestDoorOpened)
                 {
                     dialogueText.text = "* 문은 이미 열려 있다.";
@@ -609,16 +662,90 @@ public class RoomManager : MonoBehaviour
                 // 일반 이동 선택지
                 ShowChoicesFromData();
 
+                // 문이 열렸고 앞으로 이동할 장소가 연결된 경우에만 표시
+                frontButton.SetActive(
+                    forestDoorOpened &&
+                    GetTargetRoom("앞으로") != null
+                );
+
                 // 해당 장소에 ForestDoor 이벤트가 있고, 아직 문을 열지 않았을 때만 조사 버튼 표시
                 doorButton.SetActive(
                     HasRoomEvent(RoomEventType.ForestDoor)
                     && !forestDoorOpened
                 );
+
                 break;
 
             case RoomType.CabinEntrance:
                 ShowDefaultDialogue();
                 ShowChoicesFromData();
+                break;
+
+            case RoomType.BeyondDoor:
+                // RoomData에 따른 방향 버튼 표시
+                ShowChoicesFromData();
+
+                // 집에 들어온 뒤에는 숲으로 돌아갈 수 없음
+                backButton.SetActive(false);
+
+                // 첫 방문 스토리 이벤트
+                if(HasRoomEvent(RoomEventType.BeyondDoorStory)
+                    && ! beyondDoorStoryCompleted
+                    && ! beyondDoorStoryPlaying)
+                {
+                    beyondDoorStoryPlaying = true;
+
+                    // 스토리 진행 중에는 이동 버튼 숨김
+                    leftButton.SetActive(false);
+                    frontButton.SetActive(false);
+                    rightButton.SetActive(false);
+                    backButton.SetActive(false);
+
+                    string[] beyondDoorDialogues =
+                    {
+                        "* 어둠에 잠긴 집 안은 이상할 정도로 고요하다.",
+
+                        "유나: 왜 문 안에 집이 있는 거지...?",
+
+                        "* 집 안에는 낡은 소파와 오래된 가구들이 희미하게 보인다.",
+
+                        "유나: 이상해... 문 안에 이런 공간이 있다고?",
+
+                        "* 집 안은 고요하다.",
+
+                        "유나: 저기요? 누구 계신가요?",
+
+                        "* ...",
+
+                        "* ...대답은 돌아오지 않았다.",
+                    };
+
+                    dialogueManager.StartDialogue(
+                        beyondDoorDialogues,
+                        () =>
+                        {
+                            // 첫 방문 스토리 완료
+                            beyondDoorStoryCompleted = true;
+                            beyondDoorStoryPlaying = false;
+
+                            if (currentRoom == RoomType.BeyondDoor)
+                            {
+                                // 이후 탐색을 위한 버튼 갱신
+                                ShowChoicesFromData();
+                                backButton.SetActive(!beyondDoorReturnAttempted);
+                            }
+                        }
+                    );
+                }
+                else if (!beyondDoorStoryPlaying)
+                {
+                    // 첫 방문 이벤트가 끝났다면 기본 대사 출력
+                    ShowDefaultDialogue();
+
+                    // 돌아가기를 시도하기 전까지만 버튼 표시
+                    backButton.SetActive(!beyondDoorReturnAttempted);
+                }
+
                 break;
         }
 

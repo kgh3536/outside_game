@@ -1935,6 +1935,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 30aa08c5cc92bba4cb7c685547c1299b, type: 2}
   - {fileID: 11400000, guid: 53d8238c7b2b93c43b9183df78734522, type: 2}
   - {fileID: 11400000, guid: 5bdca7eeea5034b4fad732ae62ff77ee, type: 2}
+  - {fileID: 11400000, guid: aa33128e1c6976e4984d03bc0ed02192, type: 2}
   leftButton: {fileID: 10499571}
   frontButton: {fileID: 1868868561}
   rightButton: {fileID: 354045050}

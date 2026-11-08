@@ -22,6 +22,9 @@ public class RoomData : ScriptableObject
 
     // 장소 이벤트
     public RoomEventType roomEvent;
+
+    // 추가 배경
+    public Sprite alternateBackground;
 }
 
 public enum RoomEventType
@@ -31,5 +34,7 @@ public enum RoomEventType
     RandomEncounter,
     CabinClue,
     ForestDoor,
-    CrossroadClue
+    CrossroadClue,
+
+    BeyondDoorStory
 }
