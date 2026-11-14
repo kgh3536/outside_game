@@ -55,6 +55,6 @@ public class PlayerStatus : MonoBehaviour
     // Update is called once per frame
     void UpdateHP()
     {
-        hpText.text = "HP: " + currentHP + "/" + maxHP;
+        hpText.text = "HP : " + currentHP + " / " + maxHP;
     }
 }

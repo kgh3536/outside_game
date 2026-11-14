@@ -62,11 +62,23 @@ public class RoomManager : MonoBehaviour
 
     private bool houseBrightened = false;
 
+    // 장소별 UI 배치
+    public RoomUILayoutController uiLayout;
+
     // 어두운 집 첫 방문 스토리 완료 여부
     private bool beyondDoorStoryCompleted = false;
 
     // 어두운 집 스토리 진행 중 여부
     private bool beyondDoorStoryPlaying = false;
+
+    // 집 내부 조사
+    public GameObject houseInspectButton;
+
+    // 사진에서 단서를 발견했는지 확인
+    private bool houseClueFound = false;
+
+    // 사진 조사 대사가 진행 중인지 확인
+    private bool houseInspectPlaying = false;
 
     // 집에서 뒤로가기를 시도했는지 확인
     private bool beyondDoorReturnAttempted = false;
@@ -328,9 +340,12 @@ public class RoomManager : MonoBehaviour
         OldCabin,
         ForestDoor,
         CabinEntrance,
-
         // 문 너머의 새로운 장소
-        BeyondDoor
+        BeyondDoor,
+
+        // 저택 내부
+        MansionStudy,
+        MansionBasementEntrance
     }
 
     private RoomType currentRoom = RoomType.ForestPath;
@@ -389,11 +404,41 @@ public class RoomManager : MonoBehaviour
 
     public void MoveBack()
     {
+        Debug.Log("MoveBack 실행: 현재 장소: " + currentRoom);
+
+        if(currentRoom == RoomType.MansionStudy ||
+            currentRoom == RoomType.MansionBasementEntrance)
+        {
+            TryMoveByChoice("뒤로가기");
+            return;
+        }
+
+
         // BeyondDoor에서는 숲으로 돌아갈 수 없음
         if(currentRoom == RoomType.BeyondDoor)
         {
+            // 첫 방문 스토리가 진행 중이면 실행하지 않음
+            if (!beyondDoorStoryCompleted ||
+                beyondDoorStoryPlaying)
+            {
+                return;
+            }
+
+            // 이미 뒤로가기를 시도했거나 사진 조사 중이면 실행하지 않음
+            if (beyondDoorReturnAttempted ||
+                houseInspectPlaying)
+            {
+                return;
+            }
+
             // 뒤로가기를 시도한 상태 저장
             beyondDoorReturnAttempted = true;
+
+            // 뒤로가기 대사 중 사진 조사 버튼 숨김
+            if(houseInspectButton != null)
+            {
+                houseInspectButton.SetActive(false);
+            }
 
             string[] livingRoomDialogues =
                     {
@@ -409,6 +454,14 @@ public class RoomManager : MonoBehaviour
                 () =>
                 {
                     backButton.SetActive(false);
+
+                    // 사진 조사 전이라면 조사 버튼 다시 표시
+                    if(currentRoom == RoomType.BeyondDoor &&
+                    houseInspectButton != null &&
+                    beyondDoorStoryCompleted && !houseClueFound)
+                    {
+                        houseInspectButton.SetActive(true);
+                    }
                 }
             );
 
@@ -457,6 +510,13 @@ public class RoomManager : MonoBehaviour
 
     public void MoveLeft()
     {
+        // 저택 거실에서 왼쪽을 누르면 서재로 이동
+        if(currentRoom == RoomType.BeyondDoor)
+        {
+            TryMoveByChoice("왼쪽");
+            return;
+        }
+
         // 게임 오버 상태라면 정지
         if (battleManager.isGameOver)
         {
@@ -473,6 +533,13 @@ public class RoomManager : MonoBehaviour
 
     public void MoveRight()
     {
+        // 저택 거실에서 오른쪽을 누르면 지하 발전기실 입구로 이동
+        if(currentRoom == RoomType.BeyondDoor)
+        {
+            TryMoveByChoice("오른쪽");
+            return;
+        }
+
         // 게임 오버 상태라면 정지
         if (battleManager.isGameOver)
         {
@@ -523,6 +590,23 @@ public class RoomManager : MonoBehaviour
         doorButton.SetActive(false);
         backButton.SetActive(false);
 
+        // 사진 조사 버튼 초기화
+        if(houseInspectButton != null)
+        {
+            houseInspectButton.SetActive(false);
+        }
+
+        // 현재 장소가 저택인가?
+        bool isMansion =
+            currentRoom == RoomType.BeyondDoor ||
+            currentRoom == RoomType.MansionStudy ||
+            currentRoom == RoomType.MansionBasementEntrance;
+
+        if(uiLayout != null)
+        {
+            uiLayout.ApplyLayout(isMansion);
+        }
+
         switch (currentRoom)
         {
             case RoomType.ForestPath:
@@ -538,7 +622,7 @@ public class RoomManager : MonoBehaviour
             case RoomType.ForestCrossroad:
 
                 // 오두막 단서를 발견했고, 갈림길 이벤트가 등록되어 있으며, 아직 이벤트를 완료하지 않은 경우
-                if(HasRoomEvent(RoomEventType.CrossroadClue) && cabinClueFound && !crossroadClueEventCompleted)
+                if (HasRoomEvent(RoomEventType.CrossroadClue) && cabinClueFound && !crossroadClueEventCompleted)
                 {
                     // 이벤트 진행 중 이동 버튼 숨기기
                     leftButton.SetActive(false);
@@ -581,7 +665,7 @@ public class RoomManager : MonoBehaviour
                 break;
 
             case RoomType.DeepForest:
-      
+
                 ShowDefaultDialogue();
 
                 // 최초 방문 시 귀환의 부적 지급
@@ -610,7 +694,7 @@ public class RoomManager : MonoBehaviour
                 if (HasRoomEvent(RoomEventType.FoggyStory) && !foggyStoryCompleted)
                 {
                     // 첫 방문 시 공포 화면 효과 실행
-                    if(horrorEffect != null)
+                    if (horrorEffect != null)
                     {
                         horrorEffect.PlayFoggyEffect();
                     }
@@ -689,9 +773,9 @@ public class RoomManager : MonoBehaviour
                 backButton.SetActive(false);
 
                 // 첫 방문 스토리 이벤트
-                if(HasRoomEvent(RoomEventType.BeyondDoorStory)
-                    && ! beyondDoorStoryCompleted
-                    && ! beyondDoorStoryPlaying)
+                if (HasRoomEvent(RoomEventType.BeyondDoorStory)
+                    && !beyondDoorStoryCompleted
+                    && !beyondDoorStoryPlaying)
                 {
                     beyondDoorStoryPlaying = true;
 
@@ -701,7 +785,7 @@ public class RoomManager : MonoBehaviour
                     rightButton.SetActive(false);
                     backButton.SetActive(false);
 
-                    string[] beyondDoorDialogues =
+                    string[] beyondDoorDialogue =
                     {
                         "* 어둠에 잠긴 집 안은 이상할 정도로 고요하다.",
 
@@ -721,30 +805,90 @@ public class RoomManager : MonoBehaviour
                     };
 
                     dialogueManager.StartDialogue(
-                        beyondDoorDialogues,
+                        beyondDoorDialogue,
                         () =>
                         {
                             // 첫 방문 스토리 완료
                             beyondDoorStoryCompleted = true;
                             beyondDoorStoryPlaying = false;
 
+                            Debug.Log("BeyondDoor 첫 방문 스토리 완료!");
+
                             if (currentRoom == RoomType.BeyondDoor)
                             {
+                                leftButton.SetActive(false);
+                                frontButton.SetActive(false);
+                                rightButton.SetActive(false);
+                                backButton.SetActive(false);
+
                                 // 이후 탐색을 위한 버튼 갱신
                                 ShowChoicesFromData();
+
+                                // 뒤로가기 시도를 하지 않았다면 버튼 표시
                                 backButton.SetActive(!beyondDoorReturnAttempted);
+
+                                // 사진 조사 버튼 표시
+                                if (houseInspectButton != null)
+                                {
+                                    houseInspectButton.SetActive(
+                                        !houseClueFound
+                                    );
+                                }
+                                else
+                                {
+                                    Debug.LogError(
+                                        "HouseInspectButton 연결이 없습니다."
+                                    );
+                                }
                             }
                         }
                     );
                 }
+
                 else if (!beyondDoorStoryPlaying)
                 {
-                    // 첫 방문 이벤트가 끝났다면 기본 대사 출력
                     ShowDefaultDialogue();
 
-                    // 돌아가기를 시도하기 전까지만 버튼 표시
+                    // 뒤로가기를 시도하지 않았다면 표시
                     backButton.SetActive(!beyondDoorReturnAttempted);
+
+                    // 사진을 조사하지 않았다면 표시
+                    if (houseInspectButton != null)
+                    {
+                        houseInspectButton.SetActive(
+                            beyondDoorStoryCompleted &&
+                            !houseClueFound &&
+                            !houseInspectPlaying
+                        );
+                    }
                 }
+
+                // 첫 방문 스토리가 끝나고, 사진을 아직 조사하지 않은 경우에만 버튼 표시
+                if (houseInspectButton != null)
+                {
+                    houseInspectButton.SetActive(
+                        beyondDoorStoryCompleted &&
+                        !houseClueFound &&
+                        !houseInspectPlaying
+                    );
+                }
+                break;
+
+            case RoomType.MansionStudy:
+                // 서재의 기본 대사 표시
+                ShowDefaultDialogue();
+
+                // RoomData의 뒤로가기 버튼 표시
+                ShowChoicesFromData();
+
+                break;
+
+            case RoomType.MansionBasementEntrance:
+                // 지하 발전기실 입구 대사 표시
+                ShowDefaultDialogue();
+
+                // RoomData의 뒤로가기 버튼 표시
+                ShowChoicesFromData();
 
                 break;
         }
@@ -991,5 +1135,74 @@ public class RoomManager : MonoBehaviour
                 Debug.Log("갈림길 단서 이벤트 완료");
             }
         );
+    }
+
+    public void InpsectHouse()
+    {
+        // BeyondDoor에서만 실행
+        if(currentRoom != RoomType.BeyondDoor)
+        {
+            return;
+        }
+
+        // 첫 방문 스토리가 끝나야 조사 가능
+        if (!beyondDoorStoryCompleted)
+        {
+            return;
+        }
+
+        // 이미 조사했거나 조사 중이라면 실행하지 않는다.
+        if(houseClueFound || houseInspectPlaying)
+        {
+            return;
+        }
+
+        houseInspectPlaying = true;
+
+        // 대사 진행 중에는 버튼을 숨긴다.
+        if(houseInspectButton != null)
+        {
+            houseInspectButton.SetActive(false);
+        }
+
+        backButton.SetActive(false);
+
+        string[] houseDialogues =
+        {
+            "* 거실 구석에 낡은 사진이 놓여 있다.",
+
+            "유나: ... 이건 뭐지?",
+
+            "* 유나는 먼지가 쌓인 액자를 들어 올렸다.",
+
+            "* 사진 안에는 어떤 가족사진이 있었다.",
+
+            "* 유나가 모르는 사람이었다.",
+
+            "유나: 누구지...?",
+
+            "유나: 더 찾아봐야겠어."
+        };
+
+        dialogueManager.StartDialogue(
+            houseDialogues,
+            () =>
+            {
+                // 사진 조사 완료
+                houseClueFound = true;
+                houseInspectPlaying = false;
+
+                if (currentRoom == RoomType.BeyondDoor)
+                {
+                    // 조사 버튼은 다시 나타나지 않음.
+                    if (houseInspectButton != null)
+                    {
+                        houseInspectButton.SetActive(false);
+                    }
+
+                    // 뒤로가기를 시도하지 않았다면 버튼 복구
+                    backButton.SetActive(!beyondDoorReturnAttempted);
+                }
+            });
     }
 }

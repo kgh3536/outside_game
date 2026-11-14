@@ -13,6 +13,9 @@ public class RoomData : ScriptableObject
     // 배경
     public Sprite background;
 
+    // 추가 배경
+    public Sprite alternateBackgruond;
+
     // 기본 대사
     [TextArea(2, 5)]
     public string defaultDialogue;
