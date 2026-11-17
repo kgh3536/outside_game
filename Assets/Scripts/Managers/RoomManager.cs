@@ -116,6 +116,12 @@ public class RoomManager : MonoBehaviour
     private bool mansionPowerRestored = false;
     private bool generatorRepairPlaying = false;
 
+    // 저택 발전기실 문 개방 여부
+    private bool generatorDoorOpened = false;
+
+    // 문을 여는 대사 중복 실행 방지
+    private bool generatorDoorOpening = false;
+
     // 배경들
     public enum RoomType
     {
@@ -175,12 +181,17 @@ public class RoomManager : MonoBehaviour
             return;
         }
 
-        // 전력 복구 상태에 맞춰 배경 선택
-        backgroundImage.sprite =
-            mansionPowerRestored &&
-            roomData.poweredBackground != null
-                ? roomData.poweredBackground
-                : roomData.background;
+        // 기본적으로 어두운 배경 사용
+        Sprite selectedBackground = roomData.background;
+
+        // 전력 복구 후 밝은 배경이 등록되어 있으면 사용
+        if (mansionPowerRestored && roomData.poweredBackground != null)
+        {
+            selectedBackground = roomData.poweredBackground;
+        }
+
+        // 최종 배경 적용
+        backgroundImage.sprite = selectedBackground;
 
 
         Debug.Log(
@@ -361,6 +372,7 @@ public class RoomManager : MonoBehaviour
         }
     }
 
+    // 기본 대사
     private void ShowDefaultDialogue()
     {
         if (currentRoomData == null)
@@ -369,8 +381,21 @@ public class RoomManager : MonoBehaviour
             return;
         }
 
+        // 발전기실에서 전력이 복구된 경우
+        if (currentRoom == RoomType.MansionGeneratorRoom &&
+            mansionPowerRestored)
+        {
+            dialogueText.text =
+                "* 발전기가 일정한 소음을 내며 작동하고 있다.\n" +
+                "* 천장의 조명이 밝게 켜져 있다.";
+
+            return;
+        }
+
+        // 그 외에는 기존 RoomData의 기본 대사 출력
         dialogueText.text = currentRoomData.defaultDialogue;
     }
+
 
     private bool HasRoomEvent(RoomEventType eventType)
     {
@@ -776,32 +801,54 @@ public class RoomManager : MonoBehaviour
     {
         if (currentRoom == RoomType.MansionHallway)
         {
+            // 이미 문을 열었다면
+            if (generatorDoorOpened)
+            {
+                currentRoom = RoomType.MansionBasementEntrance;
+                ShowRoom();
+                return;
+            }
+
+            // 문을 여는 대사 진행 중이라면 중복 실행 방지
+            if (generatorDoorOpening)
+            {
+                return;
+            }
+
             // 발전기실 열쇠가 없는 경우
             if (!inventoryManager.HasItem("발전기실 열쇠"))
             {
                 dialogueManager.StartDialogue(
                     new string[]
                     {
-                "* 문이 굳게 잠겨 있다.",
-                "유나: \"열쇠가 필요할 것 같아.\"",
-                "* 문에는 '발전기실'이라고 적혀 있다."
+                        "* 문이 굳게 잠겨 있다.",
+                        "유나: \"열쇠가 필요할 것 같아.\""
                     }
                 );
 
                 return;
             }
 
+            // 열쇠가 있을 때만 최초 1회만 실행
+            generatorDoorOpening = true;
+            rightButton.SetActive(false);
+
             // 열쇠가 있는 경우
             dialogueManager.StartDialogue(
                 new string[]
                 {
-            "* 유나는 발전기실 열쇠를 꺼냈다.",
-            "* 철컥!",
-            "* 잠겨 있던 문이 열렸다.",
-            "유나: \"아래로 내려가는 계단이 있네...\""
+                    "* 유나는 발전기실 열쇠를 꺼냈다.",
+                    "* 철컥!",
+                    "* 잠겨 있던 문이 열렸다.",
+                    "유나: \"아래로 내려가는 계단이 있네...\""
                 },
                 () =>
                 {
+                    generatorDoorOpening = false;
+                    generatorDoorOpened = true;
+
+                    inventoryManager.RemoveItem("발전기실 열쇠");
+
                     currentRoom = RoomType.MansionBasementEntrance;
                     ShowRoom();
                 }
@@ -913,7 +960,8 @@ public class RoomManager : MonoBehaviour
             currentRoom == RoomType.MansionBasementEntrance ||
             currentRoom == RoomType.UpstairsLanding ||
             currentRoom == RoomType.MansionHallway ||
-            currentRoom == RoomType.MansionBathroom;
+            currentRoom == RoomType.MansionBathroom ||
+            currentRoom == RoomType.MansionGeneratorRoom;
 
         if(uiLayout != null)
         {
@@ -1224,7 +1272,9 @@ public class RoomManager : MonoBehaviour
 
                 if(rightText != null)
                 {
-                    rightText.text = "발전기실 문";
+                    rightText.text = generatorDoorOpened
+                        ? "열린 발전기실 문"
+                        : "발전기실 문";
                 }
                 break;
 
@@ -1270,7 +1320,8 @@ public class RoomManager : MonoBehaviour
             currentRoom == RoomType.MansionHallway ||
             currentRoom == RoomType.MansionStudy ||
             currentRoom == RoomType.MansionBathroom ||
-            currentRoom == RoomType.MansionBasementEntrance)
+            currentRoom == RoomType.MansionBasementEntrance ||
+            currentRoom == RoomType.MansionGeneratorRoom)
         {
             if (backButton != null)
             {

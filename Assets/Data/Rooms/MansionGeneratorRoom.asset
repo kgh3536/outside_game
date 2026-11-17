@@ -19,5 +19,5 @@ MonoBehaviour:
   choices: []
   roomEvent: 0
   alternateBackground: {fileID: 0}
-  poweredBackground: {fileID: 0}
+  poweredBackground: {fileID: 21300000, guid: 4db9ce9360e60c1438b3c9d0c4099259, type: 3}
   inspectActions: []
