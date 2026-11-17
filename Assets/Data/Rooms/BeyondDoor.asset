@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: BeyondDoor
   m_EditorClassIdentifier: Assembly-CSharp::RoomData
   roomID: BeyondDoor
-  background: {fileID: -8132139264417371914, guid: a46b90eff25c20c41b8ab91aeca4e88c, type: 3}
-  alternateBackgruond: {fileID: 152514003483691984, guid: 012ce03d05583b64cb813e389a1bfb45, type: 3}
+  background: {fileID: 21300000, guid: a46b90eff25c20c41b8ab91aeca4e88c, type: 3}
+  alternateBackgruond: {fileID: 21300000, guid: 012ce03d05583b64cb813e389a1bfb45, type: 3}
   defaultDialogue: "* \uBB38 \uB108\uBA38\uC5D0\uB294 \uC5B4\uB460\uC5D0 \uC7A0\uAE34 \uC9D1 \uC548\uC774 \uD3BC\uCCD0\uC838 \uC788\uB2E4."
   choices:
-  - choiceText: "\uC67C\uCABD"
-    targetRoom: {fileID: 11400000, guid: b34117e7cdf37f54d9390792aa91937d, type: 2}
+  - choiceText: "\uC55E\uC73C\uB85C"
+    targetRoom: {fileID: 11400000, guid: 602105f37e1c70d438afa22886db3db9, type: 2}
   - choiceText: "\uC624\uB978\uCABD"
-    targetRoom: {fileID: 11400000, guid: b34117e7cdf37f54d9390792aa91937d, type: 2}
+    targetRoom: {fileID: 11400000, guid: 6bc00d4eb23538e439e18f83e774f32a, type: 2}
   roomEvent: 6
   alternateBackground: {fileID: 0}

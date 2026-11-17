@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: MansionStudy
   m_EditorClassIdentifier: Assembly-CSharp::RoomData
   roomID: MansionStudy
-  background: {fileID: 0}
+  background: {fileID: 21300000, guid: 7b81421559ae4ab48b36d156e7148261, type: 3}
   alternateBackgruond: {fileID: 0}
   defaultDialogue: "* \uBA3C\uC9C0\uAC00 \uC313\uC778 \uCC45\uC7A5\uACFC \uC624\uB798\uB41C \uCC45\uC0C1\uC774 \uB193\uC5EC \uC788\uB2E4."
   choices:

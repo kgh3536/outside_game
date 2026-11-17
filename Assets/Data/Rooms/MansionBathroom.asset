@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 461e72259d23534419c3e3146787edc6, type: 3}
+  m_Name: MansionBathroom
+  m_EditorClassIdentifier: Assembly-CSharp::RoomData
+  roomID: MansionBathroom
+  background: {fileID: 21300000, guid: 0eb8bd64b50deab4bac420326f9662ed, type: 3}
+  alternateBackgruond: {fileID: 21300000, guid: ddab160a0559cc94589a714ee51e016c, type: 3}
+  defaultDialogue: "* \uC624\uB798\uB41C \uD654\uC7A5\uC2E4\uC774\uB2E4. \uC218\uB3C4\uAF2D\uC9C0\uC5D0\uC11C\uB294 \uBB3C\uC774 \uB098\uC624\uC9C0 \uC54A\uB294\uB2E4."
+  choices: []
+  roomEvent: 0
+  alternateBackground: {fileID: 0}
+  inspectActions:
+  - buttonText: "\uC218\uB0A9\uC7A5 \uC870\uC0AC"
+    dialogues:
+    - "* \uC720\uB098\uB294 \uC138\uBA74\uB300 \uC544\uB798\uC758 \uC218\uB0A9\uC7A5\uC744 \uC5F4\uC5C8\uB2E4."
+    - "* \uB0A1\uC740 \uC218\uAC74 \uC0AC\uC774\uC5D0\uC11C \uC791\uC740 \uC57D\uBCD1\uC744 \uBC1C\uACAC\uD588\uB2E4."
+    - "\uC720\uB098: \uC774\uAC74 \uC544\uC9C1 \uC0AC\uC6A9\uD560 \uC218 \uC788\uC744 \uAC83 \uAC19\uC544."
+    - "* \uD68C\uBCF5\uBB3C\uC57D\uC744 \uD68D\uB4DD\uD588\uB2E4."
+    rewardItem: "\uD68C\uBCF5 \uBB3C\uC57D"
+    sound: {fileID: 0}

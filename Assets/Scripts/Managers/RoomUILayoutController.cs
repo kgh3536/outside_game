@@ -25,6 +25,14 @@ public class RoomUILayoutController : MonoBehaviour
 
     private Color originalDialogueColor;
 
+    // 공통 조사 버튼
+    public RectTransform mansionInspectButton;
+
+    // 장소별 조사 버튼 위치
+    public Vector2 livingRoomInspectPos = new Vector2(0f, -100f);
+    public Vector2 studyInspectPos = new Vector2(0f, -100f);
+    public Vector2 bathroomInspectPos = new Vector2(0f, -100f);
+
     private struct LayoutState
     {
         public Vector2 anchorMin;
@@ -130,9 +138,11 @@ public class RoomUILayoutController : MonoBehaviour
             0.30f, 0.23f, 0.5f, 0.5f,
             0f, 0f, 180f, 52f);
 
+        
         SetPosition(houseInspectButton,
             0.57f, 0.23f, 0.5f, 0.5f,
             0f, 0f, 180f, 52f);
+        
 
         SetPosition(inventoryButton,
             0.84f, 0.23f, 0.5f, 0.5f,
@@ -145,6 +155,92 @@ public class RoomUILayoutController : MonoBehaviour
                 new Color32(25, 36, 49, 220);
         }
 
+    }
+    public void ApplyLivingRoomLayout()
+    {
+        // 앞으로: 거실의 계단 앞
+        SetPosition(frontButton,
+            0.61f, 0.37f,  // Anchor X, Y
+            0.5f, 0.5f,    // Pivot X, Y
+            0f, 0f,        // Pos X, Y
+            200f, 56f);   // Width, Height
+
+        // 오른쪽으로: 복도 입구
+        SetPosition(rightButton,
+            0.81f, 0.45f,
+            0.5f, 0.5f,
+            0f, 0f,
+            200f, 56f);
+    }
+    public void ApplyUpstairsLandingLayout()
+    {
+        // 정면 서재 문
+        SetPosition(frontButton,
+            0.54f, 0.49f,
+            0.5f, 0.5f,
+            0f, 0f,
+            200f, 52f);
+
+        // 오른쪽 화장실 문
+        SetPosition(rightButton,
+            0.9f, 0.5f,
+            0.5f, 0.5f,
+            0f, 0f,
+            200f, 52f);
+
+        // 왼쪽 아래 계단
+        SetPosition(backButton,
+            0.24f, 0.25f,
+            0.5f, 0.5f,
+            0f, 0f,
+            160f, 50f);
+    }
+
+    public void UpdateUpstairsLandingLabels(
+        bool studyVisited,
+        bool bathroomVisited)
+    {
+        // 정면 서재 버튼
+        if (frontButton != null)
+        {
+            TMPro.TMP_Text frontText =
+                frontButton.GetComponentInChildren<TMPro.TMP_Text>(true);
+
+            if (frontText != null)
+            {
+                frontText.text = studyVisited
+                    ? "서재 (방문)"
+                    : "앞으로";
+            }
+        }
+
+        // 오른쪽 화장실 버튼
+        if (rightButton != null)
+        {
+            TMPro.TMP_Text rightText =
+                rightButton.GetComponentInChildren<TMPro.TMP_Text>(true);
+
+            if (rightText != null)
+            {
+                rightText.text = bathroomVisited
+                    ? "화장실 (방문)"
+                    : "오른쪽으로";
+            }
+        }
+    }
+
+    public void UpdateLivingRoomFrontLabel()
+    {
+        if (frontButton == null)
+            return;
+
+        TMPro.TMP_Text buttonText =
+            frontButton.GetComponentInChildren<TMPro.TMP_Text>(true);
+
+        if (buttonText != null)
+        {
+            buttonText.text = "앞으로";
+        }
     }
 
     private void SetPosition(
@@ -163,5 +259,24 @@ public class RoomUILayoutController : MonoBehaviour
         rect.anchoredPosition = new Vector2(posX, posY);
         rect.sizeDelta = new Vector2(width, height);
         rect.localScale = Vector3.one;
+    }
+
+    public void ApplyInspectPosition(Vector2 position)
+    {
+        if (mansionInspectButton == null)
+            return;
+
+        // 모든 장소에서 동일한 앵커 기준 사용
+        mansionInspectButton.anchorMin =
+            new Vector2(0.5f, 0.5f);
+
+        mansionInspectButton.anchorMax =
+            new Vector2(0.5f, 0.5f);
+
+        mansionInspectButton.pivot =
+            new Vector2(0.5f, 0.5f);
+
+        // Inspector에 저장된 위치 적용
+        mansionInspectButton.anchoredPosition = position;
     }
 }

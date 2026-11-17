@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using NUnit.Framework.Internal;
+using System.Collections.Generic;
 
 public class RoomManager : MonoBehaviour
 {
@@ -39,6 +41,10 @@ public class RoomManager : MonoBehaviour
     // 기타 버튼
     public GameObject inspectButton;
     public GameObject doorButton;
+    public GameObject studyInspectButton;
+
+    // 저택 공통 조사 시스템
+    public StudyInspectController studyInspectController;
 
     private bool forestDoorOpened = false;
 
@@ -83,15 +89,85 @@ public class RoomManager : MonoBehaviour
     // 집에서 뒤로가기를 시도했는지 확인
     private bool beyondDoorReturnAttempted = false;
 
+    // 저택 2층 방문 기록
+    private bool mansionStudyVisited = false;
+    private bool mansionBathroomVisited = false;
+
+    // 저택 아이템 획득 상태
+    private bool bathroomHealCollected = false;
+    private bool mansionItemInspectPlaying = false;
+
+    // 화장실 회복 아이템
+    [SerializeField]
+    private string bathroomHealItemName = "회복 물약";
+
+    private AudioSource inspectAudioSource;
+
+    private HashSet<string> completedInspectActions =
+        new HashSet<string>();
+
+    private bool dataInspectPlaying = false;
+
+    // 저택 퓨즈 조사
+    private bool spareFuseCollected = false;
+    private bool fuseInspectPlaying = false;
+
+    // 발전기 시스템
+    private bool mansionPowerRestored = false;
+    private bool generatorRepairPlaying = false;
+
+    // 배경들
+    public enum RoomType
+    {
+        ForestPath,
+        ForestCrossroad,
+        ForestLeft,
+        DeepForest,
+        FoggyForest,
+        OldCabin,
+        ForestDoor,
+        CabinEntrance,
+        // 문 너머의 새로운 장소
+        BeyondDoor,
+
+        // 저택 내부
+        MansionStudy,
+        MansionBasementEntrance,
+        UpstairsLanding, // 저택 2층 계단참
+        MansionHallway, // 저택 1층 복도
+        MansionBathroom, // 저택 2층 화장실
+        MansionGeneratorRoom // 실제 발전기실
+    }
+
+    private RoomType currentRoom = RoomType.ForestPath;
+
+#if UNITY_EDITOR
+
+    public enum DebugCheckpoint
+    {
+        MansionLivingRoom,
+        UpstairsLanding,
+        MansionStudy,
+        MansionBathroom,
+        MansionHallway,
+    }
+
+    [Header("개발자 전용 체크 포인트")]
+    [SerializeField]
+    private DebugCheckpoint debugCheckpoint =
+        DebugCheckpoint.MansionStudy;
+
+#endif
+
     private void ApplyRoomBackground(RoomData roomData)
     {
-        if(roomData == null)
+        if (roomData == null)
         {
             Debug.LogWarning("RoomData가 연결되지 않았습니다.");
             return;
         }
 
-        if(roomData.background == null)
+        if (roomData.background == null)
         {
             Debug.LogWarning(
                 roomData.roomID + "의 배경 이미지가 없습니다."
@@ -99,8 +175,13 @@ public class RoomManager : MonoBehaviour
             return;
         }
 
-        // 기존 배경 Image 컴포넌트에 데이터 적용
-        backgroundImage.sprite = roomData.background;
+        // 전력 복구 상태에 맞춰 배경 선택
+        backgroundImage.sprite =
+            mansionPowerRestored &&
+            roomData.poweredBackground != null
+                ? roomData.poweredBackground
+                : roomData.background;
+
 
         Debug.Log(
             "RoomData 배경 적용: " + roomData.roomID
@@ -109,19 +190,19 @@ public class RoomManager : MonoBehaviour
 
     private RoomData GetTargetRoom(string choiceText)
     {
-        if(currentRoomData == null || currentRoomData.choices == null)
+        if (currentRoomData == null || currentRoomData.choices == null)
         {
             return null;
         }
 
-        foreach(RoomChoice choice in currentRoomData.choices)
+        foreach (RoomChoice choice in currentRoomData.choices)
         {
-            if(choice == null)
+            if (choice == null)
             {
                 continue;
             }
 
-            if(choice.choiceText == choiceText)
+            if (choice.choiceText == choiceText)
             {
                 Debug.Log(
                     "[이동 목적지] " +
@@ -148,7 +229,7 @@ public class RoomManager : MonoBehaviour
     {
         roomType = default(RoomType);
 
-        if(roomData == null)
+        if (roomData == null)
         {
             return false;
         }
@@ -194,7 +275,7 @@ public class RoomManager : MonoBehaviour
         ShowRoom();
 
         // 실제로 장소가 변경되었다면 인카운터 검사
-        if(previousRoom != currentRoom)
+        if (previousRoom != currentRoom)
         {
             CheckRoomEncounter();
         }
@@ -206,19 +287,19 @@ public class RoomManager : MonoBehaviour
 
     private RoomData FindRoomData(RoomType roomType)
     {
-        if(allRooms == null)
+        if (allRooms == null)
         {
             return null;
         }
 
-        foreach(RoomData room in allRooms)
+        foreach (RoomData room in allRooms)
         {
-            if(room == null)
+            if (room == null)
             {
                 continue;
             }
 
-            if(System.Enum.TryParse(
+            if (System.Enum.TryParse(
                 room.roomID,
                 true,
                 out RoomType parsedType)
@@ -234,7 +315,7 @@ public class RoomManager : MonoBehaviour
 
     private void ShowChoicesFromData()
     {
-        if(currentRoomData == null)
+        if (currentRoomData == null)
         {
             Debug.LogWarning("현재 RoomData가 없습니다.");
             return;
@@ -245,16 +326,16 @@ public class RoomManager : MonoBehaviour
         frontButton.SetActive(false);
         rightButton.SetActive(false);
         backButton.SetActive(false);
-        
-        if(currentRoomData.choices == null)
+
+        if (currentRoomData.choices == null)
         {
             return;
         }
 
         // RoomData에 등록된 선택지만 표시
-        foreach(RoomChoice choice in currentRoomData.choices)
+        foreach (RoomChoice choice in currentRoomData.choices)
         {
-            if(choice == null || choice.targetRoom == null)
+            if (choice == null || choice.targetRoom == null)
             {
                 continue;
             }
@@ -282,7 +363,7 @@ public class RoomManager : MonoBehaviour
 
     private void ShowDefaultDialogue()
     {
-        if(currentRoomData == null)
+        if (currentRoomData == null)
         {
             Debug.LogWarning("현재 RoomData가 없습니다.");
             return;
@@ -293,7 +374,7 @@ public class RoomManager : MonoBehaviour
 
     private bool HasRoomEvent(RoomEventType eventType)
     {
-        if(currentRoomData == null)
+        if (currentRoomData == null)
         {
             return false;
         }
@@ -310,14 +391,14 @@ public class RoomManager : MonoBehaviour
         }
 
         // DeepForest에서만 랜덤 인카운터 검사
-        if(!HasRoomEvent(RoomEventType.RandomEncounter))
+        if (!HasRoomEvent(RoomEventType.RandomEncounter))
         {
             return;
         }
 
         EncounterManager.EncounterType encounter = encounterManager.CheckEncounter();
 
-        if(encounter != EncounterManager.EncounterType.None)
+        if (encounter != EncounterManager.EncounterType.None)
         {
             leftButton.SetActive(false);
             frontButton.SetActive(false);
@@ -328,27 +409,106 @@ public class RoomManager : MonoBehaviour
         }
     }
 
-
-    // 배경들
-    public enum RoomType
+    private bool TryGetNextInspect(
+        out RoomInspectAction action,
+        out string actionID)
     {
-        ForestPath,
-        ForestCrossroad,
-        ForestLeft,
-        DeepForest,
-        FoggyForest,
-        OldCabin,
-        ForestDoor,
-        CabinEntrance,
-        // 문 너머의 새로운 장소
-        BeyondDoor,
+        action = null;
+        actionID = null;
 
-        // 저택 내부
-        MansionStudy,
-        MansionBasementEntrance
+        if (currentRoomData == null ||
+            currentRoomData.inspectActions == null)
+            return false;
+
+        for (int i = 0;
+             i < currentRoomData.inspectActions.Length;
+             i++)
+        {
+            string id = currentRoom.ToString() + "_" + i;
+
+            if (completedInspectActions.Contains(id))
+                continue;
+
+            RoomInspectAction candidate =
+                currentRoomData.inspectActions[i];
+
+            if (candidate == null)
+                continue;
+
+            action = candidate;
+            actionID = id;
+
+            return true;
+        }
+
+        return false;
     }
 
-    private RoomType currentRoom = RoomType.ForestPath;
+    // 공통 조사 실행 함수
+    private void InspectRoomDataEvent()
+    {
+        if (dataInspectPlaying)
+            return;
+
+        if (!TryGetNextInspect(
+            out RoomInspectAction action,
+            out string actionID))
+            return;
+
+        if (dialogueManager == null ||
+            action.dialogues == null ||
+            action.dialogues.Length == 0)
+        {
+            Debug.LogWarning("조사 대사가 설정되지 않았습니다.");
+            return;
+        }
+
+        if (!string.IsNullOrEmpty(action.rewardItem) &&
+            inventoryManager == null)
+        {
+            Debug.LogWarning("InventoryManager 연결이 없습니다.");
+            return;
+        }
+
+        RoomType inspectedRoom = currentRoom;
+
+        dataInspectPlaying = true;
+
+        if (houseInspectButton != null)
+            houseInspectButton.SetActive(false);
+
+        // 효과음이 등록된 경우에만 재생
+        if (inspectAudioSource != null &&
+            action.sound != null)
+        {
+            inspectAudioSource.PlayOneShot(action.sound);
+        }
+
+        dialogueManager.StartDialogue(
+            action.dialogues,
+            () =>
+            {
+                // 조사 완료 기록
+                completedInspectActions.Add(actionID);
+
+                // 보상 아이템 지급
+                if (!string.IsNullOrEmpty(action.rewardItem))
+                {
+                    inventoryManager.AddItem(
+                        action.rewardItem
+                    );
+                }
+
+                dataInspectPlaying = false;
+
+                if (currentRoom == inspectedRoom)
+                {
+                    RefreshDataInspectButton();
+                }
+            }
+        );
+    }
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -358,6 +518,40 @@ public class RoomManager : MonoBehaviour
 
     public void MoveForward()
     {
+        // 저택
+        if (currentRoom == RoomType.BeyondDoor)
+        {
+            // 저택 첫 방문 대사를 끝내기 전에는 이동 불가
+            if (!beyondDoorStoryCompleted)
+            {
+                Debug.Log("저택 첫 방문 대사 진행 중");
+                return;
+            }
+
+            // 거실 계단을 통해 2층으로 이동
+            currentRoom = RoomType.UpstairsLanding;
+            ShowRoom();
+            return;
+        }
+
+        // 2층 계단참에서 정면 서재로 이동
+        if (currentRoom == RoomType.UpstairsLanding)
+        {
+            currentRoom = RoomType.MansionStudy;
+            ShowRoom();
+            return;
+        }
+
+        
+        if (currentRoom == RoomType.MansionBasementEntrance)
+        {
+            currentRoom = RoomType.MansionGeneratorRoom;
+            ShowRoom();
+            return;
+        }
+
+
+
         // 게임 오버 상태라면 정지
         if (battleManager.isGameOver)
         {
@@ -406,6 +600,16 @@ public class RoomManager : MonoBehaviour
     {
         Debug.Log("MoveBack 실행: 현재 장소: " + currentRoom);
 
+        // 서재 또는 화장실일 떄
+        if(currentRoom == RoomType.MansionStudy ||
+            currentRoom == RoomType.MansionBathroom)
+        {
+            // 2층 계단 참으로 돌아가기
+            currentRoom = RoomType.UpstairsLanding;
+            ShowRoom();
+            return;
+        }
+
         if(currentRoom == RoomType.MansionStudy ||
             currentRoom == RoomType.MansionBasementEntrance)
         {
@@ -413,9 +617,35 @@ public class RoomManager : MonoBehaviour
             return;
         }
 
+        // 2층이거나 1층 복도일 때
+        if(currentRoom == RoomType.UpstairsLanding ||
+            currentRoom == RoomType.MansionHallway)
+        {
+            // 1층 거실로 돌아가기.
+            currentRoom = RoomType.BeyondDoor;
+            ShowRoom();
+            return;
+        }
+
+        // 지하 계단에서 1층 복도로 돌아가기
+        if (currentRoom == RoomType.MansionBasementEntrance)
+        {
+            currentRoom = RoomType.MansionHallway;
+            ShowRoom();
+            return;
+        }
+
+        // 발전기실에서 지하 계단으로 이동
+        if (currentRoom == RoomType.MansionGeneratorRoom)
+        {
+            currentRoom = RoomType.MansionBasementEntrance;
+            ShowRoom();
+            return;
+        }
+
 
         // BeyondDoor에서는 숲으로 돌아갈 수 없음
-        if(currentRoom == RoomType.BeyondDoor)
+        if (currentRoom == RoomType.BeyondDoor)
         {
             // 첫 방문 스토리가 진행 중이면 실행하지 않음
             if (!beyondDoorStoryCompleted ||
@@ -438,6 +668,17 @@ public class RoomManager : MonoBehaviour
             if(houseInspectButton != null)
             {
                 houseInspectButton.SetActive(false);
+            }
+
+            // 서재와 화장실에서 뒤로가기
+            if (currentRoom == RoomType.MansionStudy ||
+                currentRoom == RoomType.MansionBathroom)
+            {
+                Debug.Log("2층 계단참으로 돌아갑니다.");
+
+                currentRoom = RoomType.UpstairsLanding;
+                ShowRoom();
+                return;
             }
 
             string[] livingRoomDialogues =
@@ -533,8 +774,67 @@ public class RoomManager : MonoBehaviour
 
     public void MoveRight()
     {
+        if (currentRoom == RoomType.MansionHallway)
+        {
+            // 발전기실 열쇠가 없는 경우
+            if (!inventoryManager.HasItem("발전기실 열쇠"))
+            {
+                dialogueManager.StartDialogue(
+                    new string[]
+                    {
+                "* 문이 굳게 잠겨 있다.",
+                "유나: \"열쇠가 필요할 것 같아.\"",
+                "* 문에는 '발전기실'이라고 적혀 있다."
+                    }
+                );
+
+                return;
+            }
+
+            // 열쇠가 있는 경우
+            dialogueManager.StartDialogue(
+                new string[]
+                {
+            "* 유나는 발전기실 열쇠를 꺼냈다.",
+            "* 철컥!",
+            "* 잠겨 있던 문이 열렸다.",
+            "유나: \"아래로 내려가는 계단이 있네...\""
+                },
+                () =>
+                {
+                    currentRoom = RoomType.MansionBasementEntrance;
+                    ShowRoom();
+                }
+            );
+
+            return;
+        }
+
+        if (currentRoom == RoomType.BeyondDoor)
+        {
+            // 저택 첫 방문 대사를 끝내기 전에는 이동 불가
+            if (!beyondDoorStoryCompleted)
+            {
+                Debug.Log("저택 첫 방문 대사 진행 중");
+                return;
+            }
+
+            // 거실에서 오른쪽 복도로 이동
+            currentRoom = RoomType.MansionHallway;
+            ShowRoom();
+            return;
+        }
+
+        // 2층 계단참에서 오른쪽 화장실로 이동
+        if (currentRoom == RoomType.UpstairsLanding)
+        {
+            currentRoom = RoomType.MansionBathroom;
+            ShowRoom();
+            return;
+        }
+
         // 저택 거실에서 오른쪽을 누르면 지하 발전기실 입구로 이동
-        if(currentRoom == RoomType.BeyondDoor)
+        if (currentRoom == RoomType.BeyondDoor)
         {
             TryMoveByChoice("오른쪽");
             return;
@@ -570,7 +870,17 @@ public class RoomManager : MonoBehaviour
         // 현재 RoomType에 맞는 RoomData 검색
         RoomData foundData = FindRoomData(currentRoom);
 
-        if(foundData != null)
+        // 서재와 화장실 방문 여부 기록
+        if (currentRoom == RoomType.MansionStudy)
+        {
+            mansionStudyVisited = true;
+        }
+        else if (currentRoom == RoomType.MansionBathroom)
+        {
+            mansionBathroomVisited = true;
+        }
+
+        if (foundData != null)
         {
             currentRoomData = foundData;
             ApplyRoomBackground(currentRoomData);
@@ -600,11 +910,22 @@ public class RoomManager : MonoBehaviour
         bool isMansion =
             currentRoom == RoomType.BeyondDoor ||
             currentRoom == RoomType.MansionStudy ||
-            currentRoom == RoomType.MansionBasementEntrance;
+            currentRoom == RoomType.MansionBasementEntrance ||
+            currentRoom == RoomType.UpstairsLanding ||
+            currentRoom == RoomType.MansionHallway ||
+            currentRoom == RoomType.MansionBathroom;
 
         if(uiLayout != null)
         {
             uiLayout.ApplyLayout(isMansion);
+
+            // 저택 거실에서만 버튼 위치를 추가 조정
+            if (currentRoom == RoomType.BeyondDoor)
+            {
+                uiLayout.ApplyLivingRoomLayout();
+            }
+
+            // 2층 계단 참에서는 방문 기록 표시
         }
 
         switch (currentRoom)
@@ -833,6 +1154,8 @@ public class RoomManager : MonoBehaviour
                                     houseInspectButton.SetActive(
                                         !houseClueFound
                                     );
+
+                                    RefreshMansionInspectButton();
                                 }
                                 else
                                 {
@@ -883,6 +1206,33 @@ public class RoomManager : MonoBehaviour
 
                 break;
 
+            
+
+            case RoomType.UpstairsLanding:
+                ShowDefaultDialogue(); 
+                ShowChoicesFromData(); 
+                break;
+
+            case RoomType.MansionHallway:
+                ShowDefaultDialogue(); 
+                ShowChoicesFromData();
+
+                // 기존 오른쪽 버튼을 발전기실 문으로 사용
+                rightButton.SetActive(true);
+
+                TMPro.TMP_Text rightText = rightButton.GetComponentInChildren<TMPro.TMP_Text>(true);
+
+                if(rightText != null)
+                {
+                    rightText.text = "발전기실 문";
+                }
+                break;
+
+            case RoomType.MansionBathroom:
+                ShowDefaultDialogue();
+                ShowChoicesFromData();
+                break;
+
             case RoomType.MansionBasementEntrance:
                 // 지하 발전기실 입구 대사 표시
                 ShowDefaultDialogue();
@@ -890,14 +1240,208 @@ public class RoomManager : MonoBehaviour
                 // RoomData의 뒤로가기 버튼 표시
                 ShowChoicesFromData();
 
+                frontButton.SetActive(true);
+
+                TMP_Text frontText =
+                    frontButton.GetComponentInChildren<TMP_Text>(true);
+
+                if (frontText != null)
+                {
+                    frontText.text = "발전기실 입장";
+                }
+
                 break;
+
+            case RoomType.MansionGeneratorRoom:
+                {
+                    ShowDefaultDialogue();
+                    ShowChoicesFromData();
+                    break;
+                }
         }
 
         // 오두막 입구에서만 조사 버튼 표시
         inspectButton.SetActive(
             HasRoomEvent(RoomEventType.CabinClue)
         );
+
+        // 2층 계단참과 1층 복도에서 뒤로가기 버튼 표시
+        if (currentRoom == RoomType.UpstairsLanding ||
+            currentRoom == RoomType.MansionHallway ||
+            currentRoom == RoomType.MansionStudy ||
+            currentRoom == RoomType.MansionBathroom ||
+            currentRoom == RoomType.MansionBasementEntrance)
+        {
+            if (backButton != null)
+            {
+                backButton.SetActive(true);
+            }
+        }
+
+        // 2층 계단참에서 방문 기록에 맞춰 버튼 문구 갱신
+        // (기존 UI 배치 처리와 ShowChoicesFromData() 실행이 끝난 다음에 처리)
+        if (uiLayout != null)
+        {
+            // 2층 계단참에서는 방문 기록 표시
+            if(currentRoom == RoomType.UpstairsLanding)
+            {
+                uiLayout.UpdateUpstairsLandingLabels(
+                    mansionStudyVisited,
+                    mansionBathroomVisited
+                );
+            }
+
+            // 1층 거실로 돌아오면 문구 초기화
+            else if (currentRoom == RoomType.BeyondDoor)
+            {
+                uiLayout.UpdateLivingRoomFrontLabel();
+            }
+        }
+
+        // 기존 서재 전용 버튼은 사용하지 않음
+        // 조사 기능은 공통 버튼으로 실행
+        if (studyInspectButton != null)
+        {
+            studyInspectButton.SetActive(false);
+        }
+        // 공통 조사 버튼 갱신
+        RefreshMansionInspectButton();
+
+        // 현재 장소에 따라 공통 조사 버튼 위치 적용
+        if(uiLayout != null)
+        {
+            switch (currentRoom)
+            {
+                case RoomType.BeyondDoor:
+                    uiLayout.ApplyInspectPosition(
+                            uiLayout.livingRoomInspectPos
+                    );
+                    break;
+
+                case RoomType.MansionStudy:
+                    uiLayout.ApplyInspectPosition(
+                        uiLayout.studyInspectPos
+                    );
+                    break;
+
+                case RoomType.MansionBathroom:
+                    uiLayout.ApplyInspectPosition(
+                        uiLayout.bathroomInspectPos
+                    );
+                    break;
+            }
+        }
     }
+
+    private void RefreshDataInspectButton()
+    {
+        if (houseInspectButton == null ||
+            currentRoomData == null ||
+            currentRoomData.inspectActions == null ||
+            currentRoomData.inspectActions.Length == 0)
+            return;
+
+        bool hasAction = TryGetNextInspect(
+            out RoomInspectAction action,
+            out string actionID
+        );
+
+        houseInspectButton.SetActive(
+            hasAction && !dataInspectPlaying
+        );
+
+        if (!hasAction || dataInspectPlaying)
+            return;
+
+        TMPro.TMP_Text buttonText =
+            houseInspectButton.GetComponentInChildren
+            <TMPro.TMP_Text>(true);
+
+        if (buttonText != null)
+        {
+            buttonText.text = action.buttonText;
+        }
+    }
+
+    // 조사 버튼 변경
+    private void RefreshMansionInspectButton()
+    {
+        if (houseInspectButton == null)
+            return;
+
+        // 거실에서 조사 가능한 상태
+        bool canInspectLivingRoom =
+            currentRoom == RoomType.BeyondDoor &&
+            beyondDoorStoryCompleted &&
+            !beyondDoorStoryPlaying &&
+            !houseInspectPlaying &&
+            !fuseInspectPlaying &&
+            (!houseClueFound || !spareFuseCollected);
+
+        // 사진 조사
+        bool canInspectPhoto =
+            canInspectLivingRoom &&
+            !houseClueFound;
+
+        // 예비 퓨즈 조사
+        bool canInspectFuse =
+            canInspectLivingRoom &&
+            houseClueFound &&
+            !spareFuseCollected;
+
+        // 서재 조사
+        bool canInspectStudy =
+            currentRoom == RoomType.MansionStudy;
+
+        bool canInspectGenerator =
+            currentRoom == RoomType.MansionGeneratorRoom &&
+            !generatorRepairPlaying;
+
+        // 화장실 조사
+        bool canInspectBathroom =
+            currentRoom == RoomType.MansionBathroom &&
+            !bathroomHealCollected &&
+            !mansionItemInspectPlaying;
+
+        bool showButton =
+            canInspectPhoto ||
+            canInspectFuse ||
+            canInspectStudy ||
+            canInspectBathroom ||
+            canInspectGenerator;
+
+        houseInspectButton.SetActive(showButton);
+
+        if (!showButton)
+            return;
+
+        TMPro.TMP_Text buttonText =
+            houseInspectButton.GetComponentInChildren<TMPro.TMP_Text>(true);
+
+        // 버튼 문구 설정
+        if (buttonText == null)
+            return;
+
+        if (canInspectPhoto)
+            buttonText.text = houseClueFound ? "테이블 조사" : "사진 조사";
+
+        else if (canInspectFuse)
+            buttonText.text = "테이블 조사";
+
+        else if (canInspectStudy)
+            buttonText.text = "책상 조사";
+
+        else if (canInspectBathroom)
+            buttonText.text = "수납장 조사";
+
+        else if (canInspectGenerator)
+        {
+            buttonText.text = mansionPowerRestored
+                ? "발전기 확인"
+                : "발전기 조사";
+        }
+    }
+
 
     void HandleEncounter(EncounterManager.EncounterType type)
     {
@@ -1137,7 +1681,7 @@ public class RoomManager : MonoBehaviour
         );
     }
 
-    public void InpsectHouse()
+    public void InspectHouse()
     {
         // BeyondDoor에서만 실행
         if(currentRoom != RoomType.BeyondDoor)
@@ -1202,7 +1746,306 @@ public class RoomManager : MonoBehaviour
 
                     // 뒤로가기를 시도하지 않았다면 버튼 복구
                     backButton.SetActive(!beyondDoorReturnAttempted);
+
+                    RefreshMansionInspectButton();
                 }
             });
     }
+
+
+    private void InspectLivingRoomTable()
+    {
+        if (currentRoom != RoomType.BeyondDoor ||
+            !houseClueFound ||
+            spareFuseCollected ||
+            fuseInspectPlaying)
+        {
+            return;
+        }
+
+        fuseInspectPlaying = true;
+
+        if (houseInspectButton != null)
+        {
+            houseInspectButton.SetActive(false);
+        }
+
+        string[] fuseDialogues =
+        {
+        "* 유나는 거실의 테이블을 살펴보았다.",
+        "* 테이블 아래에서 작은 서랍을 발견했다.",
+        "유나: \"뭔가 들어 있는데...?\"",
+        "* 서랍 안에는 예비 퓨즈가 들어 있었다.",
+        "유나: \"발전기를 수리할 때 필요하겠어.\"",
+        "* 예비 퓨즈를 획득했다."
+    };
+
+        dialogueManager.StartDialogue(
+            fuseDialogues,
+            () =>
+            {
+                if (!spareFuseCollected)
+                {
+                    if (!inventoryManager.HasItem("예비 퓨즈"))
+                    {
+                        inventoryManager.AddItem("예비 퓨즈");
+                    }
+
+                    spareFuseCollected = true;
+                }
+
+                fuseInspectPlaying = false;
+
+                if (currentRoom == RoomType.BeyondDoor)
+                {
+                    RefreshMansionInspectButton();
+                }
+            }
+        );
+    }
+
+    private void InspectBathroomCabinet()
+    {
+        if (mansionItemInspectPlaying ||
+            bathroomHealCollected)
+            return;
+
+        mansionItemInspectPlaying = true;
+
+        if (houseInspectButton != null)
+            houseInspectButton.SetActive(false);
+
+        dialogueManager.StartDialogue(
+            new string[]
+            {
+            "* 유나는 세면대 아래의 수납장을 열었다.",
+            "* 안쪽에는 오래된 수건과 작은 약병이 있었다.",
+            "유나: \"이건 아직 사용할 수 있겠어.\"",
+            "* 회복 물약을 획득했다."
+            },
+            () =>
+            {
+                if (!bathroomHealCollected)
+                {
+                    inventoryManager.AddItem(
+                        bathroomHealItemName
+                    );
+
+                    bathroomHealCollected = true;
+                }
+
+                mansionItemInspectPlaying = false;
+
+                if (currentRoom == RoomType.MansionBathroom)
+                    RefreshMansionInspectButton();
+            }
+        );
+    }
+
+    private void InspectGenerator()
+    {
+        if (generatorRepairPlaying)
+            return;
+
+        generatorRepairPlaying = true;
+
+        if (houseInspectButton != null)
+            houseInspectButton.SetActive(false);
+
+        // 이미 전력을 복구한 경우
+        if (mansionPowerRestored)
+        {
+            dialogueManager.StartDialogue(
+                new string[]
+                {
+                "* 발전기가 정상적으로 작동하고 있다.",
+                "유나: \"이제 다른 곳을 확인해 보자.\""
+                },
+                FinishGeneratorInspect
+            );
+
+            return;
+        }
+
+        // 예비 퓨즈가 없는 경우
+        if (!inventoryManager.HasItem("예비 퓨즈"))
+        {
+            dialogueManager.StartDialogue(
+                new string[]
+                {
+                "* 오래된 발전기가 멈춰 있다.",
+                "* 내부의 퓨즈가 손상된 것 같다.",
+                "유나: \"교체할 퓨즈가 필요하겠어.\""
+                },
+                FinishGeneratorInspect
+            );
+
+            return;
+        }
+
+        // 예비 퓨즈가 있는 경우
+        dialogueManager.StartDialogue(
+            new string[]
+            {
+            "* 유나는 발전기의 덮개를 열었다.",
+            "* 손상된 퓨즈를 발견했다.",
+            "유나: \"이걸 교체하면 되겠어.\"",
+            "* 예비 퓨즈를 끼워 넣었다.",
+            "* 발전기의 스위치를 올렸다.",
+            "* ...",
+            "* 발전기가 다시 작동하기 시작했다!",
+            "유나: \"됐다! 전기가 돌아왔어!\""
+            },
+            () =>
+            {
+                if (inventoryManager.RemoveItem("예비 퓨즈"))
+                {
+                    mansionPowerRestored = true;
+                    Debug.Log("저택 전력 복구 완료!");
+                }
+
+                FinishGeneratorInspect();
+
+                if (mansionPowerRestored &&
+                    currentRoom == RoomType.MansionGeneratorRoom)
+                {
+                    ShowRoom();
+                }
+            }
+        );
+    }
+
+    private void FinishGeneratorInspect()
+    {
+        generatorRepairPlaying = false;
+
+        if (currentRoom == RoomType.MansionGeneratorRoom)
+        {
+            RefreshMansionInspectButton();
+        }
+    }
+
+
+    public void InspectCurrentMansionRoom()
+    {
+
+        // 발전기실 조사
+        if (currentRoom == RoomType.MansionGeneratorRoom)
+        {
+            InspectGenerator();
+            return;
+        }
+
+        // RoomData에 조사 이벤트가 등록되어 있으면
+        // 데이터 기반 조사 시스템을 우선 사용
+        if (TryGetNextInspect(
+            out RoomInspectAction action,
+            out string actionID))
+        {
+            InspectRoomDataEvent();
+            return;
+        }
+
+        if (mansionItemInspectPlaying)
+        {
+            return;
+        }
+
+        switch (currentRoom)
+        {
+            // 1층 거실
+            case RoomType.BeyondDoor:
+                {
+                    if(!beyondDoorStoryCompleted ||
+                        beyondDoorStoryPlaying ||
+                        houseInspectPlaying ||
+                        fuseInspectPlaying)
+                    {
+                        return;
+                    }
+
+                    // 기존 사진 조사 기능 사용
+                    if (!houseClueFound)
+                    {
+                        // 처음에는 기존 사진 조사
+                        InspectHouse();
+                    }
+                    else if (!spareFuseCollected)
+                    {
+                        // 사진 조사 이후 테이블 조사
+                        InspectLivingRoomTable();
+                    }
+
+                    break;
+                }
+
+            // 2층 서재
+            case RoomType.MansionStudy:
+                {
+                    // 기존 서재 조사 기능 사용
+                    if (studyInspectController != null)
+                    {
+                        studyInspectController.InspectStudy();
+                    }
+
+                    break;
+                }
+            case RoomType.MansionBathroom:
+                if (!bathroomHealCollected)
+                {
+                    InspectBathroomCabinet();
+                }
+                break;
+        }
+    }
+
+
+#if UNITY_EDITOR
+
+    [ContextMenu("DEBUG - 체크포인트로 이동")]
+    private void DebugMoveToCheckpoint()
+    {
+        if (!Application.isPlaying)
+        {
+            Debug.LogWarning("Play 모드에서 실행하세요.");
+            return;
+        }
+
+        // 저택 첫 방문 이벤트 완료 처리
+        beyondDoorStoryCompleted = true;
+        beyondDoorStoryPlaying = false;
+
+        // 진행 중인 거실 조사 상태 초기화
+        houseInspectPlaying = false;
+
+        switch (debugCheckpoint)
+        {
+            case DebugCheckpoint.MansionLivingRoom:
+                currentRoom = RoomType.BeyondDoor;
+                break;
+
+            case DebugCheckpoint.UpstairsLanding:
+                currentRoom = RoomType.UpstairsLanding;
+                break;
+
+            case DebugCheckpoint.MansionStudy:
+                currentRoom = RoomType.MansionStudy;
+                break;
+
+            case DebugCheckpoint.MansionBathroom:
+                currentRoom = RoomType.MansionBathroom;
+                break;
+
+            case DebugCheckpoint.MansionHallway:
+                currentRoom = RoomType.MansionHallway;
+                break;
+        }
+
+        ShowRoom();
+
+        Debug.Log("체크포인트 이동: " + currentRoom);
+    }
+
+#endif
+
 }
