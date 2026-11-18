@@ -142,7 +142,9 @@ public class RoomManager : MonoBehaviour
         UpstairsLanding, // 저택 2층 계단참
         MansionHallway, // 저택 1층 복도
         MansionBathroom, // 저택 2층 화장실
-        MansionGeneratorRoom // 실제 발전기실
+        MansionGeneratorRoom, // 실제 발전기실
+        MansionExitDoor, // 저택 출구
+        MazeEntrance // 미궁 입구
     }
 
     private RoomType currentRoom = RoomType.ForestPath;
@@ -575,6 +577,43 @@ public class RoomManager : MonoBehaviour
             return;
         }
 
+        // 저택 출구
+        if (currentRoom == RoomType.MansionExitDoor)
+        {
+            // 발전기가 꺼져 있다면 탈출 불가
+            if (!mansionPowerRestored)
+            {
+                dialogueManager.StartDialogue(
+                    new string[]
+                    {
+                        "* 문이 열리지 않는다.",
+                        "* 전자 잠금 장치에 전원이 들어오지 않는다.",
+                        "유나: \"발전기를 작동시켜야겠어.\""
+                    }
+                );
+
+                return;
+            }
+
+            // 발전기가 켜졌다면 미궁으로 이동
+            dialogueManager.StartDialogue(
+                new string[]
+                {
+                    "* 유나는 열린 출구를 향해 걸어갔다.",
+                    "* 차가운 바람이 얼굴을 스친다.",
+                    "유나: \"드디어 밖이야...\"",
+                    "* 하지만 저택 밖에는 끝없이 이어지는 미궁이 있었다.",
+                    "유나: \"...여긴 또 어디야?\""
+                },
+                () =>
+                {
+                    currentRoom = RoomType.MazeEntrance;
+                    ShowRoom();
+                }
+            );
+
+            return;
+        }
 
 
         // 게임 오버 상태라면 정지
@@ -664,6 +703,14 @@ public class RoomManager : MonoBehaviour
         if (currentRoom == RoomType.MansionGeneratorRoom)
         {
             currentRoom = RoomType.MansionBasementEntrance;
+            ShowRoom();
+            return;
+        }
+
+        // 저택 출구에서 복도로 이동
+        if (currentRoom == RoomType.MansionExitDoor)
+        {
+            currentRoom = RoomType.MansionHallway;
             ShowRoom();
             return;
         }
@@ -776,8 +823,18 @@ public class RoomManager : MonoBehaviour
 
     public void MoveLeft()
     {
+
+        if (currentRoom == RoomType.MansionHallway)
+        {
+            Debug.Log("저택 출구 버튼 클릭!");
+
+            currentRoom = RoomType.MansionExitDoor;
+            ShowRoom();
+            return;
+        }
+
         // 저택 거실에서 왼쪽을 누르면 서재로 이동
-        if(currentRoom == RoomType.BeyondDoor)
+        if (currentRoom == RoomType.BeyondDoor)
         {
             TryMoveByChoice("왼쪽");
             return;
@@ -791,6 +848,14 @@ public class RoomManager : MonoBehaviour
 
         if (currentRoom != RoomType.ForestCrossroad)
         {
+            return;
+        }
+
+        // 이름 변경: 저택 출구에서만 "저택 출구"로 변경
+        if (currentRoom == RoomType.MansionHallway)
+        {
+            currentRoom = RoomType.MansionExitDoor;
+            ShowRoom();
             return;
         }
 
@@ -961,7 +1026,8 @@ public class RoomManager : MonoBehaviour
             currentRoom == RoomType.UpstairsLanding ||
             currentRoom == RoomType.MansionHallway ||
             currentRoom == RoomType.MansionBathroom ||
-            currentRoom == RoomType.MansionGeneratorRoom;
+            currentRoom == RoomType.MansionGeneratorRoom ||
+            currentRoom == RoomType.MansionExitDoor;
 
         if(uiLayout != null)
         {
@@ -1276,6 +1342,17 @@ public class RoomManager : MonoBehaviour
                         ? "열린 발전기실 문"
                         : "발전기실 문";
                 }
+
+                // 왼쪽 버튼을 저택 출구로 사용
+                leftButton.SetActive(true);
+
+                TMP_Text exitText =
+                    leftButton.GetComponentInChildren<TMP_Text>(true);
+
+                if (exitText != null)
+                {
+                    exitText.text = "저택 출구";
+                }
                 break;
 
             case RoomType.MansionBathroom:
@@ -1303,6 +1380,65 @@ public class RoomManager : MonoBehaviour
                 break;
 
             case RoomType.MansionGeneratorRoom:
+                {
+                    ShowDefaultDialogue();
+                    ShowChoicesFromData();
+                    break;
+                }
+
+            case RoomType.MansionExitDoor:
+                {
+                    ShowDefaultDialogue();
+                    ShowChoicesFromData();
+
+                    // 전력 복구 여부에 따라 대사 변경
+                    if (mansionPowerRestored)
+                    {
+                        dialogueManager.StartDialogue(
+                            new string[]
+                            {
+                                "* 전원이 복구되면서 출구 문이 열렸다.",
+                                "유나: \"드디어 나갈 수 있겠어.\""
+                            },
+                            () =>
+                            {
+                                if (currentRoom == RoomType.MansionExitDoor)
+                                    backButton.SetActive(true);
+                            }
+                        );
+                    }
+                    else
+                    {
+                        dialogueManager.StartDialogue(
+                            new string[]
+                            {
+                                "* 출구 문은 굳게 닫혀 있다.",
+                                "유나: \"열리지 않아.\"",
+                                "* 옆에는 전자 잠금 장치가 있었다.",
+                                "유나: \"아무래도 전기를 복구해야 할 것 같아.\""
+                            },
+                            () =>
+                            {
+                                if (currentRoom == RoomType.MansionExitDoor)
+                                    backButton.SetActive(true);
+                            }
+                        );
+                    }
+
+                    frontButton.SetActive(true);
+
+                    TMP_Text doorText = frontButton.GetComponentInChildren<TMP_Text>(true);
+
+                    if (doorText != null)
+                    {
+                        doorText.text = mansionPowerRestored
+                            ? "저택 나가기"
+                            : "문 확인하기";
+                    }
+                    break;
+                }
+
+            case RoomType.MazeEntrance:
                 {
                     ShowDefaultDialogue();
                     ShowChoicesFromData();

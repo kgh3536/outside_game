@@ -2077,6 +2077,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2e81b8fedf7876848818df4ee16000c4, type: 2}
   - {fileID: 11400000, guid: a55a479579bb21147a59e0a31d4b54bd, type: 2}
   - {fileID: 11400000, guid: 19c15e0513deebd46a36122aa15d73aa, type: 2}
+  - {fileID: 11400000, guid: 807d406ced003d84fbfddfb687381b1a, type: 2}
   leftButton: {fileID: 10499571}
   frontButton: {fileID: 1868868561}
   rightButton: {fileID: 354045050}
@@ -2091,7 +2092,7 @@ MonoBehaviour:
   uiLayout: {fileID: 489265393}
   houseInspectButton: {fileID: 1955724668}
   bathroomHealItemName: "\uD68C\uBCF5 \uBB3C\uC57D"
-  debugCheckpoint: 2
+  debugCheckpoint: 4
 --- !u!4 &489265390
 Transform:
   m_ObjectHideFlags: 0

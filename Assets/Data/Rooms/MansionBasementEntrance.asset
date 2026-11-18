@@ -21,4 +21,5 @@ MonoBehaviour:
     targetRoom: {fileID: 11400000, guid: aa33128e1c6976e4984d03bc0ed02192, type: 2}
   roomEvent: 0
   alternateBackground: {fileID: 0}
+  poweredBackground: {fileID: 21300000, guid: d6aabcf7154589f49aa12c499389f995, type: 3}
   inspectActions: []
