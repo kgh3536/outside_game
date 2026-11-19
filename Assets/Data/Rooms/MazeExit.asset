@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 461e72259d23534419c3e3146787edc6, type: 3}
+  m_Name: MazeExit
+  m_EditorClassIdentifier: Assembly-CSharp::RoomData
+  roomID: MazeExit
+  background: {fileID: 8471049011939544489, guid: a4a69b641b600f04cbdd6c89a24cb287, type: 3}
+  alternateBackgruond: {fileID: 0}
+  defaultDialogue: "* \uB9C8\uCE68\uB0B4 \uBBF8\uB85C\uC758 \uCCA0\uBB38\uC5D0 \uB2E4\uB2E4\uB790\uB2E4."
+  choices: []
+  roomEvent: 0
+  alternateBackground: {fileID: 0}
+  poweredBackground: {fileID: 0}
+  inspectActions: []

@@ -2078,6 +2078,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a55a479579bb21147a59e0a31d4b54bd, type: 2}
   - {fileID: 11400000, guid: 19c15e0513deebd46a36122aa15d73aa, type: 2}
   - {fileID: 11400000, guid: 807d406ced003d84fbfddfb687381b1a, type: 2}
+  - {fileID: 11400000, guid: eae78dc97cffec944a23d729e187dd63, type: 2}
+  - {fileID: 11400000, guid: 1e015558d3ca66840860b051042c12d2, type: 2}
+  - {fileID: 11400000, guid: 01b0403c75dabf44c95e50f70c4c594e, type: 2}
+  - {fileID: 11400000, guid: 0bf39115dd6df4f4a98f2dbc620738b0, type: 2}
+  - {fileID: 11400000, guid: 64743d46d24aaf149ac8afc41df836c2, type: 2}
   leftButton: {fileID: 10499571}
   frontButton: {fileID: 1868868561}
   rightButton: {fileID: 354045050}
@@ -2092,7 +2097,15 @@ MonoBehaviour:
   uiLayout: {fileID: 489265393}
   houseInspectButton: {fileID: 1955724668}
   bathroomHealItemName: "\uD68C\uBCF5 \uBB3C\uC57D"
-  debugCheckpoint: 4
+  mazeBackgrounds:
+  - {fileID: -9062087681715305135, guid: 54e489a6486948548af9b52bffb9f138, type: 3}
+  - {fileID: 4488474197684358003, guid: bb8fd30e6d385264688dc087ce3d02f0, type: 3}
+  - {fileID: 4317670303412615048, guid: 9dc38616aca97a3489245c7c1a3efa97, type: 3}
+  - {fileID: 6358499421149019252, guid: 3ea4cb68572608f4fbbc72fad700629c, type: 3}
+  - {fileID: -5944966522645566026, guid: f7306b9a6d676ab40b15af943abd99f6, type: 3}
+  mazeExitOpenedSprite: {fileID: 0}
+  mazeBossStartCount: 30
+  debugCheckpoint: 7
 --- !u!4 &489265390
 Transform:
   m_ObjectHideFlags: 0
@@ -5031,6 +5044,8 @@ MonoBehaviour:
   enemyCurrentHP: 0
   playerAttack: 10
   enemyAttack: 5
+  bossMaxHP: 60
+  bossAttack: 8
   isBattleActive: 0
   isGameOver: 0
   roomManager: {fileID: 489265389}

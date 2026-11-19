@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 461e72259d23534419c3e3146787edc6, type: 3}
+  m_Name: MazeEntrance
+  m_EditorClassIdentifier: Assembly-CSharp::RoomData
+  roomID: MazeEntrance
+  background: {fileID: 4800704153556510043, guid: 6b70cfd40718a7645ad41b51d9cc15fe, type: 3}
+  alternateBackgruond: {fileID: 0}
+  defaultDialogue: "* \uC800\uD0DD \uBC16\uC744 \uB098\uAC00\uC790 \uC54C \uC218\uC5C6\uB294 \uBBF8\uAD81\uC774 \uB208 \uC55E\uC5D0 \uD3BC\uCCE4\uB2E4."
+  choices: []
+  roomEvent: 0
+  alternateBackground: {fileID: 0}
+  poweredBackground: {fileID: 0}
+  inspectActions: []

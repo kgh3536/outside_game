@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 461e72259d23534419c3e3146787edc6, type: 3}
+  m_Name: MazeBossRoom
+  m_EditorClassIdentifier: Assembly-CSharp::RoomData
+  roomID: MazeBossRoom
+  background: {fileID: -3079140785712492458, guid: c8de5e52c60ecf145aaf7e666b6da28f, type: 3}
+  alternateBackgruond: {fileID: 0}
+  defaultDialogue: "* \uAC70\uB300\uD55C \uCCA0\uBB38 \uC55E\uC5D0 \uC815\uCCB4\uBD88\uBA85\uC758 \uC874\uC7AC\uAC00 \uC11C \uC788\uB2E4. "
+  choices: []
+  roomEvent: 0
+  alternateBackground: {fileID: 0}
+  poweredBackground: {fileID: 0}
+  inspectActions: []

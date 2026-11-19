@@ -122,6 +122,41 @@ public class RoomManager : MonoBehaviour
     // 문을 여는 대사 중복 실행 방지
     private bool generatorDoorOpening = false;
 
+    [Header("랜덤 미궁 배경")]
+    public Sprite[] mazeBackgrounds = new Sprite[5];
+
+    // 현재 미궁 배경 번호
+    private int currentMazeIndex = -1;
+
+    // 미궁에서 이동한 횟수
+    private int mazeMoveCount = 0;
+
+    private bool mazeBossEventStarted = false;
+
+    // 최쫑 보스 처치 여부
+    private bool mazeBossDefeated = false;
+
+    // 미궁 철문 개방
+    [SerializeField]
+    private Sprite mazeExitOpenedSprite;
+
+    private bool mazeExitDoorOpened = false;
+    private bool mazeExitDoorOpening = false;
+
+    public bool IsMazeBossRoom()
+    {
+        return currentRoom == RoomType.MazeBossRoom;
+    }
+
+    // 미궁 찐행 설정
+    [SerializeField]
+    private int mazeBossStartCount = 30;
+
+    // 미궁 이벤트가 진행 중인지 확인
+    private bool mazeEncounterActive = false;
+
+    private bool fairyEndingStarted = false;
+
     // 배경들
     public enum RoomType
     {
@@ -144,7 +179,12 @@ public class RoomManager : MonoBehaviour
         MansionBathroom, // 저택 2층 화장실
         MansionGeneratorRoom, // 실제 발전기실
         MansionExitDoor, // 저택 출구
-        MazeEntrance // 미궁 입구
+        MazeEntrance, // 미궁 입구
+        MazeExploration,
+        MazeBossRoom,
+        MazeExit,
+
+        MazeFairyEncounter
     }
 
     private RoomType currentRoom = RoomType.ForestPath;
@@ -158,6 +198,12 @@ public class RoomManager : MonoBehaviour
         MansionStudy,
         MansionBathroom,
         MansionHallway,
+
+        // 미궁 체크포인트
+        MazeEntrance,
+        MazeExploration,
+        MazeBossRoom,
+        MazeExit
     }
 
     [Header("개발자 전용 체크 포인트")]
@@ -615,6 +661,50 @@ public class RoomManager : MonoBehaviour
             return;
         }
 
+        // 미궁 입구에서 첫 랜덤 공간으로 진입
+        if (currentRoom == RoomType.MazeEntrance)
+        {
+            mazeMoveCount = 0;
+            currentMazeIndex = -1;
+            GenerateMazeRoom();
+            return;
+        }
+
+        // 미궁에서 앞으로 이동
+        if (currentRoom == RoomType.MazeExploration)
+        {
+            if (frontButton.activeSelf)
+                GenerateMazeRoom();
+
+            return;
+        }
+
+        if (currentRoom == RoomType.MazeExit)
+        {
+            // 철문 개방 대사 진행 중에는 이동 불가
+            if (mazeExitDoorOpening)
+                return;
+
+            // 문이 아직 닫혀 있다면 열기
+            if (!mazeExitDoorOpened)
+            {
+                OpenMazeExitDoor();
+            }
+            // 문이 열려 있다면 통과
+            else
+            {
+                PassMazeExitDoor();
+            }
+
+            return;
+        }
+
+        // 요정 등장 장소에서 앞으로 이동
+        if (currentRoom == RoomType.MazeFairyEncounter)
+        {
+            StartFairyEnding();
+            return;
+        }
 
         // 게임 오버 상태라면 정지
         if (battleManager.isGameOver)
@@ -715,6 +805,11 @@ public class RoomManager : MonoBehaviour
             return;
         }
 
+        if (currentRoom == RoomType.MazeExit)
+        {
+            OpenMazeExitDoor();
+            return;
+        }
 
         // BeyondDoor에서는 숲으로 돌아갈 수 없음
         if (currentRoom == RoomType.BeyondDoor)
@@ -781,6 +876,15 @@ public class RoomManager : MonoBehaviour
             // 실제 장소 이동 방지
             return;
         }
+
+        // 미궁에서는 뒤로갈 수 없음
+        if (currentRoom == RoomType.MazeEntrance ||
+            currentRoom == RoomType.MazeExploration ||
+            currentRoom == RoomType.MazeBossRoom)
+        {
+            return;
+        }
+
         // 게임 오버 상태라면 정지
         if (battleManager.isGameOver)
         {
@@ -837,6 +941,15 @@ public class RoomManager : MonoBehaviour
         if (currentRoom == RoomType.BeyondDoor)
         {
             TryMoveByChoice("왼쪽");
+            return;
+        }
+
+        
+        if (currentRoom == RoomType.MazeExploration)
+        {
+            if (leftButton.activeSelf)
+                GenerateMazeRoom();
+
             return;
         }
 
@@ -952,6 +1065,28 @@ public class RoomManager : MonoBehaviour
             return;
         }
 
+        // 미궁에서 오른쪽으로 이동
+        if (currentRoom == RoomType.MazeExploration)
+        {
+            Debug.Log("미궁 오른쪽 버튼 클릭! 현재 이미지 번호: "
+                      + currentMazeIndex);
+
+            // 오른쪽 길이 있는 미궁 배경만 이동 허용
+            if (currentMazeIndex == 0 ||
+                currentMazeIndex == 2 ||
+                currentMazeIndex == 4)
+            {
+                GenerateMazeRoom();
+            }
+            else
+            {
+                Debug.LogWarning("현재 미궁에는 오른쪽 길이 없습니다.");
+            }
+
+            return;
+        }
+
+
         // 게임 오버 상태라면 정지
         if (battleManager.isGameOver)
         {
@@ -970,6 +1105,13 @@ public class RoomManager : MonoBehaviour
     // 탐험 버튼 복구
     public void RestoreExplorationButtons()
     {
+        // 미궁 전투가 끝났을 때
+        if (currentRoom == RoomType.MazeExploration)
+        {
+            FinishMazeEncounter();
+            return;
+        }
+
         // 깊은 숲에서 전투가 끝났을 때
         if (currentRoom == RoomType.DeepForest)
         {
@@ -1442,8 +1584,75 @@ public class RoomManager : MonoBehaviour
                 {
                     ShowDefaultDialogue();
                     ShowChoicesFromData();
+
+                    frontButton.SetActive(true);
+                    backButton.SetActive(false);
+
+                    TMP_Text entranceText =
+                        frontButton.GetComponentInChildren<TMP_Text>(true);
+
+                    if(entranceText != null)
+                    {
+                        entranceText.text = "미궁 진입";
+                    }
                     break;
                 }
+
+            case RoomType.MazeExploration:
+                ShowMazeRoom();
+                break;
+
+            case RoomType.MazeBossRoom:
+                ShowDefaultDialogue();
+                ShowChoicesFromData();
+
+                // 보스 구역에서는 일반 탐험 버튼 숨기기
+                leftButton.SetActive(false);
+                frontButton.SetActive(false);
+                rightButton.SetActive(false);
+                backButton.SetActive(false);
+
+                break;
+
+            case RoomType.MazeExit:
+                ShowDefaultDialogue();
+                ShowChoicesFromData();
+
+                leftButton.SetActive(false);
+                rightButton.SetActive(false);
+                backButton.SetActive(false);
+
+                // 문을 여는 대사가 진행 중일 때만 버튼 숨기기
+                frontButton.SetActive(!mazeExitDoorOpening);
+
+                // 철문의 개방 상태에 따라 버튼 이름 변경
+                SetMazeButtonLabel(
+                    frontButton,
+                    mazeExitDoorOpened ? "문 통과" : "철문 열기"
+                );
+
+                // 문이 열린 상태라면 열린 배경 표시
+                if (mazeExitDoorOpened &&
+                    mazeExitOpenedSprite != null)
+                {
+                    backgroundImage.sprite = mazeExitOpenedSprite;
+                }
+
+                break;
+
+            case RoomType.MazeFairyEncounter:
+                {
+                    ShowDefaultDialogue();
+                    ShowChoicesFromData();
+
+                    leftButton.SetActive(false);
+                    frontButton.SetActive(false);
+                    rightButton.SetActive(false);
+                    backButton.SetActive(false);
+
+                    break;
+                }
+
         }
 
         // 오두막 입구에서만 조사 버튼 표시
@@ -1519,6 +1728,479 @@ public class RoomManager : MonoBehaviour
             }
         }
     }
+    private void GenerateMazeRoom()
+    {
+        // 게임 오버 상태라면 이동하지 않음
+        if (battleManager != null && battleManager.isGameOver)
+            return;
+
+        int nextIndex = Random.Range(0, 5);
+
+        // 바로 이전과 동일한 배경이 연속으로 나오지 않도록 처리
+        if (nextIndex == currentMazeIndex)
+        {
+            nextIndex = (nextIndex + Random.Range(1, 5)) % 5;
+        }
+
+        currentMazeIndex = nextIndex;
+        mazeMoveCount++;
+
+        // 쵲종 보스 구역에 도달했늕지 확인
+        if(mazeMoveCount >= mazeBossStartCount)
+        {
+            Debug.Log("미궁 최종 보스 구역 도달!");
+
+            currentRoom = RoomType.MazeBossRoom;
+
+            // 보스 방 배경 표시
+            ShowRoom();
+
+            // 보스 등장 대사 및 전투 시작
+            StartMazeBossEncounter();
+
+            return;
+        }
+
+        currentRoom = RoomType.MazeExploration;
+
+        Debug.Log("미궁 이동 횟수: " + mazeMoveCount);
+        Debug.Log("선택된 미궁 배경: " + currentMazeIndex);
+
+        ShowRoom();
+
+        // 보스 구역에 가까워졌다는 메시지
+        if (mazeMoveCount == mazeBossStartCount - 3)
+        {
+            // 대사 진행 중 방향 버튼 숨기기
+            leftButton.SetActive(false);
+            frontButton.SetActive(false);
+            rightButton.SetActive(false);
+
+            dialogueManager.StartDialogue(
+                new string[]
+                {
+                    "* 미궁을 한참 걷던 중, 멀리서 희미한 빛이 보였다.",
+                    "유나: 저 빛은 뭐지...?",
+                    "* 차가운 바람이 미궁 깊은 곳에서 불어왔다.",
+                    "유나: 혹시... 출구가 가까워진 걸까?"
+                },
+                () =>
+                {
+                    // 대사가 끝나면 원래 미궁 버튼 복구
+                    if (currentRoom == RoomType.MazeExploration)
+                    {
+                        ShowMazeRoom();
+                    }
+                }
+            );
+
+            return;
+        }
+
+        // 새로운 미궁 공간에 진입했을 때 이벤트 검사
+        CheckMazeEncounter();
+    }
+
+    private void ShowMazeRoom()
+    {
+        // 일반 이동 버튼 초기화
+        ShowChoicesFromData();
+
+        // 등록된 랜덤 미궁 배경 적용
+        if (mazeBackgrounds != null &&
+            currentMazeIndex >= 0 &&
+            currentMazeIndex < mazeBackgrounds.Length &&
+            mazeBackgrounds[currentMazeIndex] != null)
+        {
+            backgroundImage.sprite =
+                mazeBackgrounds[currentMazeIndex];
+        }
+        else
+        {
+            Debug.LogWarning("미궁 배경 이미지가 연결되지 않았습니다.");
+        }
+
+        // 배경 종류에 맞게 이동 방향 결정
+        bool canLeft =
+            currentMazeIndex == 0 ||
+            currentMazeIndex == 1 ||
+            currentMazeIndex == 3 ||
+            currentMazeIndex == 4;
+
+        bool canFront =
+            currentMazeIndex == 0 ||
+            currentMazeIndex == 1 ||
+            currentMazeIndex == 2 ||
+            currentMazeIndex == 3;
+
+        bool canRight =
+            currentMazeIndex == 0 ||
+            currentMazeIndex == 2 ||
+            currentMazeIndex == 4;
+
+
+        leftButton.SetActive(canLeft);
+        frontButton.SetActive(canFront);
+        rightButton.SetActive(canRight);
+
+        // 미궁에서는 돌아갈 수 없음
+        backButton.SetActive(false);
+
+        // 저택에서 변경되었던 버튼 문구 초기화
+        SetMazeButtonLabel(leftButton, "왼쪽");
+        SetMazeButtonLabel(frontButton, "앞으로");
+        SetMazeButtonLabel(rightButton, "오른쪽");
+
+        dialogueText.text =
+            "* 미궁의 길이 여러 방향으로 이어지고 있다.";
+    }
+
+    private void StartMazeBossEncounter()
+    {
+        // 보스 이벤트가 이미 시작되었다면 중복 실행 방지
+        if (mazeBossEventStarted)
+            return;
+
+        if (battleManager == null || dialogueManager == null)
+        {
+            Debug.LogError("보스 이벤트에 필요한 매니저가 없습니다.");
+            return;
+        }
+
+        mazeBossEventStarted = true;
+
+        // 보스 등장 중 이동 불가
+        leftButton.SetActive(false);
+        frontButton.SetActive(false);
+        rightButton.SetActive(false);
+        backButton.SetActive(false);
+
+        Debug.Log("미궁 최종 보스 등장!");
+
+        dialogueManager.StartDialogue(
+            new string[]
+            {
+                "* 미궁의 끝에 거대한 철문이 나타났다.",
+                "유나: 저기가... 출구인가?",
+                "* 하지만 철문 앞에는 거대한 형체가 서 있었다.",
+                "* 그것은 마치 누군가의 접근을 기다리고 있었던 것처럼 움직이지 않았다.",
+                "유나: 당신이 이 미궁의 수호자야...?",
+                "* 수호자가 천천히 유나를 향해 돌아섰다.",
+                "* 미궁의 최종 보스가 나타났다!"
+            },
+            () =>
+            {
+                battleManager.StartBattle();
+            }
+        );
+    }
+    public void OnMazeBossVictory()
+    {
+        if (currentRoom != RoomType.MazeBossRoom)
+            return;
+
+        if (mazeBossDefeated)
+            return;
+
+        mazeBossDefeated = true;
+
+        Debug.Log("미궁 최종 보스 처치 완료!");
+
+        // 철문 앞으로 이동
+        currentRoom = RoomType.MazeExit;
+        ShowRoom();
+
+        // 승리 대사 중 철문 열기 버튼 숨기기
+        frontButton.SetActive(false);
+
+        // 승리 대사를 한 문장씩 출력
+        dialogueManager.StartDialogue(
+            new string[]
+            {
+            "* 미궁의 수호자가 마침내 무너졌다.",
+            "유나: \"하아... 드디어 쓰러뜨렸어.\"",
+            "* 미궁을 뒤덮었던 불길한 기운이 사라졌다.",
+            "* 유나는 숨을 고른 뒤 거대한 철문 앞으로 다가갔다.",
+            "유나: \"이 문을 열면... 정말 밖으로 나갈 수 있는 걸까?\""
+            },
+            () =>
+            {
+                // 대사가 끝나면 철문 열기 버튼 표시
+                if (currentRoom == RoomType.MazeExit &&
+                    !mazeExitDoorOpened)
+                {
+                    frontButton.SetActive(true);
+                    SetMazeButtonLabel(frontButton, "철문 열기");
+
+                    Debug.Log("철문 열기 버튼 활성화 완료!");
+                }
+            }
+        );
+    }
+
+
+
+    private void OpenMazeExitDoor()
+    {
+        // 출구가 아니라면 실행하지 않음
+        if (currentRoom != RoomType.MazeExit)
+            return;
+
+        // 이미 열렸거나 개방 중이라면 실행하지 않음
+        if (mazeExitDoorOpened || mazeExitDoorOpening)
+            return;
+
+        mazeExitDoorOpening = true;
+
+        // 대사 중에는 열기 버튼 숨기기
+        frontButton.SetActive(false);
+
+        dialogueManager.StartDialogue(
+            new string[]
+            {
+            "* 유나는 거대한 철문 앞에 섰다.",
+            "유나: \"이 문만 지나가면...\"",
+            "* 유나는 조심스럽게 철문에 손을 가져갔다.",
+            "* 그 순간, 철문 안쪽에서 낮은 진동이 느껴졌다.",
+            "유나: \"어...?\"",
+            "* 쿠구구구궁...",
+            "* 무거운 철문이 천천히 양옆으로 열리기 시작했다.",
+            "* 문 너머는 짙은 안개에 가려져 아무것도 보이지 않는다.",
+            "유나: \"대체... 이 너머에는 뭐가 있는 거지?\""
+            },
+
+            () =>
+            {
+                Debug.Log("[철문] 대화 완료 콜백 실행");
+
+                mazeExitDoorOpened = true;
+                mazeExitDoorOpening = false;
+
+                Debug.Log("미궁 철문 개방 완료!");
+
+                ShowRoom();
+
+                dialogueText.text =
+                    "* 열린 철문 너머에서 낯선 기운이 흘러나온다.";
+            }
+        );
+    }
+
+
+    private void PassMazeExitDoor()
+    {
+        // 현재 장소가 미궁 출구인지 확인
+        if (currentRoom != RoomType.MazeExit)
+            return;
+
+        // 철문이 열리지 않았다면 통과 불가
+        if (!mazeExitDoorOpened)
+            return;
+
+        Debug.Log("미궁 철문 통과!");
+
+        // 요정이 있는 장소로 이동
+        currentRoom = RoomType.MazeFairyEncounter;
+        ShowRoom();
+
+        // 대사 진행 중 방향 버튼 숨기기
+        leftButton.SetActive(false);
+        frontButton.SetActive(false);
+        rightButton.SetActive(false);
+        backButton.SetActive(false);
+
+        // 철문을 통과한 직후의 대사
+        dialogueManager.StartDialogue(
+            new string[]
+            {
+            "* 유나는 조심스럽게 열린 철문을 통과했다.",
+            "* 차가운 바람이 얼굴을 스쳐 지나간다.",
+            "유나: \"여긴... 어디지?\"",
+            "* 주변은 짙은 안개로 뒤덮여 있다.",
+            "* 그 순간, 안개 너머에서 작은 빛이 반짝였다.",
+            "유나: \"...누구 있어?\""
+            },
+            () =>
+            {
+                Debug.Log("요정 등장 이벤트 시작 지점 도착!");
+
+                // 마지막 대사가 끝나면 앞으로 버튼 표시
+                if (currentRoom == RoomType.MazeFairyEncounter)
+                {
+                    frontButton.SetActive(true);
+                    SetMazeButtonLabel(frontButton, "앞으로");
+                }
+            }
+        );
+    }
+
+    private void StartFairyEnding()
+    {
+        // 엔딩 중복 실행 방지
+        if (fairyEndingStarted)
+            return;
+
+        fairyEndingStarted = true;
+
+        // 방향 버튼 숨기기
+        leftButton.SetActive(false);
+        frontButton.SetActive(false);
+        rightButton.SetActive(false);
+        backButton.SetActive(false);
+
+        dialogueManager.StartDialogue(
+            new string[]
+            {
+            "* 안개 너머에서 작은 빛이 모습을 드러냈다.",
+            "* 빛 속에는 날개를 가진 요정의 실루엣이 보였다.",
+            "유나: \"당신은... 누구세요?\"",
+            "요정: \"...이정도면 훌륭한데..?\"",
+            "요정: \"....앞날이 어떻게 될진 모르겠지만, 만족해.\"",
+            "요정: \"좋아, 이방인. 따라오라고.\""
+            },
+            () =>
+            {
+                Debug.Log("OUTSIDE 데모 엔딩 완료!");
+
+                dialogueText.text =
+                    "OUTSIDE\nTo Be Continued";
+            }
+        );
+    }
+
+
+    private void CheckMazeEncounter()
+    {
+        if (currentRoom != RoomType.MazeExploration ||
+            mazeEncounterActive ||
+            encounterManager == null)
+        {
+            return;
+        }
+
+        if (battleManager != null && battleManager.isGameOver)
+            return;
+
+        // 기존 EncounterManager로 무작위 결과 판정
+        EncounterManager.EncounterType result =
+            encounterManager.CheckEncounter();
+
+        Debug.Log("미궁 인카운터 결과: " + result);
+
+        // 아무 이벤트도 발생하지 않은 경우
+        if (result == EncounterManager.EncounterType.None)
+            return;
+
+        mazeEncounterActive = true;
+
+        // 이벤트 진행 중 방향 버튼 숨기기
+        leftButton.SetActive(false);
+        frontButton.SetActive(false);
+        rightButton.SetActive(false);
+        backButton.SetActive(false);
+
+        switch (result)
+        {
+            case EncounterManager.EncounterType.Trap:
+                {
+                    int randomDamage = Random.Range(8, 16);
+
+                    playerStatus.TakeDamage(randomDamage);
+
+                    dialogueManager.StartDialogue(
+                        new string[]
+                        {
+                    "* 발밑에서 이상한 소리가 들렸다.",
+                    "* 갑자기 바닥에서 날카로운 가시가 튀어나왔다!",
+                    "유나: \"아얏! 함정이었어!\"",
+                    $"* HP가 {randomDamage} 감소했다."
+                        },
+                        () =>
+                        {
+                            FinishMazeEncounter();
+                        }
+                    );
+
+                    break;
+                }
+
+            case EncounterManager.EncounterType.Item:
+                {
+                    dialogueManager.StartDialogue(
+                        new string[]
+                        {
+                    "* 미궁 한쪽에서 작은 보따리를 발견했다.",
+                    "유나: \"누가 이런 걸 두고 갔지?\"",
+                    "* 안에는 회복 물약이 들어 있었다.",
+                    "* 회복 물약을 획득했다."
+                        },
+                        () =>
+                        {
+                            inventoryManager.AddItem("회복 물약");
+                            FinishMazeEncounter();
+                        }
+                    );
+
+                    break;
+                }
+
+            case EncounterManager.EncounterType.Enemy:
+                {
+                    dialogueManager.StartDialogue(
+                        new string[]
+                        {
+                    "* 미궁 깊은 곳에서 발소리가 들린다.",
+                    "* 어둠 속에서 무언가 모습을 드러냈다.",
+                    "유나: \"뭐야... 적이잖아!\"",
+                    "* 적이 유나를 향해 달려들었다!"
+                        },
+                        () =>
+                        {
+                            battleManager.StartBattle();
+                        }
+                    );
+
+                    break;
+                }
+
+            default:
+                {
+                    FinishMazeEncounter();
+                    break;
+                }
+        }
+    }
+
+    // 미궁 종료
+    private void FinishMazeEncounter()
+    {
+        mazeEncounterActive = false;
+
+        if (currentRoom != RoomType.MazeExploration)
+            return;
+
+        if (battleManager != null && battleManager.isGameOver)
+            return;
+
+        // 현재 배경에 맞게 방향 버튼 복구
+        ShowMazeRoom();
+    }
+
+
+
+    private void SetMazeButtonLabel(GameObject button, string label)
+    {
+        if (button == null)
+            return;
+
+        TMP_Text buttonText =
+            button.GetComponentInChildren<TMP_Text>(true);
+
+        if (buttonText != null)
+            buttonText.text = label;
+    }
+
+
 
     private void RefreshDataInspectButton()
     {
@@ -2187,9 +2869,11 @@ public class RoomManager : MonoBehaviour
     }
 
 
+
 #if UNITY_EDITOR
 
     [ContextMenu("DEBUG - 체크포인트로 이동")]
+
     private void DebugMoveToCheckpoint()
     {
         if (!Application.isPlaying)
@@ -2198,15 +2882,40 @@ public class RoomManager : MonoBehaviour
             return;
         }
 
-        // 저택 첫 방문 이벤트 완료 처리
+        if (battleManager != null &&
+            (battleManager.isBattleActive || battleManager.isGameOver))
+        {
+            Debug.LogWarning(
+                "전투 중이거나 게임 오버 상태에서는 체크포인트 이동이 불가능합니다."
+            );
+            return;
+        }
+
+        // 기존 저택 디버그 설정
         beyondDoorStoryCompleted = true;
         beyondDoorStoryPlaying = false;
-
-        // 진행 중인 거실 조사 상태 초기화
         houseInspectPlaying = false;
+
+        // 미궁 체크포인트인지 검사
+        bool isMazeCheckpoint =
+            debugCheckpoint == DebugCheckpoint.MazeEntrance ||
+            debugCheckpoint == DebugCheckpoint.MazeExploration ||
+            debugCheckpoint == DebugCheckpoint.MazeBossRoom ||
+            debugCheckpoint == DebugCheckpoint.MazeExit;
+
+        if (isMazeCheckpoint)
+        {
+            // 이전 미궁 진행 상태 초기화
+            mazeMoveCount = 0;
+            currentMazeIndex = -1;
+            mazeEncounterActive = false;
+            mazeBossEventStarted = false;
+            mazeBossDefeated = false;
+        }
 
         switch (debugCheckpoint)
         {
+            // 기존 저택 체크포인트
             case DebugCheckpoint.MansionLivingRoom:
                 currentRoom = RoomType.BeyondDoor;
                 break;
@@ -2226,12 +2935,45 @@ public class RoomManager : MonoBehaviour
             case DebugCheckpoint.MansionHallway:
                 currentRoom = RoomType.MansionHallway;
                 break;
+
+            // 미궁 입구
+            case DebugCheckpoint.MazeEntrance:
+                currentRoom = RoomType.MazeEntrance;
+                break;
+
+            // 랜덤 미궁 탐험
+            case DebugCheckpoint.MazeExploration:
+                currentRoom = RoomType.MazeExploration;
+
+                // 최초 미궁 배경 지정
+                currentMazeIndex = Random.Range(0, 5);
+                mazeMoveCount = 1;
+                break;
+
+            // 최종 보스 방
+            case DebugCheckpoint.MazeBossRoom:
+                currentRoom = RoomType.MazeBossRoom;
+                mazeMoveCount = mazeBossStartCount;
+                break;
+
+            // 보스 처치 이후 철문 앞
+            case DebugCheckpoint.MazeExit:
+                currentRoom = RoomType.MazeExit;
+                mazeBossDefeated = true;
+                break;
         }
 
         ShowRoom();
 
+        // 보스 방으로 이동했다면 등장 이벤트 실행
+        if (currentRoom == RoomType.MazeBossRoom)
+        {
+            StartMazeBossEncounter();
+        }
+
         Debug.Log("체크포인트 이동: " + currentRoom);
     }
+
 
 #endif
 

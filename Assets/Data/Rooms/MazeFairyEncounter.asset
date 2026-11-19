@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 461e72259d23534419c3e3146787edc6, type: 3}
+  m_Name: MazeFairyEncounter
+  m_EditorClassIdentifier: Assembly-CSharp::RoomData
+  roomID: MazeFairyEncounter
+  background: {fileID: -2990309890484215505, guid: be290c927cda48744b09eedfff21d97a, type: 3}
+  alternateBackgruond: {fileID: 0}
+  defaultDialogue: "* \uCCA0\uBB38 \uB108\uBA38\uC5D0\uB294 \uCC25\uC740 \uC548\uAC1C\uAC00 \uAE54\uB824 \uC788\uB2E4."
+  choices: []
+  roomEvent: 0
+  alternateBackground: {fileID: 0}
+  poweredBackground: {fileID: 0}
+  inspectActions: []
