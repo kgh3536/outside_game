@@ -131,9 +131,77 @@ public class RoomManager : MonoBehaviour
     // 미궁에서 이동한 횟수
     private int mazeMoveCount = 0;
 
+    // 미궁 휴식 공간
+    [SerializeField]
+    private Sprite mazeRestAreaBackground;
+
+    [Range(0f, 1f)]
+    [SerializeField]
+    private float mazeRestChance = 0.15f;
+
+    [SerializeField]
+    private int mazeRestHealAmount = 25;
+
+    // 현재 휴식 공간에 있는지 확인
+    private bool mazeRestActive = false;
+
+    // 마지막으로 휴식 공간이 등장한 미궁 이동 횟수
+    private int lastMazeRestMoveCount = -1000;
+
+    // 미궁 보물 상자
+    [SerializeField]
+    private Sprite mazeTreasureBackground;
+
+    [Range(0f, 1f)]
+    [SerializeField]
+    private float mazeTreasureChance = 0.10f;
+
+    [SerializeField] 
+    private string mazeTreasureItemName = "회복 물약";
+
+    // 현재 보물상자 공간에 있는지 확인
+    private bool mazeTreasureActive = false;
+
+    // 마지막으로 보물상자가 등장한 이동 횟수
+    private int lastMazeTreasureMoveCount = -1000;
+
+    // 상자를 열었는지 확인
+    private bool mazeTreasureOpened = false;
+
+    // 상자 개방 대사 진행 여부
+    private bool mazeTreasureOpening = false;
+
+    // 도박꾼이 이번 미궁에서 등장했는지 확인
+    private bool mazeGamblerAppeared = false;
+
+    // 도박꾼이 등장하기 시작하는 미궁 이동 횟수
+    [SerializeField]
+    private int mazeGamblerStartMove = 11;
+
+    // "미궁 도박꾼"
+    [Range(0f, 1f)]
+    [SerializeField]
+    private float mazeGamblerChance = 0.12f;
+
+    // 마지막 도박꾼 등장 시점
+    private int lastMazeGamblerMoveCount = -1000;
+
+    // 도박꾼 이벤트 진행 상태
+    private enum MazeGamblerPhase
+    {
+        None,
+        Talking,
+        FirstChoice,
+        SecondChoice,
+        ReadyToLeave
+    }
+
+    private MazeGamblerPhase mazeGamblerPhase =
+        MazeGamblerPhase.None;
+     
     private bool mazeBossEventStarted = false;
 
-    // 최쫑 보스 처치 여부
+    // 최종 보스 처치 여부
     private bool mazeBossDefeated = false;
 
     // 미궁 철문 개방
@@ -143,14 +211,16 @@ public class RoomManager : MonoBehaviour
     private bool mazeExitDoorOpened = false;
     private bool mazeExitDoorOpening = false;
 
+
+
     public bool IsMazeBossRoom()
     {
         return currentRoom == RoomType.MazeBossRoom;
     }
 
-    // 미궁 찐행 설정
+    // 미궁 진행 설정
     [SerializeField]
-    private int mazeBossStartCount = 30;
+    private int mazeBossStartCount = 20;
 
     // 미궁 이벤트가 진행 중인지 확인
     private bool mazeEncounterActive = false;
@@ -591,6 +661,19 @@ public class RoomManager : MonoBehaviour
 
     public void MoveForward()
     {
+        // 도박꾼 이벤트 종료 후 탐험 재개 (먼저 실행)
+        if (currentRoom == RoomType.MazeExploration &&
+            mazeGamblerPhase != MazeGamblerPhase.None)
+        {
+            if (mazeGamblerPhase == MazeGamblerPhase.ReadyToLeave)
+            {
+                mazeGamblerPhase = MazeGamblerPhase.None;
+                GenerateMazeRoom();
+            }
+
+            return;
+        }
+
         // 저택
         if (currentRoom == RoomType.BeyondDoor)
         {
@@ -666,7 +749,46 @@ public class RoomManager : MonoBehaviour
         {
             mazeMoveCount = 0;
             currentMazeIndex = -1;
+            mazeGamblerAppeared = false;
+            lastMazeRestMoveCount = -1000;
             GenerateMazeRoom();
+            return;
+        }
+
+        // 휴식 공간에서 탐험 재개
+        if (currentRoom == RoomType.MazeExploration &&
+            mazeRestActive)
+        {
+            mazeRestActive = false;
+
+            // 다음 랜덤 미궁 공간으로 이동
+            GenerateMazeRoom();
+
+            return;
+        }
+
+        // 보물상자 공간 처리
+        if (currentRoom == RoomType.MazeExploration &&
+            mazeTreasureActive)
+        {
+            // 상자를 여는 대사가 진행 중이라면 대기
+            if (mazeTreasureOpening)
+                return;
+
+            // 아직 상자를 열지 않았다면
+            if (!mazeTreasureOpened)
+            {
+                OpenMazeTreasure();
+            }
+            else
+            {
+                // 보물 획득 후 탐험 재개
+                mazeTreasureActive = false;
+                mazeTreasureOpened = false;
+
+                GenerateMazeRoom();
+            }
+
             return;
         }
 
@@ -927,6 +1049,17 @@ public class RoomManager : MonoBehaviour
 
     public void MoveLeft()
     {
+        // 도박꾼 선택지: 승부 수락
+        if (currentRoom == RoomType.MazeExploration &&
+            mazeGamblerPhase != MazeGamblerPhase.None)
+        {
+            if (mazeGamblerPhase == MazeGamblerPhase.FirstChoice)
+                PlayMazeGamblerFirst();
+            else if (mazeGamblerPhase == MazeGamblerPhase.SecondChoice)
+                PlayMazeGamblerSecond();
+
+            return;
+        }
 
         if (currentRoom == RoomType.MansionHallway)
         {
@@ -972,11 +1105,24 @@ public class RoomManager : MonoBehaviour
             return;
         }
 
+
         TryMoveByChoice("왼쪽");
     }
 
     public void MoveRight()
     {
+        // 도박꾼 선택지: 거절
+        if (currentRoom == RoomType.MazeExploration &&
+            mazeGamblerPhase != MazeGamblerPhase.None)
+        {
+            if (mazeGamblerPhase == MazeGamblerPhase.FirstChoice)
+                DeclineMazeGambler();
+            else if (mazeGamblerPhase == MazeGamblerPhase.SecondChoice)
+                StartMazeGamblerFarewell();
+
+            return;
+        }
+
         if (currentRoom == RoomType.MansionHallway)
         {
             // 이미 문을 열었다면
@@ -1085,7 +1231,6 @@ public class RoomManager : MonoBehaviour
 
             return;
         }
-
 
         // 게임 오버 상태라면 정지
         if (battleManager.isGameOver)
@@ -1797,7 +1942,25 @@ public class RoomManager : MonoBehaviour
             return;
         }
 
-        // 새로운 미궁 공간에 진입했을 때 이벤트 검사
+        // 휴식 공간이 등장했다면 일반 인카운터는 실행하지 않음
+        if (TryStartMazeRestArea())
+        {
+            return;
+        }
+
+        // 보물상자 공간 검사
+        if (TryStartMazeTreasureArea())
+        {
+            return;
+        }
+
+        // 도박꾼 NPC 이벤트
+        if (TryStartMazeGambler())
+        {
+            return;
+        }
+
+        // 기존 랜덤 인카운터
         CheckMazeEncounter();
     }
 
@@ -2170,6 +2333,460 @@ public class RoomManager : MonoBehaviour
                 }
         }
     }
+
+    private bool TryStartMazeRestArea()
+    {
+        // 일반 미궁 탐험 중에만 발생
+        if (currentRoom != RoomType.MazeExploration)
+            return false;
+
+        // 다른 이벤트가 진행 중이면 발생하지 않음
+        if (mazeRestActive || mazeEncounterActive)
+            return false;
+
+        // 미궁에 처음 진입한 직후에는 발생하지 않음
+        if (mazeMoveCount < 3)
+            return false;
+
+        // 마지막 휴식 공간 이후 3턴 동안 재등장 방지
+        if(mazeMoveCount - lastMazeRestMoveCount <= 3)
+        {
+            Debug.Log("[휴식] 재등장 대기 중! 마지막 휴식: " +
+                +lastMazeRestMoveCount
+                + " / 현재 이동: " + mazeMoveCount);
+
+            return false;
+        }
+
+        // 휴식 공간 이미지가 없다면 실행하지 않음
+        if (mazeRestAreaBackground == null)
+            return false;
+
+        // 15% 확률 판정
+        if (Random.value >= mazeRestChance)
+            return false;
+
+        Debug.Log("미궁 휴식 공간 발견!");
+
+        // 이번 휴식 공간의 이동 횟수 기록
+        lastMazeRestMoveCount = mazeMoveCount;
+
+        mazeRestActive = true;
+
+        // 휴식 공간 배경으로 변경
+        backgroundImage.sprite = mazeRestAreaBackground;
+
+        // 대사 진행 중 이동 버튼 숨기기
+        leftButton.SetActive(false);
+        frontButton.SetActive(false);
+        rightButton.SetActive(false);
+        backButton.SetActive(false);
+
+        dialogueManager.StartDialogue(
+            new string[]
+            {
+                "* 미궁을 걷던 중 작은 공간을 발견했다.",
+                "* 이곳에는 따뜻한 빛이 희미하게 퍼져 있다.",
+                "유나: 여긴... 다른 곳보다 조용하네.",
+                "* 주변에서는 적의 기척이 느껴지지 않는다.",
+                "유나: 잠깐 쉬어 가도 괜찮겠어.",
+                "* 유나는 잠시 앉아 지친 몸을 쉬었다."
+            },
+            () =>
+            {
+                if (currentRoom != RoomType.MazeExploration ||
+                    !mazeRestActive)
+                    return;
+
+                // 회복 전 HP 저장
+                int beforeHP = playerStatus.currentHP;
+
+                // 플레이어 HP 회복
+                playerStatus.Heal(mazeRestHealAmount);
+
+                // 실제 회복량 계산
+                int healedHP = playerStatus.currentHP - beforeHP;
+
+                if (healedHP > 0)
+                {
+                    dialogueText.text =
+                        $"* 휴식을 취해 HP가 {healedHP} 회복되었다.";
+                }
+                else
+                {
+                    dialogueText.text =
+                        "* 체력이 이미 가득 차 있다.";
+                }
+
+                // 다시 탐험할 수 있도록 버튼 표시
+                frontButton.SetActive(true);
+                SetMazeButtonLabel(frontButton, "탐험 계속");
+
+                Debug.Log("미궁 휴식 완료! 회복 HP: " + healedHP);
+            }
+        );
+
+        return true;
+    }
+
+    private bool TryStartMazeTreasureArea()
+    {
+        // 일반 미궁에서만 발생
+        if (currentRoom != RoomType.MazeExploration)
+            return false;
+
+        // 다른 이벤트 중에는 발생하지 않음
+        if (mazeRestActive || mazeEncounterActive ||
+            mazeTreasureActive)
+            return false;
+
+        // 미궁 진입 직후에는 등장하지 않음
+        if (mazeMoveCount < 3)
+            return false;
+
+        // 마지막 보물상자 이후 3턴 제한
+        if (mazeMoveCount - lastMazeTreasureMoveCount <= 3)
+            return false;
+
+        // 배경 및 인벤토리 연결 확인
+        if (mazeTreasureBackground == null ||
+            inventoryManager == null)
+            return false;
+
+        // 보물상자 등장 확률 판정
+        if (Random.value >= mazeTreasureChance)
+            return false;
+
+        Debug.Log("미궁 보물상자 발견!");
+
+        lastMazeTreasureMoveCount = mazeMoveCount;
+        mazeTreasureActive = true;
+        mazeTreasureOpened = false;
+        mazeTreasureOpening = false;
+
+        // 보물상자 배경 표시
+        backgroundImage.sprite = mazeTreasureBackground;
+
+        // 방향 버튼 숨기기
+        leftButton.SetActive(false);
+        rightButton.SetActive(false);
+        backButton.SetActive(false);
+
+        // 상자를 열 수 있는 버튼 표시
+        frontButton.SetActive(true);
+        SetMazeButtonLabel(frontButton, "상자 열기");
+
+        dialogueText.text =
+            "* 미궁 한쪽에서 오래된 보물상자를 발견했다.";
+
+        return true;
+    }
+
+    private bool TryStartMazeGambler()
+    {
+        // 일반 미궁 탐험 중에만 등장
+        if (currentRoom != RoomType.MazeExploration)
+            return false;
+
+        // 이미 등장했다면 다시 등장하지 않음
+        if (mazeGamblerAppeared)
+            return false;
+
+        // 다른 이벤트 진행 중이라면 등장하지 않음
+        if (mazeRestActive ||
+            mazeTreasureActive ||
+            mazeEncounterActive ||
+            mazeGamblerPhase != MazeGamblerPhase.None)
+            return false;
+
+        // 10턴이 지난 뒤부터 등장 가능
+        if (mazeMoveCount < mazeGamblerStartMove)
+            return false;
+
+        // 등장에 필요한 매니저 확인
+        if (dialogueManager == null ||
+            inventoryManager == null ||
+            playerStatus == null)
+            return false;
+
+        // 랜덤 등장 확률 판정
+        if (Random.value >= mazeGamblerChance)
+            return false;
+
+        // 등장한 순간 기록
+        // 이후에는 다시 등장하지 않음
+        mazeGamblerAppeared = true;
+
+        mazeGamblerPhase = MazeGamblerPhase.Talking;
+
+        Debug.Log(
+            "도박꾼 최초 등장! 미궁 이동 횟수: " +
+            mazeMoveCount
+        );
+
+        HideMazeGamblerButtons();
+
+        dialogueManager.StartDialogue(
+            new string[]
+            {
+            "* 미궁의 한쪽에서 낯선 인물이 모습을 드러냈다.",
+            "* 그는 손에 윷가락 하나를 들고 있었다.",
+            "도박꾼: \"어서 오게, 이방인.\"",
+            "도박꾼: \"나와 재미있는 승부를 해보지 않겠나?\"",
+            "도박꾼: \"모 아니면 도. 운을 시험해 보라고.\""
+            },
+            () =>
+            {
+                ShowMazeGamblerChoices(false);
+            }
+        );
+
+        return true;
+    }
+
+
+    private void HideMazeGamblerButtons()
+    {
+        leftButton.SetActive(false);
+        frontButton.SetActive(false);
+        rightButton.SetActive(false);
+        backButton.SetActive(false);
+    }
+
+    private void ShowMazeGamblerChoices(bool secondGame)
+    {
+        mazeGamblerPhase = secondGame
+            ? MazeGamblerPhase.SecondChoice
+            : MazeGamblerPhase.FirstChoice;
+
+        leftButton.SetActive(true);
+        rightButton.SetActive(true);
+        frontButton.SetActive(false);
+        backButton.SetActive(false);
+
+        SetMazeButtonLabel(
+            leftButton,
+            secondGame ? "더 도전한다" : "승부한다"
+        );
+
+        SetMazeButtonLabel(
+            rightButton,
+            secondGame ? "그만둔다" : "거절한다"
+        );
+
+        dialogueText.text = secondGame
+            ? "도박꾼: \"혹시 더 큰 보상을 원해? 위험은 커질 거야.\""
+            : "* 도박꾼의 제안을 받아들이겠는가?";
+    }
+
+
+    private void PlayMazeGamblerFirst()
+    {
+        mazeGamblerPhase = MazeGamblerPhase.Talking;
+        HideMazeGamblerButtons();
+
+        // 0: 모, 1: 도
+        bool isMo = Random.Range(0, 2) == 0;
+
+        int damage = 0;
+
+        if (isMo)
+        {
+            // 승리 보상
+            inventoryManager.AddItem("회복 물약");
+        }
+        else
+        {
+            // 패배해도 HP 최소 1 유지
+            damage = Mathf.Min(
+                10,
+                Mathf.Max(0, playerStatus.currentHP - 1)
+            );
+
+            if (damage > 0)
+                playerStatus.TakeDamage(damage);
+        }
+
+        dialogueManager.StartDialogue(
+            new string[]
+            {
+            "* 유나는 조심스럽게 윷가락을 집어 들었다.",
+            "* 그리고 바닥을 향해 던졌다.",
+            isMo
+                ? "* 결과는 모!"
+                : "* 결과는 도!",
+            isMo
+                ? "도박꾼: \"축하하네! 회복 물약을 하나 주지.\""
+                : $"도박꾼: \"아쉽군! HP가 {damage} 감소했어.\""
+            },
+            () =>
+            {
+                // 첫 승부가 끝나면 추가 승부 제안
+                ShowMazeGamblerChoices(true);
+            }
+        );
+    }
+
+    private void PlayMazeGamblerSecond()
+    {
+        mazeGamblerPhase = MazeGamblerPhase.Talking;
+        HideMazeGamblerButtons();
+
+        // 0: 모, 1: 빽도
+        bool isMo = Random.Range(0, 2) == 0;
+
+        int damage = 0;
+        int healedHP = 0;
+
+        if (isMo)
+        {
+            // 추가 승리 보상
+            inventoryManager.AddItem("회복 물약");
+
+            int beforeHP = playerStatus.currentHP;
+            playerStatus.Heal(25);
+            healedHP = playerStatus.currentHP - beforeHP;
+        }
+        else
+        {
+            // 더 큰 피해, HP 최소 1 유지
+            damage = Mathf.Min(
+                20,
+                Mathf.Max(0, playerStatus.currentHP - 1)
+            );
+
+            if (damage > 0)
+                playerStatus.TakeDamage(damage);
+        }
+
+        dialogueManager.StartDialogue(
+            new string[]
+            {
+            "도박꾼: \"키히히. 그럼 좋아.\"",
+            "* 도박꾼은 윷가락 하나를 들더니 앞 면에 \"X\"를 치고 유나에게 건넸다.",
+            "도박꾼: \"모 아니면 도가 아닌 모 아니면 빽도로!\"",
+            "도박꾼: \"빽도가 나오면 더 큰 위험을 감수해야 할 거다. 자, 던져!\"",
+            "* 유나는 다시 한번 윷가락을 던졌다.",
+            isMo ? "* 결과는 모!" : "* 결과는 빽도!",
+            isMo
+                ? $"* 회복 물약 1개를 획득하고 HP를 {healedHP} 회복했다."
+                : $"* HP가 {damage} 감소했다."
+            },
+            () =>
+            {
+                StartMazeGamblerFarewell();
+            }
+        );
+    }
+
+
+    // 첫 제안을 거절한 경우
+    private void DeclineMazeGambler()
+    {
+        mazeGamblerPhase = MazeGamblerPhase.Talking;
+        HideMazeGamblerButtons();
+
+        dialogueManager.StartDialogue(
+            new string[]
+            {
+            "도박꾼: \"시시한 놈이네.\"",
+            "* 도박꾼은 기척도 없이 사라졌다."
+            },
+            () =>
+            {
+                ShowMazeGamblerContinue();
+            }
+        );
+    }
+
+    // 승부에 참여한 뒤 작별하는 경우
+    private void StartMazeGamblerFarewell()
+    {
+        mazeGamblerPhase = MazeGamblerPhase.Talking;
+        HideMazeGamblerButtons();
+
+        dialogueManager.StartDialogue(
+            new string[]
+            {
+            "유나: \"근데 당신은 누구세요?\"",
+            "도박꾼: \"나? 신경쓰지 말게. 가던 길이나 가라고, 이방인.\"",
+            "* 그리고 주인은 유나가 더 말할 틈도 없이 곧바로 사라졌다."
+            },
+            () =>
+            {
+                ShowMazeGamblerContinue();
+            }
+        );
+    }
+
+    // 도박꾼 이벤트 종료 후 탐험 버튼 표시
+    private void ShowMazeGamblerContinue()
+    {
+        if (currentRoom != RoomType.MazeExploration)
+            return;
+
+        mazeGamblerPhase = MazeGamblerPhase.ReadyToLeave;
+
+        HideMazeGamblerButtons();
+
+        frontButton.SetActive(true);
+        SetMazeButtonLabel(frontButton, "탐험 계속");
+
+        dialogueText.text =
+            "* 도박꾼이 사라졌다. 다시 길을 떠날 수 있다.";
+    }
+
+
+    // 미궁 보물상자 열기
+    private void OpenMazeTreasure()
+    {
+        if (currentRoom != RoomType.MazeExploration ||
+            !mazeTreasureActive ||
+            mazeTreasureOpened ||
+            mazeTreasureOpening)
+            return;
+
+        mazeTreasureOpening = true;
+
+        // 상자 개방 대사 중 버튼 숨기기
+        frontButton.SetActive(false);
+
+        dialogueManager.StartDialogue(
+            new string[]
+            {
+            "* 유나는 조심스럽게 보물상자를 열었다.",
+            "* 끼이이익...",
+            "* 상자 안에서 작은 물약을 발견했다.",
+            "유나: \"회복 물약이네! 다행이야.\"",
+            "* 회복 물약을 획득했다."
+            },
+            () =>
+            {
+                if (currentRoom != RoomType.MazeExploration ||
+                    !mazeTreasureActive)
+                    return;
+
+                // 아이템 지급
+                inventoryManager.AddItem(mazeTreasureItemName);
+
+                mazeTreasureOpened = true;
+                mazeTreasureOpening = false;
+
+                Debug.Log(
+                    "미궁 보물상자 획득: " +
+                    mazeTreasureItemName
+                );
+
+                dialogueText.text =
+                    "* 보물상자는 텅 비었다.";
+
+                // 탐험 재개 버튼 표시
+                frontButton.SetActive(true);
+                SetMazeButtonLabel(frontButton, "탐험 계속");
+            }
+        );
+    }
+
 
     // 미궁 종료
     private void FinishMazeEncounter()
@@ -2911,70 +3528,77 @@ public class RoomManager : MonoBehaviour
             mazeEncounterActive = false;
             mazeBossEventStarted = false;
             mazeBossDefeated = false;
+            mazeRestActive = false;
+            lastMazeRestMoveCount = -1000;
+            mazeTreasureActive = false;
+            mazeTreasureOpened = false;
+            mazeTreasureOpening = false;
+            lastMazeTreasureMoveCount = -1000;
+            mazeGamblerAppeared = false;
+            mazeGamblerPhase = MazeGamblerPhase.None;
+
+            switch (debugCheckpoint)
+            {
+                // 기존 저택 체크포인트
+                case DebugCheckpoint.MansionLivingRoom:
+                    currentRoom = RoomType.BeyondDoor;
+                    break;
+
+                case DebugCheckpoint.UpstairsLanding:
+                    currentRoom = RoomType.UpstairsLanding;
+                    break;
+
+                case DebugCheckpoint.MansionStudy:
+                    currentRoom = RoomType.MansionStudy;
+                    break;
+
+                case DebugCheckpoint.MansionBathroom:
+                    currentRoom = RoomType.MansionBathroom;
+                    break;
+
+                case DebugCheckpoint.MansionHallway:
+                    currentRoom = RoomType.MansionHallway;
+                    break;
+
+                // 미궁 입구
+                case DebugCheckpoint.MazeEntrance:
+                    currentRoom = RoomType.MazeEntrance;
+                    break;
+
+                // 랜덤 미궁 탐험
+                case DebugCheckpoint.MazeExploration:
+                    currentRoom = RoomType.MazeExploration;
+
+                    // 최초 미궁 배경 지정
+                    currentMazeIndex = Random.Range(0, 5);
+                    mazeMoveCount = 1;
+                    break;
+
+                // 최종 보스 방
+                case DebugCheckpoint.MazeBossRoom:
+                    currentRoom = RoomType.MazeBossRoom;
+                    mazeMoveCount = mazeBossStartCount;
+                    break;
+
+                // 보스 처치 이후 철문 앞
+                case DebugCheckpoint.MazeExit:
+                    currentRoom = RoomType.MazeExit;
+                    mazeBossDefeated = true;
+                    break;
+            }
+
+            ShowRoom();
+
+            // 보스 방으로 이동했다면 등장 이벤트 실행
+            if (currentRoom == RoomType.MazeBossRoom)
+            {
+                StartMazeBossEncounter();
+            }
+
+            Debug.Log("체크포인트 이동: " + currentRoom);
         }
-
-        switch (debugCheckpoint)
-        {
-            // 기존 저택 체크포인트
-            case DebugCheckpoint.MansionLivingRoom:
-                currentRoom = RoomType.BeyondDoor;
-                break;
-
-            case DebugCheckpoint.UpstairsLanding:
-                currentRoom = RoomType.UpstairsLanding;
-                break;
-
-            case DebugCheckpoint.MansionStudy:
-                currentRoom = RoomType.MansionStudy;
-                break;
-
-            case DebugCheckpoint.MansionBathroom:
-                currentRoom = RoomType.MansionBathroom;
-                break;
-
-            case DebugCheckpoint.MansionHallway:
-                currentRoom = RoomType.MansionHallway;
-                break;
-
-            // 미궁 입구
-            case DebugCheckpoint.MazeEntrance:
-                currentRoom = RoomType.MazeEntrance;
-                break;
-
-            // 랜덤 미궁 탐험
-            case DebugCheckpoint.MazeExploration:
-                currentRoom = RoomType.MazeExploration;
-
-                // 최초 미궁 배경 지정
-                currentMazeIndex = Random.Range(0, 5);
-                mazeMoveCount = 1;
-                break;
-
-            // 최종 보스 방
-            case DebugCheckpoint.MazeBossRoom:
-                currentRoom = RoomType.MazeBossRoom;
-                mazeMoveCount = mazeBossStartCount;
-                break;
-
-            // 보스 처치 이후 철문 앞
-            case DebugCheckpoint.MazeExit:
-                currentRoom = RoomType.MazeExit;
-                mazeBossDefeated = true;
-                break;
-        }
-
-        ShowRoom();
-
-        // 보스 방으로 이동했다면 등장 이벤트 실행
-        if (currentRoom == RoomType.MazeBossRoom)
-        {
-            StartMazeBossEncounter();
-        }
-
-        Debug.Log("체크포인트 이동: " + currentRoom);
-    }
 
 
 #endif
-
+    }
 }

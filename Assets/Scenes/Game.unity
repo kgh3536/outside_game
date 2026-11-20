@@ -2103,9 +2103,17 @@ MonoBehaviour:
   - {fileID: 4317670303412615048, guid: 9dc38616aca97a3489245c7c1a3efa97, type: 3}
   - {fileID: 6358499421149019252, guid: 3ea4cb68572608f4fbbc72fad700629c, type: 3}
   - {fileID: -5944966522645566026, guid: f7306b9a6d676ab40b15af943abd99f6, type: 3}
+  mazeRestAreaBackground: {fileID: -3971940407783711569, guid: bdd64e52b1070344b915aac1e75b7d2f, type: 3}
+  mazeRestChance: 0.15
+  mazeRestHealAmount: 25
+  mazeTreasureBackground: {fileID: -596483683312116104, guid: 8ddd916faa973184e9f12c88e855ad15, type: 3}
+  mazeTreasureChance: 0.1
+  mazeTreasureItemName: "\uD68C\uBCF5 \uBB3C\uC57D"
+  mazeGamblerStartMove: 11
+  mazeGamblerChance: 0.25
   mazeExitOpenedSprite: {fileID: 0}
   mazeBossStartCount: 30
-  debugCheckpoint: 7
+  debugCheckpoint: 5
 --- !u!4 &489265390
 Transform:
   m_ObjectHideFlags: 0
