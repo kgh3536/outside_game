@@ -198,6 +198,11 @@ public class RoomManager : MonoBehaviour
 
     private MazeGamblerPhase mazeGamblerPhase =
         MazeGamblerPhase.None;
+
+    // "미궁 함정 설정"
+    [Range(0f, 1f)]
+    [SerializeField]
+    private float mazeTrapDodgeChance = 0.3f;
      
     private bool mazeBossEventStarted = false;
 
@@ -220,7 +225,7 @@ public class RoomManager : MonoBehaviour
 
     // 미궁 진행 설정
     [SerializeField]
-    private int mazeBossStartCount = 20;
+    private int mazeBossStartCount = 25;
 
     // 미궁 이벤트가 진행 중인지 확인
     private bool mazeEncounterActive = false;
@@ -2121,15 +2126,15 @@ public class RoomManager : MonoBehaviour
         dialogueManager.StartDialogue(
             new string[]
             {
-            "* 유나는 거대한 철문 앞에 섰다.",
-            "유나: \"이 문만 지나가면...\"",
-            "* 유나는 조심스럽게 철문에 손을 가져갔다.",
-            "* 그 순간, 철문 안쪽에서 낮은 진동이 느껴졌다.",
-            "유나: \"어...?\"",
-            "* 쿠구구구궁...",
-            "* 무거운 철문이 천천히 양옆으로 열리기 시작했다.",
-            "* 문 너머는 짙은 안개에 가려져 아무것도 보이지 않는다.",
-            "유나: \"대체... 이 너머에는 뭐가 있는 거지?\""
+                "* 유나는 거대한 철문 앞에 섰다.",
+                "유나: \"이 문만 지나가면...\"",
+                "* 유나는 조심스럽게 철문에 손을 가져갔다.",
+                "* 그 순간, 철문 안쪽에서 낮은 진동이 느껴졌다.",
+                "유나: \"어...?\"",
+                "* 쿠구구구궁...",
+                "* 무거운 철문이 천천히 양옆으로 열리기 시작했다.",
+                "* 문 너머는 짙은 안개에 가려져 아무것도 보이지 않는다.",
+                "유나: \"대체... 이 너머에는 뭐가 있는 거지?\""
             },
 
             () =>
@@ -2176,12 +2181,12 @@ public class RoomManager : MonoBehaviour
         dialogueManager.StartDialogue(
             new string[]
             {
-            "* 유나는 조심스럽게 열린 철문을 통과했다.",
-            "* 차가운 바람이 얼굴을 스쳐 지나간다.",
-            "유나: \"여긴... 어디지?\"",
-            "* 주변은 짙은 안개로 뒤덮여 있다.",
-            "* 그 순간, 안개 너머에서 작은 빛이 반짝였다.",
-            "유나: \"...누구 있어?\""
+                "* 유나는 조심스럽게 열린 철문을 통과했다.",
+                "* 차가운 바람이 얼굴을 스쳐 지나간다.",
+                "유나: \"여긴... 어디지?\"",
+                "* 주변은 짙은 안개로 뒤덮여 있다.",
+                "* 그 순간, 안개 너머에서 작은 빛이 반짝였다.",
+                "유나: \"...누구 있어?\""
             },
             () =>
             {
@@ -2214,12 +2219,12 @@ public class RoomManager : MonoBehaviour
         dialogueManager.StartDialogue(
             new string[]
             {
-            "* 안개 너머에서 작은 빛이 모습을 드러냈다.",
-            "* 빛 속에는 날개를 가진 요정의 실루엣이 보였다.",
-            "유나: \"당신은... 누구세요?\"",
-            "요정: \"...이정도면 훌륭한데..?\"",
-            "요정: \"....앞날이 어떻게 될진 모르겠지만, 만족해.\"",
-            "요정: \"좋아, 이방인. 따라오라고.\""
+                "* 안개 너머에서 작은 빛이 모습을 드러냈다.",
+                "* 빛 속에는 날개를 가진 요정의 실루엣이 보였다.",
+                "유나: \"당신은... 누구세요?\"",
+                "요정: \"...이정도면 훌륭한데..?\"",
+                "요정: \"....앞날이 어떻게 될진 모르겠지만, 만족해.\"",
+                "요정: \"좋아, 이방인. 따라오라고.\""
             },
             () =>
             {
@@ -2230,7 +2235,6 @@ public class RoomManager : MonoBehaviour
             }
         );
     }
-
 
     private void CheckMazeEncounter()
     {
@@ -2266,26 +2270,55 @@ public class RoomManager : MonoBehaviour
         {
             case EncounterManager.EncounterType.Trap:
                 {
-                    int randomDamage = Random.Range(8, 16);
+                    // 함정 회피 확률 판정
+                    bool dodged = Random.value < mazeTrapDodgeChance;
 
-                    playerStatus.TakeDamage(randomDamage);
+                    if (dodged)
+                    {
+                        Debug.Log("미궁 함정 회피 성공!");
 
-                    dialogueManager.StartDialogue(
-                        new string[]
-                        {
-                    "* 발밑에서 이상한 소리가 들렸다.",
-                    "* 갑자기 바닥에서 날카로운 가시가 튀어나왔다!",
-                    "유나: \"아얏! 함정이었어!\"",
-                    $"* HP가 {randomDamage} 감소했다."
-                        },
-                        () =>
-                        {
-                            FinishMazeEncounter();
-                        }
-                    );
+                        dialogueManager.StartDialogue(
+                            new string[]
+                            {
+                                "* 갑자기 발밑에서 이상한 소리가 들렸다.",
+                                "* 바닥에서 날카로운 가시가 튀어나왔다!",
+                                "유나: \"위험해!\"",
+                                "* 유나는 재빨리 몸을 피했다.",
+                                "* 함정을 회피했다! 피해를 받지 않았다."
+                            },
+                            () =>
+                            {
+                                FinishMazeEncounter();
+                            }
+                        );
+                    }
+                    else
+                    {
+                        // 회피 실패 시 6~15 랜덤 피해
+                        int randomDamage = Random.Range(6, 15);
+
+                        playerStatus.TakeDamage(randomDamage);
+
+                        Debug.Log("미궁 함정 피해: " + randomDamage);
+
+                        dialogueManager.StartDialogue(
+                            new string[]
+                            {
+                                "* 갑자기 발밑에서 이상한 소리가 들렸다.",
+                                "* 바닥에서 날카로운 가시가 튀어나왔다!",
+                                "유나: \"아얏! 피하지 못했어!\"",
+                                $"* HP가 {randomDamage} 감소했다."
+                            },
+                            () =>
+                            {
+                                FinishMazeEncounter();
+                            }
+                        );
+                    }
 
                     break;
                 }
+
 
             case EncounterManager.EncounterType.Item:
                 {
@@ -2345,11 +2378,11 @@ public class RoomManager : MonoBehaviour
             return false;
 
         // 미궁에 처음 진입한 직후에는 발생하지 않음
-        if (mazeMoveCount < 3)
+        if (mazeMoveCount < 5)
             return false;
 
-        // 마지막 휴식 공간 이후 3턴 동안 재등장 방지
-        if(mazeMoveCount - lastMazeRestMoveCount <= 3)
+        // 마지막 휴식 공간 이후 8턴 동안 재등장 방지
+        if(mazeMoveCount - lastMazeRestMoveCount <= 8)
         {
             Debug.Log("[휴식] 재등장 대기 중! 마지막 휴식: " +
                 +lastMazeRestMoveCount
@@ -2445,7 +2478,7 @@ public class RoomManager : MonoBehaviour
             return false;
 
         // 마지막 보물상자 이후 3턴 제한
-        if (mazeMoveCount - lastMazeTreasureMoveCount <= 3)
+        if (mazeMoveCount - lastMazeTreasureMoveCount <= 6)
             return false;
 
         // 배경 및 인벤토리 연결 확인

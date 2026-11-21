@@ -28,6 +28,10 @@ public class BattleManager : MonoBehaviour
     public int bossMaxHP = 60;
     public int bossAttack = 8;
 
+    [Header("게임 오버 UI")]
+    [SerializeField]
+    private GameOverUI gameOverUI;
+
     // 현재 전투 정보
     private bool isBossBattle = false;
     private string currentEnemyName;
@@ -108,9 +112,24 @@ public class BattleManager : MonoBehaviour
         if (!isBattleActive || isGameOver)
             return;
 
-        // 플레이어 공격
+        // 레벨에 따른 공격력 계산
+        int levelBonus = (playerStatus.playerLevel - 1) * 2;
+        int finalAttack = playerAttack + levelBonus;
+
+        // 공격 전 HP 저장 (테스트용)
+        int previousEnemyHP = enemyCurrentHP;
+
+        // 실제 피해량 적용
         enemyCurrentHP = Mathf.Max(
-            0, enemyCurrentHP - playerAttack
+            0, enemyCurrentHP - finalAttack
+        );
+
+        // 실제 감소량 확인
+        Debug.Log(
+            "[공격 확인] 레벨: " + playerStatus.playerLevel +
+            " / 공격력: " + finalAttack +
+            " / 공격 전 HP: " + previousEnemyHP +
+            " / 공격 후 HP: " + enemyCurrentHP
         );
 
         UpdateEnemyHP();
@@ -120,6 +139,13 @@ public class BattleManager : MonoBehaviour
         {
             // 전투 종료 전에 보스 여부 저장
             bool bossVictory = isBossBattle;
+
+            int gainedExp = isBossBattle ? 30 : 10;
+
+            if(playerStatus != null)
+            {
+                playerStatus.GainExp(gainedExp);
+            }
 
             EndBattle(
                 "* " + currentEnemyName + "를 쓰러뜨렸다!"
@@ -153,8 +179,8 @@ public class BattleManager : MonoBehaviour
             return;
         }
 
-        dialogueText.text =
-            "* 유나가 " + playerAttack +
+        dialogueText.text = 
+            "* 유나가 " + finalAttack +
             "의 피해를 주었다.\n" +
             "* " + currentEnemyName + "가 " +
             currentEnemyAttack +
@@ -199,13 +225,22 @@ public class BattleManager : MonoBehaviour
 
         // 게임 오버 메시지
         dialogueText.text =
-            "* 유나는 쓰러졌다...\n" +
-            "Game Over";
+            "* 유나는 쓰러졌다...";
 
         // 재시작 버튼 표시
         restartButton.SetActive(true);
 
         Debug.Log("게임 오버");
+
+        if (gameOverUI != null)
+        {
+            gameOverUI.ShowGameOver();
+        }
+
+        if (restartButton != null)
+        {
+            restartButton.SetActive(false);
+        }
     }
 
     public void RestartGame()

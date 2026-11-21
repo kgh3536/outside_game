@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -18,6 +17,9 @@ public class InventoryUI : MonoBehaviour
     public PlayerStatus playerStatus;
 
     public BattleManager battleManager;
+
+    [Header("게임 메뉴 연결")]
+    public GameMenuController gameMenuController;
 
     public GameObject useItemButton;
     private string selectedItemName = "";
@@ -106,7 +108,11 @@ public class InventoryUI : MonoBehaviour
 
         if (inventoryManager.items.Count == 0)
         {
-            itemListText.text = "보유한 아이템이 없습니다.";
+            itemListText.text = "";
+
+            itemDescriptionText.text = "보유한 아이템이 없습니다.";
+
+            useItemButton.SetActive(false);
             return;
         }
 
@@ -180,23 +186,52 @@ public class InventoryUI : MonoBehaviour
     public void UseSelectedItem()
     {
         // 반창고를 선택했는지 확인
-        if(selectedItemName != "반창고")
-        {
+        if (selectedItemName != "반창고")
             return;
-        }
 
-        // 인벤토리에 반창고가 있는지 확인
+        if (inventoryManager == null || playerStatus == null)
+            return;
+
+        // 반창고 보유 여부 확인
         if (!inventoryManager.HasItem("반창고"))
+            return;
+
+        // HP가 가득 찼다면 사용하지 않음
+        if (playerStatus.currentHP >= playerStatus.maxHP)
         {
+            itemDescriptionText.text =
+                "HP가 이미 가득 차 있습니다.";
             return;
         }
 
-        // HP가 가득 차 있으면 사용하지 않는다.
-        if (playerStatus.currentHP == playerStatus.maxHP)
+        // C키 게임 메뉴에서 사용 중이라면
+        // 회복 대상 선택 단계로 이동
+        if (gameMenuController != null &&
+            gameMenuController.IsMenuOpen)
         {
-            Debug.Log("HP가 이미 가득 차있다.");
+            gameMenuController.BeginHealTargetSelection();
             return;
         }
+
+        // 기존 독립 인벤토리에서는
+        // 현재 사용 기능 유지
+        ApplyBandageToYuna();
+    }
+
+    public bool ApplyBandageToYuna()
+    {
+        if (inventoryManager == null || playerStatus == null)
+            return false;
+
+        // 대상 선택 전에는 사용되지 않도록 확인
+        if (selectedItemName != "반창고")
+            return false;
+
+        if (!inventoryManager.HasItem("반창고"))
+            return false;
+
+        if (playerStatus.currentHP >= playerStatus.maxHP)
+            return false;
 
         // HP 30 회복
         playerStatus.Heal(30);
@@ -204,19 +239,25 @@ public class InventoryUI : MonoBehaviour
         // 반창고 1개 제거
         inventoryManager.RemoveItem("반창고");
 
-        Debug.Log("반창고를 사용했다.");
+        Debug.Log("유나에게 반창고를 사용했다.");
 
-        // 선택 상태 초기화
+        // 선택 초기화
         selectedItemName = "";
-        useItemButton.SetActive(false);
 
-        // 가방 닫기
-        CloseInventory();
+        if (useItemButton != null)
+            useItemButton.SetActive(false);
 
-        // 전투 중이라면 적이 한 번 반격
-        if(battleManager != null && battleManager.isBattleActive)
+        // 인벤토리가 열려 있다면 닫기
+        if (inventoryPanel != null && inventoryPanel.activeSelf)
+            CloseInventory();
+
+        // 전투 중이라면 기존 반격 처리 유지
+        if (battleManager != null &&
+            battleManager.isBattleActive)
         {
             battleManager.OnItemUsed();
         }
+
+        return true;
     }
 }
