@@ -40,8 +40,6 @@ public class PlayerStatus : MonoBehaviour
 
         // 화면의 HP 텍스트 갱신
         UpdateHP();
-
-        Debug.Log("HP 회복! 현재 HP: " + currentHP);
     }
     public void TakeDamage(int damage)
     {
@@ -53,8 +51,6 @@ public class PlayerStatus : MonoBehaviour
         }
 
         UpdateHP();
-
-        Debug.Log("플레이어 HP : " + currentHP);
     }
 
     public void TestHeal()
@@ -82,8 +78,6 @@ public class PlayerStatus : MonoBehaviour
 
         currentExp += amount;
 
-        Debug.Log("경험치 획득: +" + amount);
-
         // 경험치가 충분하면 레벨 업
         while(currentExp >= expToNextLevel)
         {
@@ -95,8 +89,6 @@ public class PlayerStatus : MonoBehaviour
 
             // 다음 레벨업 필요 경험치 증가
             expToNextLevel += 15;
-
-            Debug.Log("레벨 업! 현재 레벨: " + playerLevel);
         }
 
         Debug.Log("현재 경험치: " + currentExp + " / " + expToNextLevel);

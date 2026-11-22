@@ -1,0 +1,678 @@
+fileFormatVersion: 2
+guid: 121a22815c1386b4683b2c4a79aa7efc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7757835538857039047
+    second: polluted_tree_0
+  - first:
+      213: -3285140223800380417
+    second: polluted_tree_1
+  - first:
+      213: -3813402001652248744
+    second: polluted_tree_2
+  - first:
+      213: 6993802481318907626
+    second: polluted_tree_3
+  - first:
+      213: -3185483660631850581
+    second: polluted_tree_4
+  - first:
+      213: 5862529674762945854
+    second: polluted_tree_5
+  - first:
+      213: -3515542243521504693
+    second: polluted_tree_6
+  - first:
+      213: -4199438848342130638
+    second: polluted_tree_7
+  - first:
+      213: 4138601912338212899
+    second: polluted_tree_8
+  - first:
+      213: 4236291148089896316
+    second: polluted_tree_9
+  - first:
+      213: 7712213311194686088
+    second: polluted_tree_10
+  - first:
+      213: 7841318842835810294
+    second: polluted_tree_11
+  - first:
+      213: -1827647018568387558
+    second: polluted_tree_12
+  - first:
+      213: 7737379172556350757
+    second: polluted_tree_13
+  - first:
+      213: -489221550310744530
+    second: polluted_tree_14
+  - first:
+      213: -5301104043894535262
+    second: polluted_tree_15
+  - first:
+      213: -4836835864371098735
+    second: polluted_tree_16
+  - first:
+      213: -6267123334628892310
+    second: polluted_tree_17
+  - first:
+      213: 6181386021766466901
+    second: polluted_tree_18
+  - first:
+      213: 7379131386878983924
+    second: polluted_tree_19
+  - first:
+      213: 3943341890892522694
+    second: polluted_tree_20
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: polluted_tree_0
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 1203
+        height: 1238
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93b66802ea1a65490800000000000000
+      internalID: -7757835538857039047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: polluted_tree_1
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 1189
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff3f7033f56d862d0800000000000000
+      internalID: -3285140223800380417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: polluted_tree_2
+      rect:
+        serializedVersion: 2
+        x: 874
+        y: 1196
+        width: 41
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85f01c17513141bc0800000000000000
+      internalID: -3813402001652248744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: polluted_tree_3
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 1165
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aee42405d4afe0160800000000000000
+      internalID: 6993802481318907626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: polluted_tree_4
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 1175
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba14a32fc73eac3d0800000000000000
+      internalID: -3185483660631850581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: polluted_tree_5
+      rect:
+        serializedVersion: 2
+        x: 1045
+        y: 1038
+        width: 23
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e358e6d9da3eb5150800000000000000
+      internalID: 5862529674762945854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: polluted_tree_6
+      rect:
+        serializedVersion: 2
+        x: 1059
+        y: 1010
+        width: 29
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4a5506a4f8463fc0800000000000000
+      internalID: -3515542243521504693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: polluted_tree_7
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 929
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2308794fd9898b5c0800000000000000
+      internalID: -4199438848342130638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: polluted_tree_8
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 479
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 328eba313844f6930800000000000000
+      internalID: 4138601912338212899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: polluted_tree_9
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 449
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7da707ba545aca30800000000000000
+      internalID: 4236291148089896316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: polluted_tree_10
+      rect:
+        serializedVersion: 2
+        x: 1196
+        y: 353
+        width: 31
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8826ccd3529470b60800000000000000
+      internalID: 7712213311194686088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: polluted_tree_11
+      rect:
+        serializedVersion: 2
+        x: 1051
+        y: 286
+        width: 45
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f73ec541f5f1dc60800000000000000
+      internalID: 7841318842835810294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: polluted_tree_12
+      rect:
+        serializedVersion: 2
+        x: 1100
+        y: 305
+        width: 24
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a14fd6b48b4e2a6e0800000000000000
+      internalID: -1827647018568387558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: polluted_tree_13
+      rect:
+        serializedVersion: 2
+        x: 1119
+        y: 308
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5252ab0fc51b06b60800000000000000
+      internalID: 7737379172556350757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: polluted_tree_14
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 316
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2e134d879fe539f0800000000000000
+      internalID: -489221550310744530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: polluted_tree_15
+      rect:
+        serializedVersion: 2
+        x: 1093
+        y: 294
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ab874265f1be66b0800000000000000
+      internalID: -5301104043894535262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: polluted_tree_16
+      rect:
+        serializedVersion: 2
+        x: 1095
+        y: 296
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19b8a43786b10ecb0800000000000000
+      internalID: -4836835864371098735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: polluted_tree_17
+      rect:
+        serializedVersion: 2
+        x: 1101
+        y: 294
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6122e32884b609a0800000000000000
+      internalID: -6267123334628892310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: polluted_tree_18
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 270
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55d84fe16d1b8c550800000000000000
+      internalID: 6181386021766466901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: polluted_tree_19
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 79
+        width: 6
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fe7bd966e0f76660800000000000000
+      internalID: 7379131386878983924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: polluted_tree_20
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 79
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c4e09a9e8099b630800000000000000
+      internalID: 3943341890892522694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      polluted_tree_0: -7757835538857039047
+      polluted_tree_1: -3285140223800380417
+      polluted_tree_10: 7712213311194686088
+      polluted_tree_11: 7841318842835810294
+      polluted_tree_12: -1827647018568387558
+      polluted_tree_13: 7737379172556350757
+      polluted_tree_14: -489221550310744530
+      polluted_tree_15: -5301104043894535262
+      polluted_tree_16: -4836835864371098735
+      polluted_tree_17: -6267123334628892310
+      polluted_tree_18: 6181386021766466901
+      polluted_tree_19: 7379131386878983924
+      polluted_tree_2: -3813402001652248744
+      polluted_tree_20: 3943341890892522694
+      polluted_tree_3: 6993802481318907626
+      polluted_tree_4: -3185483660631850581
+      polluted_tree_5: 5862529674762945854
+      polluted_tree_6: -3515542243521504693
+      polluted_tree_7: -4199438848342130638
+      polluted_tree_8: 4138601912338212899
+      polluted_tree_9: 4236291148089896316
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

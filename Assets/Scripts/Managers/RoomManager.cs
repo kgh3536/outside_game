@@ -178,7 +178,7 @@ public class RoomManager : MonoBehaviour
     [SerializeField]
     private int mazeGamblerStartMove = 11;
 
-    // "미궁 도박꾼"
+    [Header("미궁 도박꾼")]
     [Range(0f, 1f)]
     [SerializeField]
     private float mazeGamblerChance = 0.12f;
@@ -315,11 +315,6 @@ public class RoomManager : MonoBehaviour
 
         // 최종 배경 적용
         backgroundImage.sprite = selectedBackground;
-
-
-        Debug.Log(
-            "RoomData 배경 적용: " + roomData.roomID
-        );
     }
 
     private RoomData GetTargetRoom(string choiceText)
@@ -338,22 +333,8 @@ public class RoomManager : MonoBehaviour
 
             if (choice.choiceText == choiceText)
             {
-                Debug.Log(
-                    "[이동 목적지] " +
-                    (choice.targetRoom != null
-                        ? choice.targetRoom.name
-                        : "None")
-                );
-
                 return choice.targetRoom;
             }
-
-            Debug.Log(
-                "[뒤로가기 검사] 현재 RoomType: " + currentRoom +
-                " / 현재 RoomData: " +
-                (currentRoomData != null ? currentRoomData.name : "None") +
-                " / 선택한 방향: " + choiceText
-            );
         }
 
         return null;
@@ -413,8 +394,6 @@ public class RoomManager : MonoBehaviour
         {
             CheckRoomEncounter();
         }
-
-        Debug.Log("데이터 기반 이동 성공: " + targetRoom.roomID);
 
         return true;
     }
@@ -685,7 +664,6 @@ public class RoomManager : MonoBehaviour
             // 저택 첫 방문 대사를 끝내기 전에는 이동 불가
             if (!beyondDoorStoryCompleted)
             {
-                Debug.Log("저택 첫 방문 대사 진행 중");
                 return;
             }
 
@@ -879,8 +857,6 @@ public class RoomManager : MonoBehaviour
 
     public void MoveBack()
     {
-        Debug.Log("MoveBack 실행: 현재 장소: " + currentRoom);
-
         // 서재 또는 화장실일 떄
         if(currentRoom == RoomType.MansionStudy ||
             currentRoom == RoomType.MansionBathroom)
@@ -968,8 +944,6 @@ public class RoomManager : MonoBehaviour
             if (currentRoom == RoomType.MansionStudy ||
                 currentRoom == RoomType.MansionBathroom)
             {
-                Debug.Log("2층 계단참으로 돌아갑니다.");
-
                 currentRoom = RoomType.UpstairsLanding;
                 ShowRoom();
                 return;
@@ -1034,15 +1008,11 @@ public class RoomManager : MonoBehaviour
                 {
                     // 귀환 부적 사용 : 갈림길로 즉시 이동
                     currentRoom = RoomType.ForestCrossroad;
-
-                    Debug.Log("귀환의 부적을 사용했다.");
                 }
                 else
                 {
                     // 부적이 없을 경우 일반 경로로 복귀
                     currentRoom = RoomType.FoggyForest;
-
-                    Debug.Log("일반 경로로 돌아갑니다.");
                 }
                 ShowRoom();
                 return;
@@ -1068,8 +1038,6 @@ public class RoomManager : MonoBehaviour
 
         if (currentRoom == RoomType.MansionHallway)
         {
-            Debug.Log("저택 출구 버튼 클릭!");
-
             currentRoom = RoomType.MansionExitDoor;
             ShowRoom();
             return;
@@ -1219,9 +1187,6 @@ public class RoomManager : MonoBehaviour
         // 미궁에서 오른쪽으로 이동
         if (currentRoom == RoomType.MazeExploration)
         {
-            Debug.Log("미궁 오른쪽 버튼 클릭! 현재 이미지 번호: "
-                      + currentMazeIndex);
-
             // 오른쪽 길이 있는 미궁 배경만 이동 허용
             if (currentMazeIndex == 0 ||
                 currentMazeIndex == 2 ||
@@ -1538,8 +1503,6 @@ public class RoomManager : MonoBehaviour
                             // 첫 방문 스토리 완료
                             beyondDoorStoryCompleted = true;
                             beyondDoorStoryPlaying = false;
-
-                            Debug.Log("BeyondDoor 첫 방문 스토리 완료!");
 
                             if (currentRoom == RoomType.BeyondDoor)
                             {
@@ -1898,8 +1861,6 @@ public class RoomManager : MonoBehaviour
         // 쵲종 보스 구역에 도달했늕지 확인
         if(mazeMoveCount >= mazeBossStartCount)
         {
-            Debug.Log("미궁 최종 보스 구역 도달!");
-
             currentRoom = RoomType.MazeBossRoom;
 
             // 보스 방 배경 표시
@@ -2043,8 +2004,6 @@ public class RoomManager : MonoBehaviour
         rightButton.SetActive(false);
         backButton.SetActive(false);
 
-        Debug.Log("미궁 최종 보스 등장!");
-
         dialogueManager.StartDialogue(
             new string[]
             {
@@ -2072,8 +2031,6 @@ public class RoomManager : MonoBehaviour
 
         mazeBossDefeated = true;
 
-        Debug.Log("미궁 최종 보스 처치 완료!");
-
         // 철문 앞으로 이동
         currentRoom = RoomType.MazeExit;
         ShowRoom();
@@ -2099,8 +2056,6 @@ public class RoomManager : MonoBehaviour
                 {
                     frontButton.SetActive(true);
                     SetMazeButtonLabel(frontButton, "철문 열기");
-
-                    Debug.Log("철문 열기 버튼 활성화 완료!");
                 }
             }
         );
@@ -2139,12 +2094,8 @@ public class RoomManager : MonoBehaviour
 
             () =>
             {
-                Debug.Log("[철문] 대화 완료 콜백 실행");
-
                 mazeExitDoorOpened = true;
                 mazeExitDoorOpening = false;
-
-                Debug.Log("미궁 철문 개방 완료!");
 
                 ShowRoom();
 
@@ -2164,8 +2115,6 @@ public class RoomManager : MonoBehaviour
         // 철문이 열리지 않았다면 통과 불가
         if (!mazeExitDoorOpened)
             return;
-
-        Debug.Log("미궁 철문 통과!");
 
         // 요정이 있는 장소로 이동
         currentRoom = RoomType.MazeFairyEncounter;
@@ -2190,8 +2139,6 @@ public class RoomManager : MonoBehaviour
             },
             () =>
             {
-                Debug.Log("요정 등장 이벤트 시작 지점 도착!");
-
                 // 마지막 대사가 끝나면 앞으로 버튼 표시
                 if (currentRoom == RoomType.MazeFairyEncounter)
                 {
@@ -2228,8 +2175,6 @@ public class RoomManager : MonoBehaviour
             },
             () =>
             {
-                Debug.Log("OUTSIDE 데모 엔딩 완료!");
-
                 dialogueText.text =
                     "OUTSIDE\nTo Be Continued";
             }
@@ -2252,8 +2197,6 @@ public class RoomManager : MonoBehaviour
         EncounterManager.EncounterType result =
             encounterManager.CheckEncounter();
 
-        Debug.Log("미궁 인카운터 결과: " + result);
-
         // 아무 이벤트도 발생하지 않은 경우
         if (result == EncounterManager.EncounterType.None)
             return;
@@ -2275,8 +2218,6 @@ public class RoomManager : MonoBehaviour
 
                     if (dodged)
                     {
-                        Debug.Log("미궁 함정 회피 성공!");
-
                         dialogueManager.StartDialogue(
                             new string[]
                             {
@@ -2298,8 +2239,6 @@ public class RoomManager : MonoBehaviour
                         int randomDamage = Random.Range(6, 15);
 
                         playerStatus.TakeDamage(randomDamage);
-
-                        Debug.Log("미궁 함정 피해: " + randomDamage);
 
                         dialogueManager.StartDialogue(
                             new string[]
@@ -2384,10 +2323,6 @@ public class RoomManager : MonoBehaviour
         // 마지막 휴식 공간 이후 8턴 동안 재등장 방지
         if(mazeMoveCount - lastMazeRestMoveCount <= 8)
         {
-            Debug.Log("[휴식] 재등장 대기 중! 마지막 휴식: " +
-                +lastMazeRestMoveCount
-                + " / 현재 이동: " + mazeMoveCount);
-
             return false;
         }
 
@@ -2398,8 +2333,6 @@ public class RoomManager : MonoBehaviour
         // 15% 확률 판정
         if (Random.value >= mazeRestChance)
             return false;
-
-        Debug.Log("미궁 휴식 공간 발견!");
 
         // 이번 휴식 공간의 이동 횟수 기록
         lastMazeRestMoveCount = mazeMoveCount;
@@ -2454,8 +2387,6 @@ public class RoomManager : MonoBehaviour
                 // 다시 탐험할 수 있도록 버튼 표시
                 frontButton.SetActive(true);
                 SetMazeButtonLabel(frontButton, "탐험 계속");
-
-                Debug.Log("미궁 휴식 완료! 회복 HP: " + healedHP);
             }
         );
 
@@ -2489,8 +2420,6 @@ public class RoomManager : MonoBehaviour
         // 보물상자 등장 확률 판정
         if (Random.value >= mazeTreasureChance)
             return false;
-
-        Debug.Log("미궁 보물상자 발견!");
 
         lastMazeTreasureMoveCount = mazeMoveCount;
         mazeTreasureActive = true;
@@ -2551,11 +2480,6 @@ public class RoomManager : MonoBehaviour
         mazeGamblerAppeared = true;
 
         mazeGamblerPhase = MazeGamblerPhase.Talking;
-
-        Debug.Log(
-            "도박꾼 최초 등장! 미궁 이동 횟수: " +
-            mazeMoveCount
-        );
 
         HideMazeGamblerButtons();
 
@@ -2804,11 +2728,6 @@ public class RoomManager : MonoBehaviour
 
                 mazeTreasureOpened = true;
                 mazeTreasureOpening = false;
-
-                Debug.Log(
-                    "미궁 보물상자 획득: " +
-                    mazeTreasureItemName
-                );
 
                 dialogueText.text =
                     "* 보물상자는 텅 비었다.";
@@ -3143,8 +3062,6 @@ public class RoomManager : MonoBehaviour
                 () =>
                 {
                     cabinClueFound = true;
-
-                    Debug.Log("오두막 단서 발견 완료!");
                 }
             );
         }
@@ -3630,8 +3547,6 @@ public class RoomManager : MonoBehaviour
 
             Debug.Log("체크포인트 이동: " + currentRoom);
         }
-
-
 #endif
     }
 }
