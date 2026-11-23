@@ -1,0 +1,886 @@
+fileFormatVersion: 2
+guid: 019f3c81fb9c01a448c0e5dca56008c8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7863298943380920226
+    second: return_Amulet_0
+  - first:
+      213: 9121742819316932626
+    second: return_Amulet_1
+  - first:
+      213: -2879104183699798999
+    second: return_Amulet_2
+  - first:
+      213: 8150283073956985532
+    second: return_Amulet_3
+  - first:
+      213: 7459728709385980137
+    second: return_Amulet_4
+  - first:
+      213: -4210097353289534173
+    second: return_Amulet_5
+  - first:
+      213: -8206673449408781163
+    second: return_Amulet_6
+  - first:
+      213: 5818613961292233843
+    second: return_Amulet_7
+  - first:
+      213: 6127031215565466761
+    second: return_Amulet_8
+  - first:
+      213: 1788429797642349162
+    second: return_Amulet_9
+  - first:
+      213: 6827302072414356834
+    second: return_Amulet_10
+  - first:
+      213: -7285420118766833367
+    second: return_Amulet_11
+  - first:
+      213: -5238317042769237165
+    second: return_Amulet_12
+  - first:
+      213: 6619965715665391540
+    second: return_Amulet_13
+  - first:
+      213: 3224662508325984047
+    second: return_Amulet_14
+  - first:
+      213: -2338501992251032249
+    second: return_Amulet_15
+  - first:
+      213: 8402023661266058074
+    second: return_Amulet_16
+  - first:
+      213: -8967866585556660202
+    second: return_Amulet_17
+  - first:
+      213: -1721160786627305431
+    second: return_Amulet_18
+  - first:
+      213: 6561580937970608964
+    second: return_Amulet_19
+  - first:
+      213: -3402322214719360992
+    second: return_Amulet_20
+  - first:
+      213: -1481347847245002545
+    second: return_Amulet_21
+  - first:
+      213: -7574125141697321411
+    second: return_Amulet_22
+  - first:
+      213: -193960201916563706
+    second: return_Amulet_23
+  - first:
+      213: -1557773692160279233
+    second: return_Amulet_24
+  - first:
+      213: 2956228292324843802
+    second: return_Amulet_25
+  - first:
+      213: -1005847205185190880
+    second: return_Amulet_26
+  - first:
+      213: -7717517869129428966
+    second: return_Amulet_27
+  - first:
+      213: -1321021292023326520
+    second: return_Amulet_28
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: return_Amulet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1036
+        width: 202
+        height: 196
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e586315c543ffd290800000000000000
+      internalID: -7863298943380920226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: return_Amulet_1
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 1079
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2102bddd3c0f69e70800000000000000
+      internalID: 9121742819316932626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: return_Amulet_2
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 1116
+        width: 14
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9248b33cffd5b08d0800000000000000
+      internalID: -2879104183699798999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: return_Amulet_3
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 1068
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbab512164f9b1170800000000000000
+      internalID: 8150283073956985532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: return_Amulet_4
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 1072
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e80cb3ecb7468760800000000000000
+      internalID: 7459728709385980137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: return_Amulet_5
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 0
+        width: 1076
+        height: 1237
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3257d5363cab295c0800000000000000
+      internalID: -4210097353289534173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: return_Amulet_6
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 948
+        width: 60
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5942c548af90c1e80800000000000000
+      internalID: -8206673449408781163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: return_Amulet_7
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 978
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37cb3f7c19edfb050800000000000000
+      internalID: 5818613961292233843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: return_Amulet_8
+      rect:
+        serializedVersion: 2
+        x: 1165
+        y: 973
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98c628b9d66970550800000000000000
+      internalID: 6127031215565466761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: return_Amulet_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 509
+        width: 144
+        height: 456
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6a223aec67c1d810800000000000000
+      internalID: 1788429797642349162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: return_Amulet_10
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 765
+        width: 23
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 265cb80ff037fbe50800000000000000
+      internalID: 6827302072414356834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: return_Amulet_11
+      rect:
+        serializedVersion: 2
+        x: 1127
+        y: 708
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9213b65700df4ea90800000000000000
+      internalID: -7285420118766833367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: return_Amulet_12
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 808
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35b6dd44762cd47b0800000000000000
+      internalID: -5238317042769237165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: return_Amulet_13
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 730
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bf008b8eb7dedb50800000000000000
+      internalID: 6619965715665391540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: return_Amulet_14
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 722
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f275a41677d40cc20800000000000000
+      internalID: 3224662508325984047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: return_Amulet_15
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 829
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74d7555f3d8fb8fd0800000000000000
+      internalID: -2338501992251032249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: return_Amulet_16
+      rect:
+        serializedVersion: 2
+        x: 1149
+        y: 722
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5bb03c010cf99470800000000000000
+      internalID: 8402023661266058074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: return_Amulet_17
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 891
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 610dcceaadcbb8380800000000000000
+      internalID: -8967866585556660202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: return_Amulet_18
+      rect:
+        serializedVersion: 2
+        x: 1162
+        y: 891
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9206fb732653d18e0800000000000000
+      internalID: -1721160786627305431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: return_Amulet_19
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 725
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44b66bc291b6f0b50800000000000000
+      internalID: 6561580937970608964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: return_Amulet_20
+      rect:
+        serializedVersion: 2
+        x: 1149
+        y: 394
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0207b34d8f588c0d0800000000000000
+      internalID: -3402322214719360992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: return_Amulet_21
+      rect:
+        serializedVersion: 2
+        x: 1067
+        y: 290
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc80c204bf1317be0800000000000000
+      internalID: -1481347847245002545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: return_Amulet_22
+      rect:
+        serializedVersion: 2
+        x: 1184
+        y: 307
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d36a6c4205d43e690800000000000000
+      internalID: -7574125141697321411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: return_Amulet_23
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 280
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60f3338593aee4df0800000000000000
+      internalID: -193960201916563706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: return_Amulet_24
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 264
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3d7656941da16ae0800000000000000
+      internalID: -1557773692160279233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: return_Amulet_25
+      rect:
+        serializedVersion: 2
+        x: 1061
+        y: 258
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a116bf618f1a60920800000000000000
+      internalID: 2956228292324843802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: return_Amulet_26
+      rect:
+        serializedVersion: 2
+        x: 1111
+        y: 266
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0240e9ccb438a02f0800000000000000
+      internalID: -1005847205185190880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: return_Amulet_27
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 252
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a109fce136ed5e490800000000000000
+      internalID: -7717517869129428966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: return_Amulet_28
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 89
+        width: 82
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c8d83c422acaade0800000000000000
+      internalID: -1321021292023326520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      return_Amulet_0: -7863298943380920226
+      return_Amulet_1: 9121742819316932626
+      return_Amulet_10: 6827302072414356834
+      return_Amulet_11: -7285420118766833367
+      return_Amulet_12: -5238317042769237165
+      return_Amulet_13: 6619965715665391540
+      return_Amulet_14: 3224662508325984047
+      return_Amulet_15: -2338501992251032249
+      return_Amulet_16: 8402023661266058074
+      return_Amulet_17: -8967866585556660202
+      return_Amulet_18: -1721160786627305431
+      return_Amulet_19: 6561580937970608964
+      return_Amulet_2: -2879104183699798999
+      return_Amulet_20: -3402322214719360992
+      return_Amulet_21: -1481347847245002545
+      return_Amulet_22: -7574125141697321411
+      return_Amulet_23: -193960201916563706
+      return_Amulet_24: -1557773692160279233
+      return_Amulet_25: 2956228292324843802
+      return_Amulet_26: -1005847205185190880
+      return_Amulet_27: -7717517869129428966
+      return_Amulet_28: -1321021292023326520
+      return_Amulet_3: 8150283073956985532
+      return_Amulet_4: 7459728709385980137
+      return_Amulet_5: -4210097353289534173
+      return_Amulet_6: -8206673449408781163
+      return_Amulet_7: 5818613961292233843
+      return_Amulet_8: 6127031215565466761
+      return_Amulet_9: 1788429797642349162
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

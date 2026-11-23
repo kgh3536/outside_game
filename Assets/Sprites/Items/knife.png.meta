@@ -1,0 +1,5332 @@
+fileFormatVersion: 2
+guid: f8a0096d31b090a46a9f7c999ca27a8d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 761100573506273824
+    second: knife_0
+  - first:
+      213: 2004792943942528744
+    second: knife_1
+  - first:
+      213: -8043225553811881211
+    second: knife_2
+  - first:
+      213: 9015607919472102145
+    second: knife_3
+  - first:
+      213: -4956671267377443734
+    second: knife_4
+  - first:
+      213: 5173395371469264052
+    second: knife_5
+  - first:
+      213: 5019899682744843848
+    second: knife_6
+  - first:
+      213: 1817728145210011540
+    second: knife_7
+  - first:
+      213: 5201269443867563416
+    second: knife_8
+  - first:
+      213: 5551778792376080641
+    second: knife_9
+  - first:
+      213: 4228228633768690094
+    second: knife_10
+  - first:
+      213: -8987137820512262963
+    second: knife_11
+  - first:
+      213: 2973008549839656876
+    second: knife_12
+  - first:
+      213: 9078806749925326870
+    second: knife_13
+  - first:
+      213: 8946378222386603391
+    second: knife_14
+  - first:
+      213: 6848100679115858835
+    second: knife_15
+  - first:
+      213: 1037224288927140945
+    second: knife_16
+  - first:
+      213: 6041095803131827580
+    second: knife_17
+  - first:
+      213: -1282120699985795654
+    second: knife_18
+  - first:
+      213: 491519192290850160
+    second: knife_19
+  - first:
+      213: -1834641895468562636
+    second: knife_20
+  - first:
+      213: -8634313237912424454
+    second: knife_21
+  - first:
+      213: 3061787235893183931
+    second: knife_22
+  - first:
+      213: 985447549498615972
+    second: knife_23
+  - first:
+      213: 3048071703262435221
+    second: knife_24
+  - first:
+      213: -4272249307579682426
+    second: knife_25
+  - first:
+      213: -7814869070482564755
+    second: knife_26
+  - first:
+      213: -5405536255206920560
+    second: knife_27
+  - first:
+      213: 7743016411606926253
+    second: knife_28
+  - first:
+      213: 4340291397186277130
+    second: knife_29
+  - first:
+      213: 4666279821224633518
+    second: knife_30
+  - first:
+      213: 7253375914543092140
+    second: knife_31
+  - first:
+      213: 3033154483702917643
+    second: knife_32
+  - first:
+      213: -239571867153680750
+    second: knife_33
+  - first:
+      213: 5207483135812285829
+    second: knife_34
+  - first:
+      213: 1062650083575188885
+    second: knife_35
+  - first:
+      213: -4079719075030696814
+    second: knife_36
+  - first:
+      213: -3709986954728728412
+    second: knife_37
+  - first:
+      213: 8574265804644504147
+    second: knife_38
+  - first:
+      213: -5711060379647829562
+    second: knife_39
+  - first:
+      213: 1544688072601022885
+    second: knife_40
+  - first:
+      213: -8995212948090598120
+    second: knife_41
+  - first:
+      213: -8944298124291464343
+    second: knife_42
+  - first:
+      213: 3253921879823519741
+    second: knife_43
+  - first:
+      213: 653777132438436255
+    second: knife_44
+  - first:
+      213: -8360360336730283864
+    second: knife_45
+  - first:
+      213: 8320554282678241141
+    second: knife_46
+  - first:
+      213: 4292636596796261351
+    second: knife_47
+  - first:
+      213: 1648967987234852324
+    second: knife_48
+  - first:
+      213: -1152827483272763417
+    second: knife_49
+  - first:
+      213: -5317201125873530223
+    second: knife_50
+  - first:
+      213: -5455738049669609742
+    second: knife_51
+  - first:
+      213: -2237222132517847580
+    second: knife_52
+  - first:
+      213: 9038577141398602806
+    second: knife_53
+  - first:
+      213: 2752790933767551707
+    second: knife_54
+  - first:
+      213: 7719204755570446002
+    second: knife_55
+  - first:
+      213: -4604502540142128980
+    second: knife_56
+  - first:
+      213: 3680443340496356606
+    second: knife_57
+  - first:
+      213: -4517460348444740649
+    second: knife_58
+  - first:
+      213: 7169822381799193435
+    second: knife_59
+  - first:
+      213: -613090672042425143
+    second: knife_60
+  - first:
+      213: -1653514081592455546
+    second: knife_61
+  - first:
+      213: -6040679051608750734
+    second: knife_62
+  - first:
+      213: 4280435016212425784
+    second: knife_63
+  - first:
+      213: -759994601015938116
+    second: knife_64
+  - first:
+      213: 4945909066350726523
+    second: knife_65
+  - first:
+      213: 8078986373660982637
+    second: knife_66
+  - first:
+      213: 1722261377361544851
+    second: knife_67
+  - first:
+      213: -3831104372059200109
+    second: knife_68
+  - first:
+      213: 6983736669732397936
+    second: knife_69
+  - first:
+      213: -6056978060805479625
+    second: knife_70
+  - first:
+      213: -3936276813054206961
+    second: knife_71
+  - first:
+      213: 5079093069266295038
+    second: knife_72
+  - first:
+      213: -1065825754036283558
+    second: knife_73
+  - first:
+      213: 7452135463481555338
+    second: knife_74
+  - first:
+      213: -951166785653329825
+    second: knife_75
+  - first:
+      213: -4689741329330472607
+    second: knife_76
+  - first:
+      213: -3822439361769419151
+    second: knife_77
+  - first:
+      213: -602053519983734101
+    second: knife_78
+  - first:
+      213: 1440091867099967350
+    second: knife_79
+  - first:
+      213: -7416525881877825695
+    second: knife_80
+  - first:
+      213: -2382353632118149408
+    second: knife_81
+  - first:
+      213: -6845991642414157179
+    second: knife_82
+  - first:
+      213: 543449452396663583
+    second: knife_83
+  - first:
+      213: -3641553834058208606
+    second: knife_84
+  - first:
+      213: -1426076924340961219
+    second: knife_85
+  - first:
+      213: 8287604408252211592
+    second: knife_86
+  - first:
+      213: 7511073057776638697
+    second: knife_87
+  - first:
+      213: -5665489660400129894
+    second: knife_88
+  - first:
+      213: -6943314451877624517
+    second: knife_89
+  - first:
+      213: -1153566245174839102
+    second: knife_90
+  - first:
+      213: 4167626575793600975
+    second: knife_91
+  - first:
+      213: 8951317739928954871
+    second: knife_92
+  - first:
+      213: -2286236154463338866
+    second: knife_93
+  - first:
+      213: -8719512113344233905
+    second: knife_94
+  - first:
+      213: -4763073372296650430
+    second: knife_95
+  - first:
+      213: 9043620864150591673
+    second: knife_96
+  - first:
+      213: 3531389639082377593
+    second: knife_97
+  - first:
+      213: 8870223335683501987
+    second: knife_98
+  - first:
+      213: 7762091628418135066
+    second: knife_99
+  - first:
+      213: 3179921204530908078
+    second: knife_100
+  - first:
+      213: -8774280536422268889
+    second: knife_101
+  - first:
+      213: 8395673513403055151
+    second: knife_102
+  - first:
+      213: -7404468931862102413
+    second: knife_103
+  - first:
+      213: -8331744729166651848
+    second: knife_104
+  - first:
+      213: -1014014968710960001
+    second: knife_105
+  - first:
+      213: -995884205587459640
+    second: knife_106
+  - first:
+      213: -5110424507870525348
+    second: knife_107
+  - first:
+      213: -5161237681685439259
+    second: knife_108
+  - first:
+      213: 2181101189206039528
+    second: knife_109
+  - first:
+      213: 8768265643349423063
+    second: knife_110
+  - first:
+      213: 6069952287788553950
+    second: knife_111
+  - first:
+      213: -387897953155338914
+    second: knife_112
+  - first:
+      213: 3936773404394316370
+    second: knife_113
+  - first:
+      213: -6916650789473592075
+    second: knife_114
+  - first:
+      213: 2341905328323753151
+    second: knife_115
+  - first:
+      213: -8907697129590410339
+    second: knife_116
+  - first:
+      213: -4298644594598724699
+    second: knife_117
+  - first:
+      213: -9133725685612799037
+    second: knife_118
+  - first:
+      213: 8621965352076926211
+    second: knife_119
+  - first:
+      213: -8029482556750483152
+    second: knife_120
+  - first:
+      213: -5016360533456169722
+    second: knife_121
+  - first:
+      213: 6673446146332712200
+    second: knife_122
+  - first:
+      213: 6501322113043871591
+    second: knife_123
+  - first:
+      213: 1904904267852464605
+    second: knife_124
+  - first:
+      213: 7320987807318150622
+    second: knife_125
+  - first:
+      213: 5501207548825772561
+    second: knife_126
+  - first:
+      213: -7550980696308015736
+    second: knife_127
+  - first:
+      213: -5041914606897263828
+    second: knife_128
+  - first:
+      213: -4836063820872036247
+    second: knife_129
+  - first:
+      213: -4773817935903652809
+    second: knife_130
+  - first:
+      213: -896752046659001505
+    second: knife_131
+  - first:
+      213: -6589571824413754945
+    second: knife_132
+  - first:
+      213: 8690904686113914089
+    second: knife_133
+  - first:
+      213: -3122867863231202604
+    second: knife_134
+  - first:
+      213: 5587390687609617724
+    second: knife_135
+  - first:
+      213: -5925146798501644491
+    second: knife_136
+  - first:
+      213: 2526454245645406475
+    second: knife_137
+  - first:
+      213: 8342691687855578790
+    second: knife_138
+  - first:
+      213: 6223296887490404368
+    second: knife_139
+  - first:
+      213: -6479789738616925051
+    second: knife_140
+  - first:
+      213: 8524416934134791065
+    second: knife_141
+  - first:
+      213: -7251756980928366841
+    second: knife_142
+  - first:
+      213: 2140026817090440213
+    second: knife_143
+  - first:
+      213: -2526940703068036223
+    second: knife_144
+  - first:
+      213: -1387955496852054770
+    second: knife_145
+  - first:
+      213: 268447107952071635
+    second: knife_146
+  - first:
+      213: 7212753836342640587
+    second: knife_147
+  - first:
+      213: 4612305929183371938
+    second: knife_148
+  - first:
+      213: -2832609507768214539
+    second: knife_149
+  - first:
+      213: 1051542683255899621
+    second: knife_150
+  - first:
+      213: -8877782430387590331
+    second: knife_151
+  - first:
+      213: 7006934768728291123
+    second: knife_152
+  - first:
+      213: 8002445111172515539
+    second: knife_153
+  - first:
+      213: 7116744145060057332
+    second: knife_154
+  - first:
+      213: -2664168769014173502
+    second: knife_155
+  - first:
+      213: 884684176190567914
+    second: knife_156
+  - first:
+      213: -2732136629350696315
+    second: knife_157
+  - first:
+      213: -398249497014308269
+    second: knife_158
+  - first:
+      213: 3768806753924377754
+    second: knife_159
+  - first:
+      213: 7000241144033165498
+    second: knife_160
+  - first:
+      213: 4791752426403126626
+    second: knife_161
+  - first:
+      213: 5600247818122844833
+    second: knife_162
+  - first:
+      213: -1046118054072812142
+    second: knife_163
+  - first:
+      213: 196134355473579043
+    second: knife_164
+  - first:
+      213: 4096990967688942473
+    second: knife_165
+  - first:
+      213: -2515438142827663178
+    second: knife_166
+  - first:
+      213: 9074608633533359540
+    second: knife_167
+  - first:
+      213: 3750559948478291531
+    second: knife_168
+  - first:
+      213: 1594864750874118158
+    second: knife_169
+  - first:
+      213: 4043304867354008549
+    second: knife_170
+  - first:
+      213: 3228297898871628108
+    second: knife_171
+  - first:
+      213: -5326721325910758947
+    second: knife_172
+  - first:
+      213: 8841407865653211891
+    second: knife_173
+  - first:
+      213: 58559429804672024
+    second: knife_174
+  - first:
+      213: -3680131311919914304
+    second: knife_175
+  - first:
+      213: 6656634748610908962
+    second: knife_176
+  - first:
+      213: -2578736279676797544
+    second: knife_177
+  - first:
+      213: 3338844468696327046
+    second: knife_178
+  - first:
+      213: -6103756764693456636
+    second: knife_179
+  - first:
+      213: 60181026508035434
+    second: knife_180
+  - first:
+      213: -2954228457076860906
+    second: knife_181
+  - first:
+      213: -5263805135741841037
+    second: knife_182
+  - first:
+      213: -8740157831903377439
+    second: knife_183
+  - first:
+      213: -5008954104565899816
+    second: knife_184
+  - first:
+      213: 1155736613428978298
+    second: knife_185
+  - first:
+      213: -1117347785562498006
+    second: knife_186
+  - first:
+      213: -5765153712009835468
+    second: knife_187
+  - first:
+      213: -5872348483091871955
+    second: knife_188
+  - first:
+      213: 3934587024883960575
+    second: knife_189
+  - first:
+      213: 5786605264740098185
+    second: knife_190
+  - first:
+      213: 4131982898008266404
+    second: knife_191
+  - first:
+      213: 5078934908727026400
+    second: knife_192
+  - first:
+      213: 2733788245397035408
+    second: knife_193
+  - first:
+      213: 8424495097525427384
+    second: knife_194
+  - first:
+      213: -1891494937545513354
+    second: knife_195
+  - first:
+      213: 489938964961307714
+    second: knife_196
+  - first:
+      213: 8940908178982550008
+    second: knife_197
+  - first:
+      213: -3362554902275838653
+    second: knife_198
+  - first:
+      213: 1464221360484219815
+    second: knife_199
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: knife_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1205
+        width: 69
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 022003a60f8ff8a00800000000000000
+      internalID: 761100573506273824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_1
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 1226
+        width: 21
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ee67e78f8472db10800000000000000
+      internalID: 2004792943942528744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_2
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 1229
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 503c2b049f8b06090800000000000000
+      internalID: -8043225553811881211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_3
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 1175
+        width: 69
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10b4552d2afdd1d70800000000000000
+      internalID: 9015607919472102145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_4
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 1229
+        width: 26
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6c059f6ebd563bb0800000000000000
+      internalID: -4956671267377443734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_5
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 1229
+        width: 22
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b453173ea79bc740800000000000000
+      internalID: 5173395371469264052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_6
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 1218
+        width: 37
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84e3a163a244aa540800000000000000
+      internalID: 5019899682744843848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_7
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 1229
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49fe8790e1ed93910800000000000000
+      internalID: 1817728145210011540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_8
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 1229
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 895d1de600f9e2840800000000000000
+      internalID: 5201269443867563416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_9
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 1215
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1099f17a561eb0d40800000000000000
+      internalID: 5551778792376080641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_10
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 1219
+        width: 32
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea10be05a8fadaa30800000000000000
+      internalID: 4228228633768690094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_11
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 1205
+        width: 49
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc463e4a4c5474380800000000000000
+      internalID: -8987137820512262963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_12
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 1229
+        width: 27
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca7546f368f324920800000000000000
+      internalID: 2973008549839656876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_13
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 1213
+        width: 29
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 610c7b133a66efd70800000000000000
+      internalID: 9078806749925326870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_14
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 1205
+        width: 46
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f75e4a3e79be72c70800000000000000
+      internalID: 8946378222386603391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_15
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 1219
+        width: 27
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 393efcce847590f50800000000000000
+      internalID: 6848100679115858835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_16
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 1211
+        width: 33
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15cc8edcef5f46e00800000000000000
+      internalID: 1037224288927140945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_17
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 1230
+        width: 14
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7596c730a846d350800000000000000
+      internalID: 6041095803131827580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_18
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 1205
+        width: 83
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab5eb2e240ef43ee0800000000000000
+      internalID: -1282120699985795654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_19
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 1228
+        width: 32
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07578c8e91a32d600800000000000000
+      internalID: 491519192290850160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_20
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 1205
+        width: 77
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4370c8a9aea0a86e0800000000000000
+      internalID: -1834641895468562636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_21
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 1191
+        width: 52
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: affe6ce4bd1cc2880800000000000000
+      internalID: -8634313237912424454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_22
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 1207
+        width: 45
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb50d3dd447ad7a20800000000000000
+      internalID: 3061787235893183931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_23
+      rect:
+        serializedVersion: 2
+        x: 1075
+        y: 1200
+        width: 60
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a8e4ac33530dad00800000000000000
+      internalID: 985447549498615972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_24
+      rect:
+        serializedVersion: 2
+        x: 1129
+        y: 1227
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59790e2901dec4a20800000000000000
+      internalID: 3048071703262435221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_25
+      rect:
+        serializedVersion: 2
+        x: 1137
+        y: 1227
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 681fdcdd3ebe5b4c0800000000000000
+      internalID: -4272249307579682426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_26
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 795
+        width: 469
+        height: 434
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6913bf3cf10c8390800000000000000
+      internalID: -7814869070482564755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_27
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 0
+        width: 1208
+        height: 1222
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09e65e76a6dabf4b0800000000000000
+      internalID: -5405536255206920560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_28
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 1203
+        width: 9
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da3c9dfe668b47b60800000000000000
+      internalID: 7743016411606926253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_29
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 1200
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0fc8f6a700db3c30800000000000000
+      internalID: 4340291397186277130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_30
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 1211
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea4eaae36c4f1c040800000000000000
+      internalID: 4666279821224633518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_31
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 1158
+        width: 66
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca117b8d6fa29a460800000000000000
+      internalID: 7253375914543092140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_32
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 1205
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0aeefdbeede71a20800000000000000
+      internalID: 3033154483702917643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_33
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 1197
+        width: 11
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 296b028f7aedcacf0800000000000000
+      internalID: -239571867153680750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_34
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 1211
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 585bde35252b44840800000000000000
+      internalID: 5207483135812285829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_35
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 1205
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59dc900fe9a4fbe00800000000000000
+      internalID: 1062650083575188885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_36
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 1205
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29cf865dd1de167c0800000000000000
+      internalID: -4079719075030696814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_37
+      rect:
+        serializedVersion: 2
+        x: 985
+        y: 1205
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a89f02658a738cc0800000000000000
+      internalID: -3709986954728728412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_38
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 1207
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3525d972259edf670800000000000000
+      internalID: 8574265804644504147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_39
+      rect:
+        serializedVersion: 2
+        x: 1145
+        y: 1199
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c9984cd7dc3eb0b0800000000000000
+      internalID: -5711060379647829562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_40
+      rect:
+        serializedVersion: 2
+        x: 1149
+        y: 1211
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a1ba203e95df6510800000000000000
+      internalID: 1544688072601022885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_41
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 1181
+        width: 47
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81dc01e7b759a2380800000000000000
+      internalID: -8995212948090598120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_42
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 1185
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9632a60be387fd380800000000000000
+      internalID: -8944298124291464343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_43
+      rect:
+        serializedVersion: 2
+        x: 975
+        y: 1193
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dff80cda5b0482d20800000000000000
+      internalID: 3253921879823519741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_44
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 1156
+        width: 49
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f99344d86dea21900800000000000000
+      internalID: 653777132438436255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_45
+      rect:
+        serializedVersion: 2
+        x: 1170
+        y: 1165
+        width: 11
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a02dee91980afb80800000000000000
+      internalID: -8360360336730283864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_46
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 1112
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5774461390c887370800000000000000
+      internalID: 8320554282678241141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_47
+      rect:
+        serializedVersion: 2
+        x: 1222
+        y: 1107
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e302edcd32829b30800000000000000
+      internalID: 4292636596796261351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_48
+      rect:
+        serializedVersion: 2
+        x: 1186
+        y: 931
+        width: 33
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4edcf15d5af42e610800000000000000
+      internalID: 1648967987234852324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_49
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 859
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e7283c03855000f0800000000000000
+      internalID: -1152827483272763417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_50
+      rect:
+        serializedVersion: 2
+        x: 1196
+        y: 841
+        width: 45
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19a400d6fb18536b0800000000000000
+      internalID: -5317201125873530223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_51
+      rect:
+        serializedVersion: 2
+        x: 1241
+        y: 875
+        width: 13
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f64cd946235944b0800000000000000
+      internalID: -5455738049669609742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_52
+      rect:
+        serializedVersion: 2
+        x: 1184
+        y: 837
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4edb1a3e25ac3f0e0800000000000000
+      internalID: -2237222132517847580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_53
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 777
+        width: 46
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 634870c850a7f6d70800000000000000
+      internalID: 9038577141398602806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_54
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 749
+        width: 47
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bda7124f4c0e33620800000000000000
+      internalID: 2752790933767551707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_55
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 803
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2be484cb3df102b60800000000000000
+      internalID: 7719204755570446002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_56
+      rect:
+        serializedVersion: 2
+        x: 1221
+        y: 771
+        width: 22
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca0d17fd5558910c0800000000000000
+      internalID: -4604502540142128980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_57
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 658
+        width: 102
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef4cc36e7bf831330800000000000000
+      internalID: 3680443340496356606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_58
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 769
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d3f9046fb1ce41c0800000000000000
+      internalID: -4517460348444740649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_59
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 757
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5b39c90873508360800000000000000
+      internalID: 7169822381799193435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_60
+      rect:
+        serializedVersion: 2
+        x: 1085
+        y: 674
+        width: 102
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c44ec5384ddd77f0800000000000000
+      internalID: -613090672042425143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_61
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 755
+        width: 55
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68e439714b98d09e0800000000000000
+      internalID: -1653514081592455546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_62
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 757
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27587be48623b2ca0800000000000000
+      internalID: -6040679051608750734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_63
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 753
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83c2c71f7f8276b30800000000000000
+      internalID: 4280435016212425784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_64
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 708
+        width: 40
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb3fa3fdfe4f375f0800000000000000
+      internalID: -759994601015938116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_65
+      rect:
+        serializedVersion: 2
+        x: 1179
+        y: 728
+        width: 47
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7d083f571663a440800000000000000
+      internalID: 4945909066350726523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_66
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 716
+        width: 29
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6db8437d435e1070800000000000000
+      internalID: 8078986373660982637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_67
+      rect:
+        serializedVersion: 2
+        x: 1225
+        y: 732
+        width: 18
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39682080993b6e710800000000000000
+      internalID: 1722261377361544851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_68
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 600
+        width: 98
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39527f52fde25dac0800000000000000
+      internalID: -3831104372059200109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_69
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 708
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 073e44cef773be060800000000000000
+      internalID: 6983736669732397936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_70
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 650
+        width: 53
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 733ea518b8a41fba0800000000000000
+      internalID: -6056978060805479625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_71
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 684
+        width: 25
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0c1c4408198f59c0800000000000000
+      internalID: -3936276813054206961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_72
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 705
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef814ce7c309c7640800000000000000
+      internalID: 5079093069266295038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_73
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 685
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a57543aaf1d6531f0800000000000000
+      internalID: -1065825754036283558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_74
+      rect:
+        serializedVersion: 2
+        x: 1225
+        y: 684
+        width: 16
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a89b8ee88bd4b6760800000000000000
+      internalID: 7452135463481555338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_75
+      rect:
+        serializedVersion: 2
+        x: 1158
+        y: 662
+        width: 23
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f50bbf219d6ccc2f0800000000000000
+      internalID: -951166785653329825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_76
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 664
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 169f9c8bb11baeeb0800000000000000
+      internalID: -4689741329330472607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_77
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 661
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17e434217a7f3fac0800000000000000
+      internalID: -3822439361769419151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_78
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 636
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba2989d638315a7f0800000000000000
+      internalID: -602053519983734101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_79
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 632
+        width: 34
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67f2c665ceb3cf310800000000000000
+      internalID: 1440091867099967350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_80
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 637
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1677e2f3105331990800000000000000
+      internalID: -7416525881877825695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_81
+      rect:
+        serializedVersion: 2
+        x: 1197
+        y: 618
+        width: 18
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ee6c3c6efd20fed0800000000000000
+      internalID: -2382353632118149408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_82
+      rect:
+        serializedVersion: 2
+        x: 1219
+        y: 615
+        width: 10
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5827c927fd62ef0a0800000000000000
+      internalID: -6845991642414157179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_83
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 567
+        width: 43
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f13db7bc568ba8700800000000000000
+      internalID: 543449452396663583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_84
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 562
+        width: 94
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2aaaf7ae41a967dc0800000000000000
+      internalID: -3641553834058208606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_85
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 567
+        width: 29
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d30864ec79e853ce0800000000000000
+      internalID: -1426076924340961219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_86
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 567
+        width: 43
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 881a5d8bc4c730370800000000000000
+      internalID: 8287604408252211592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_87
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 579
+        width: 31
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ea98c29621bc3860800000000000000
+      internalID: 7511073057776638697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_88
+      rect:
+        serializedVersion: 2
+        x: 1226
+        y: 591
+        width: 13
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a98a331cb232061b0800000000000000
+      internalID: -5665489660400129894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_89
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 495
+        width: 59
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b358ff31b4464af90800000000000000
+      internalID: -6943314451877624517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_90
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 556
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c8f873ac95bdffe0800000000000000
+      internalID: -1153566245174839102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_91
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 526
+        width: 36
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc9b7a62a4266d930800000000000000
+      internalID: 4167626575793600975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_92
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 535
+        width: 47
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f72e10fe08793c70800000000000000
+      internalID: 8951317739928954871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_93
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 567
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8ebe8c9458a540e0800000000000000
+      internalID: -2286236154463338866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_94
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 513
+        width: 67
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4eb66d4ee11ef680800000000000000
+      internalID: -8719512113344233905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_95
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 509
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 241e225f00a26edb0800000000000000
+      internalID: -4763073372296650430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_96
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 518
+        width: 63
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b8d103c245618d70800000000000000
+      internalID: 9043620864150591673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_97
+      rect:
+        serializedVersion: 2
+        x: 1101
+        y: 472
+        width: 106
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9710009aa24020130800000000000000
+      internalID: 3531389639082377593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_98
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 505
+        width: 33
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3afabc9902d591b70800000000000000
+      internalID: 8870223335683501987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_99
+      rect:
+        serializedVersion: 2
+        x: 1226
+        y: 530
+        width: 28
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1475e1f53d78bb60800000000000000
+      internalID: 7762091628418135066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_100
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 517
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eab0cc1dc79512c20800000000000000
+      internalID: 3179921204530908078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_101
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 472
+        width: 79
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7204dea175e7b3680800000000000000
+      internalID: -8774280536422268889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_102
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 489
+        width: 35
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2c7b88049c638470800000000000000
+      internalID: 8395673513403055151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_103
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 472
+        width: 15
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37e71fdacba0e3990800000000000000
+      internalID: -7404468931862102413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_104
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 401
+        width: 132
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83ed9c2ff42bf5c80800000000000000
+      internalID: -8331744729166651848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_105
+      rect:
+        serializedVersion: 2
+        x: 1123
+        y: 392
+        width: 94
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7ced0922ce7de1f0800000000000000
+      internalID: -1014014968710960001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_106
+      rect:
+        serializedVersion: 2
+        x: 1225
+        y: 443
+        width: 29
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c199886798ed22f0800000000000000
+      internalID: -995884205587459640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_107
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 400
+        width: 25
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c584dec7cff1419b0800000000000000
+      internalID: -5110424507870525348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_108
+      rect:
+        serializedVersion: 2
+        x: 1202
+        y: 425
+        width: 21
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ec57c58ca99f58b0800000000000000
+      internalID: -5161237681685439259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_109
+      rect:
+        serializedVersion: 2
+        x: 1218
+        y: 425
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ebdec1c9f3d44e10800000000000000
+      internalID: 2181101189206039528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_110
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 409
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d3ba1875232fa970800000000000000
+      internalID: 8768265643349423063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_111
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 325
+        width: 49
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed6d43d127dcc3450800000000000000
+      internalID: 6069952287788553950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_112
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 262
+        width: 38
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5d2315edd8ed9af0800000000000000
+      internalID: -387897953155338914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_113
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 375
+        width: 28
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 252e02aad8a32a630800000000000000
+      internalID: 3936773404394316370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_114
+      rect:
+        serializedVersion: 2
+        x: 1149
+        y: 254
+        width: 98
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fc5002c0ce1300a0800000000000000
+      internalID: -6916650789473592075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_115
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 323
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb4f458fc7e108020800000000000000
+      internalID: 2341905328323753151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_116
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 320
+        width: 32
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d933ff7d7a0816480800000000000000
+      internalID: -8907697129590410339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_117
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 326
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ab3a4334852854c0800000000000000
+      internalID: -4298644594598724699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_118
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 310
+        width: 28
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cb1039a1ec7e3180800000000000000
+      internalID: -9133725685612799037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_119
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 329
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30d554c7ecf57a770800000000000000
+      internalID: 8621965352076926211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_120
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 328
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03131ba182c819090800000000000000
+      internalID: -8029482556750483152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_121
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 282
+        width: 111
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6055e023cae426ab0800000000000000
+      internalID: -5016360533456169722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_122
+      rect:
+        serializedVersion: 2
+        x: 1241
+        y: 328
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80d5cd3a9e7dc9c50800000000000000
+      internalID: 6673446146332712200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_123
+      rect:
+        serializedVersion: 2
+        x: 1246
+        y: 342
+        width: 8
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7673f5e2406593a50800000000000000
+      internalID: 6501322113043871591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_124
+      rect:
+        serializedVersion: 2
+        x: 1246
+        y: 304
+        width: 8
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd1c878c6549f6a10800000000000000
+      internalID: 1904904267852464605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_125
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 282
+        width: 27
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edd0a2c5f9f599560800000000000000
+      internalID: 7320987807318150622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_126
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 214
+        width: 63
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11225777e17385c40800000000000000
+      internalID: 5501207548825772561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_127
+      rect:
+        serializedVersion: 2
+        x: 1246
+        y: 282
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88d9ab24017853790800000000000000
+      internalID: -7550980696308015736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_128
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 266
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2b0904d065870ab0800000000000000
+      internalID: -5041914606897263828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_129
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 210
+        width: 52
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 960ddc5d399d2ecb0800000000000000
+      internalID: -4836063820872036247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_130
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 235
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 734031c41edffbdb0800000000000000
+      internalID: -4773817935903652809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_131
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 198
+        width: 55
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f532947c3c81e83f0800000000000000
+      internalID: -896752046659001505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_132
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 212
+        width: 9
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb935e7b6532d84a0800000000000000
+      internalID: -6589571824413754945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_133
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 203
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ecf89004cb4c9870800000000000000
+      internalID: 8690904686113914089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_134
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 207
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dafe9b593859a4d0800000000000000
+      internalID: -3122867863231202604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_135
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 166
+        width: 52
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3dfb442a366a8d40800000000000000
+      internalID: 5587390687609617724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_136
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 164
+        width: 62
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53734492166a5cda0800000000000000
+      internalID: -5925146798501644491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_137
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 164
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b01d8fc20c4cf0320800000000000000
+      internalID: 2526454245645406475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_138
+      rect:
+        serializedVersion: 2
+        x: 1201
+        y: 163
+        width: 53
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ae5c3d73e137c370800000000000000
+      internalID: 8342691687855578790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_139
+      rect:
+        serializedVersion: 2
+        x: 1198
+        y: 138
+        width: 27
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 010e8a6fb879d5650800000000000000
+      internalID: 6223296887490404368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_140
+      rect:
+        serializedVersion: 2
+        x: 1225
+        y: 116
+        width: 18
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 584548a60992316a0800000000000000
+      internalID: -6479789738616925051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_141
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 89
+        width: 33
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99bbd6c8900dc4670800000000000000
+      internalID: 8524416934134791065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_142
+      rect:
+        serializedVersion: 2
+        x: 1179
+        y: 117
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7073e4282759c5b90800000000000000
+      internalID: -7251756980928366841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_143
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 58
+        width: 17
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51c4c724d07e2bd10800000000000000
+      internalID: 2140026817090440213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_144
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 81
+        width: 24
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1836721a1d08eecd0800000000000000
+      internalID: -2526940703068036223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_145
+      rect:
+        serializedVersion: 2
+        x: 965
+        y: 0
+        width: 123
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0d151e44ddfcbce0800000000000000
+      internalID: -1387955496852054770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_146
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 86
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d3d67ee837b9b300800000000000000
+      internalID: 268447107952071635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_147
+      rect:
+        serializedVersion: 2
+        x: 1214
+        y: 69
+        width: 29
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcff98b3669d81460800000000000000
+      internalID: 7212753836342640587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_148
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 53
+        width: 17
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a227683ec3320040800000000000000
+      internalID: 4612305929183371938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_149
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 57
+        width: 16
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fbd41619ac80b8d0800000000000000
+      internalID: -2832609507768214539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_150
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 43
+        width: 75
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e501a5cf74d79e00800000000000000
+      internalID: 1051542683255899621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_151
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 44
+        width: 37
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54b2b838ae7cbc480800000000000000
+      internalID: -8877782430387590331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_152
+      rect:
+        serializedVersion: 2
+        x: 919
+        y: 48
+        width: 17
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 337326e3c02ad3160800000000000000
+      internalID: 7006934768728291123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_153
+      rect:
+        serializedVersion: 2
+        x: 1079
+        y: 21
+        width: 58
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d6cff90e656e0f60800000000000000
+      internalID: 8002445111172515539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_154
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 69
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f055a30811c3c260800000000000000
+      internalID: 7116744145060057332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_155
+      rect:
+        serializedVersion: 2
+        x: 1196
+        y: 45
+        width: 29
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c07835be98f60bd0800000000000000
+      internalID: -2664168769014173502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_156
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 22
+        width: 17
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae57f3c2297074c00800000000000000
+      internalID: 884684176190567914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_157
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 20
+        width: 28
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58af7b90630851ad0800000000000000
+      internalID: -2732136629350696315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_158
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 47
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 352fb764132297af0800000000000000
+      internalID: -398249497014308269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_159
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 45
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9c61c256cd7d4430800000000000000
+      internalID: 3768806753924377754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_160
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 47
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab0cb2c4b3ad52160800000000000000
+      internalID: 7000241144033165498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_161
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 55
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26ddf5ba179bf7240800000000000000
+      internalID: 4791752426403126626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_162
+      rect:
+        serializedVersion: 2
+        x: 778
+        y: 45
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1aa5e5d18b318bd40800000000000000
+      internalID: 5600247818122844833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_163
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 55
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29dfdd12c217b71f0800000000000000
+      internalID: -1046118054072812142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_164
+      rect:
+        serializedVersion: 2
+        x: 919
+        y: 42
+        width: 34
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32cb04a382fc8b200800000000000000
+      internalID: 196134355473579043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_165
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 53
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 983551d049f6bd830800000000000000
+      internalID: 4096990967688942473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_166
+      rect:
+        serializedVersion: 2
+        x: 1142
+        y: 21
+        width: 63
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b0f942265e571dd0800000000000000
+      internalID: -2515438142827663178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_167
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 78
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b5e27d097c7fed70800000000000000
+      internalID: 9074608633533359540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_168
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 27
+        width: 27
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4e1bddd66aac0430800000000000000
+      internalID: 3750559948478291531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_169
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 22
+        width: 27
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e08c4ac7a09122610800000000000000
+      internalID: 1594864750874118158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_170
+      rect:
+        serializedVersion: 2
+        x: 503
+        y: 37
+        width: 63
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5eb5e31ca54bc1830800000000000000
+      internalID: 4043304867354008549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_171
+      rect:
+        serializedVersion: 2
+        x: 565
+        y: 38
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c412263b5d73dcc20800000000000000
+      internalID: 3228297898871628108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_172
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 45
+        width: 19
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd9679f1d2fa316b0800000000000000
+      internalID: -5326721325910758947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_173
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 45
+        width: 32
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f2ba9a2c9df2ba70800000000000000
+      internalID: 8841407865653211891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_174
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 45
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 814c1cbbd7b00d000800000000000000
+      internalID: 58559429804672024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_175
+      rect:
+        serializedVersion: 2
+        x: 866
+        y: 0
+        width: 47
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c2a83ae11c8decc0800000000000000
+      internalID: -3680131311919914304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_176
+      rect:
+        serializedVersion: 2
+        x: 1222
+        y: 17
+        width: 17
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2239976190e116c50800000000000000
+      internalID: 6656634748610908962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_177
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 43
+        width: 15
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89db370340d763cd0800000000000000
+      internalID: -2578736279676797544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_178
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 23
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6832ce4ba55f55e20800000000000000
+      internalID: 3338844468696327046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_179
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 21
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4091f05cf891b4ba0800000000000000
+      internalID: -6103756764693456636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_180
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 25
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a65da33235ec5d000800000000000000
+      internalID: 60181026508035434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_181
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 28
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6185596ded87007d0800000000000000
+      internalID: -2954228457076860906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_182
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 22
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3711b3d2e1533f6b0800000000000000
+      internalID: -5263805135741841037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_183
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 0
+        width: 50
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e70d8c52c8b4b680800000000000000
+      internalID: -8740157831903377439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_184
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 21
+        width: 33
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dd5d1dc7ce9c7ab0800000000000000
+      internalID: -5008954104565899816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_185
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 9
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a72e85993500a0010800000000000000
+      internalID: 1155736613428978298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_186
+      rect:
+        serializedVersion: 2
+        x: 709
+        y: 0
+        width: 49
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2c5af6eb126e70f0800000000000000
+      internalID: -1117347785562498006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_187
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 22
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43c01287e3f0effa0800000000000000
+      internalID: -5765153712009835468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_188
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 21
+        width: 25
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d27410cea2a318ea0800000000000000
+      internalID: -5872348483091871955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_189
+      rect:
+        serializedVersion: 2
+        x: 918
+        y: 0
+        width: 38
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffac1148d067a9630800000000000000
+      internalID: 3934587024883960575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_190
+      rect:
+        serializedVersion: 2
+        x: 954
+        y: 22
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9802d3c54d62e4050800000000000000
+      internalID: 5786605264740098185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_191
+      rect:
+        serializedVersion: 2
+        x: 1101
+        y: 0
+        width: 82
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a695c5bd80c75930800000000000000
+      internalID: 4131982898008266404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_192
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 12
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e26100e3600c7640800000000000000
+      internalID: 5078934908727026400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_193
+      rect:
+        serializedVersion: 2
+        x: 492
+        y: 0
+        width: 30
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 099570acced50f520800000000000000
+      internalID: 2733788245397035408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_194
+      rect:
+        serializedVersion: 2
+        x: 637
+        y: 0
+        width: 26
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bcd50408a1d9e470800000000000000
+      internalID: 8424495097525427384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_195
+      rect:
+        serializedVersion: 2
+        x: 778
+        y: 0
+        width: 27
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6766629306f00c5e0800000000000000
+      internalID: -1891494937545513354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_196
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 0
+        width: 25
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24c242094ec9cc600800000000000000
+      internalID: 489938964961307714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_197
+      rect:
+        serializedVersion: 2
+        x: 1154
+        y: 6
+        width: 19
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f9b3a92e9c741c70800000000000000
+      internalID: 8940908178982550008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_198
+      rect:
+        serializedVersion: 2
+        x: 1187
+        y: 0
+        width: 41
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34da918c12ec551d0800000000000000
+      internalID: -3362554902275838653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knife_199
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 0
+        width: 27
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ab7330d195f15410800000000000000
+      internalID: 1464221360484219815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      knife_0: 761100573506273824
+      knife_1: 2004792943942528744
+      knife_10: 4228228633768690094
+      knife_100: 3179921204530908078
+      knife_101: -8774280536422268889
+      knife_102: 8395673513403055151
+      knife_103: -7404468931862102413
+      knife_104: -8331744729166651848
+      knife_105: -1014014968710960001
+      knife_106: -995884205587459640
+      knife_107: -5110424507870525348
+      knife_108: -5161237681685439259
+      knife_109: 2181101189206039528
+      knife_11: -8987137820512262963
+      knife_110: 8768265643349423063
+      knife_111: 6069952287788553950
+      knife_112: -387897953155338914
+      knife_113: 3936773404394316370
+      knife_114: -6916650789473592075
+      knife_115: 2341905328323753151
+      knife_116: -8907697129590410339
+      knife_117: -4298644594598724699
+      knife_118: -9133725685612799037
+      knife_119: 8621965352076926211
+      knife_12: 2973008549839656876
+      knife_120: -8029482556750483152
+      knife_121: -5016360533456169722
+      knife_122: 6673446146332712200
+      knife_123: 6501322113043871591
+      knife_124: 1904904267852464605
+      knife_125: 7320987807318150622
+      knife_126: 5501207548825772561
+      knife_127: -7550980696308015736
+      knife_128: -5041914606897263828
+      knife_129: -4836063820872036247
+      knife_13: 9078806749925326870
+      knife_130: -4773817935903652809
+      knife_131: -896752046659001505
+      knife_132: -6589571824413754945
+      knife_133: 8690904686113914089
+      knife_134: -3122867863231202604
+      knife_135: 5587390687609617724
+      knife_136: -5925146798501644491
+      knife_137: 2526454245645406475
+      knife_138: 8342691687855578790
+      knife_139: 6223296887490404368
+      knife_14: 8946378222386603391
+      knife_140: -6479789738616925051
+      knife_141: 8524416934134791065
+      knife_142: -7251756980928366841
+      knife_143: 2140026817090440213
+      knife_144: -2526940703068036223
+      knife_145: -1387955496852054770
+      knife_146: 268447107952071635
+      knife_147: 7212753836342640587
+      knife_148: 4612305929183371938
+      knife_149: -2832609507768214539
+      knife_15: 6848100679115858835
+      knife_150: 1051542683255899621
+      knife_151: -8877782430387590331
+      knife_152: 7006934768728291123
+      knife_153: 8002445111172515539
+      knife_154: 7116744145060057332
+      knife_155: -2664168769014173502
+      knife_156: 884684176190567914
+      knife_157: -2732136629350696315
+      knife_158: -398249497014308269
+      knife_159: 3768806753924377754
+      knife_16: 1037224288927140945
+      knife_160: 7000241144033165498
+      knife_161: 4791752426403126626
+      knife_162: 5600247818122844833
+      knife_163: -1046118054072812142
+      knife_164: 196134355473579043
+      knife_165: 4096990967688942473
+      knife_166: -2515438142827663178
+      knife_167: 9074608633533359540
+      knife_168: 3750559948478291531
+      knife_169: 1594864750874118158
+      knife_17: 6041095803131827580
+      knife_170: 4043304867354008549
+      knife_171: 3228297898871628108
+      knife_172: -5326721325910758947
+      knife_173: 8841407865653211891
+      knife_174: 58559429804672024
+      knife_175: -3680131311919914304
+      knife_176: 6656634748610908962
+      knife_177: -2578736279676797544
+      knife_178: 3338844468696327046
+      knife_179: -6103756764693456636
+      knife_18: -1282120699985795654
+      knife_180: 60181026508035434
+      knife_181: -2954228457076860906
+      knife_182: -5263805135741841037
+      knife_183: -8740157831903377439
+      knife_184: -5008954104565899816
+      knife_185: 1155736613428978298
+      knife_186: -1117347785562498006
+      knife_187: -5765153712009835468
+      knife_188: -5872348483091871955
+      knife_189: 3934587024883960575
+      knife_19: 491519192290850160
+      knife_190: 5786605264740098185
+      knife_191: 4131982898008266404
+      knife_192: 5078934908727026400
+      knife_193: 2733788245397035408
+      knife_194: 8424495097525427384
+      knife_195: -1891494937545513354
+      knife_196: 489938964961307714
+      knife_197: 8940908178982550008
+      knife_198: -3362554902275838653
+      knife_199: 1464221360484219815
+      knife_2: -8043225553811881211
+      knife_20: -1834641895468562636
+      knife_21: -8634313237912424454
+      knife_22: 3061787235893183931
+      knife_23: 985447549498615972
+      knife_24: 3048071703262435221
+      knife_25: -4272249307579682426
+      knife_26: -7814869070482564755
+      knife_27: -5405536255206920560
+      knife_28: 7743016411606926253
+      knife_29: 4340291397186277130
+      knife_3: 9015607919472102145
+      knife_30: 4666279821224633518
+      knife_31: 7253375914543092140
+      knife_32: 3033154483702917643
+      knife_33: -239571867153680750
+      knife_34: 5207483135812285829
+      knife_35: 1062650083575188885
+      knife_36: -4079719075030696814
+      knife_37: -3709986954728728412
+      knife_38: 8574265804644504147
+      knife_39: -5711060379647829562
+      knife_4: -4956671267377443734
+      knife_40: 1544688072601022885
+      knife_41: -8995212948090598120
+      knife_42: -8944298124291464343
+      knife_43: 3253921879823519741
+      knife_44: 653777132438436255
+      knife_45: -8360360336730283864
+      knife_46: 8320554282678241141
+      knife_47: 4292636596796261351
+      knife_48: 1648967987234852324
+      knife_49: -1152827483272763417
+      knife_5: 5173395371469264052
+      knife_50: -5317201125873530223
+      knife_51: -5455738049669609742
+      knife_52: -2237222132517847580
+      knife_53: 9038577141398602806
+      knife_54: 2752790933767551707
+      knife_55: 7719204755570446002
+      knife_56: -4604502540142128980
+      knife_57: 3680443340496356606
+      knife_58: -4517460348444740649
+      knife_59: 7169822381799193435
+      knife_6: 5019899682744843848
+      knife_60: -613090672042425143
+      knife_61: -1653514081592455546
+      knife_62: -6040679051608750734
+      knife_63: 4280435016212425784
+      knife_64: -759994601015938116
+      knife_65: 4945909066350726523
+      knife_66: 8078986373660982637
+      knife_67: 1722261377361544851
+      knife_68: -3831104372059200109
+      knife_69: 6983736669732397936
+      knife_7: 1817728145210011540
+      knife_70: -6056978060805479625
+      knife_71: -3936276813054206961
+      knife_72: 5079093069266295038
+      knife_73: -1065825754036283558
+      knife_74: 7452135463481555338
+      knife_75: -951166785653329825
+      knife_76: -4689741329330472607
+      knife_77: -3822439361769419151
+      knife_78: -602053519983734101
+      knife_79: 1440091867099967350
+      knife_8: 5201269443867563416
+      knife_80: -7416525881877825695
+      knife_81: -2382353632118149408
+      knife_82: -6845991642414157179
+      knife_83: 543449452396663583
+      knife_84: -3641553834058208606
+      knife_85: -1426076924340961219
+      knife_86: 8287604408252211592
+      knife_87: 7511073057776638697
+      knife_88: -5665489660400129894
+      knife_89: -6943314451877624517
+      knife_9: 5551778792376080641
+      knife_90: -1153566245174839102
+      knife_91: 4167626575793600975
+      knife_92: 8951317739928954871
+      knife_93: -2286236154463338866
+      knife_94: -8719512113344233905
+      knife_95: -4763073372296650430
+      knife_96: 9043620864150591673
+      knife_97: 3531389639082377593
+      knife_98: 8870223335683501987
+      knife_99: 7762091628418135066
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

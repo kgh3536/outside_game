@@ -21,6 +21,9 @@ public class GameMenuController : MonoBehaviour
     [Header("플레이어 정보")]
     public PlayerStatus playerStatus;
 
+    [Header("전투 상태 확인")]
+    public BattleManager battleManager;
+
     // 메뉴 대사창
     public TMP_Text menuDialogueText;
 
@@ -100,7 +103,8 @@ public class GameMenuController : MonoBehaviour
         }
 
         // 3. 일반 게임 화면에서는 C 키로 메뉴 열기
-        if (cPressed)
+        // 단, 전투 중에는 열 수 없음.
+        if (cPressed && !IsBattleActive())
         {
             OpenMenu();
         }
@@ -109,6 +113,12 @@ public class GameMenuController : MonoBehaviour
     // 게임 메뉴 열기
     public void OpenMenu()
     {
+        // 전투 중에는 게임 메뉴를 열 수 없음
+        if (IsBattleActive())
+        {
+            return;
+        }
+
         if (gameMenuPanel == null)
         {
             Debug.LogWarning(
@@ -131,11 +141,6 @@ public class GameMenuController : MonoBehaviour
         if (menuDialogueText != null)
         {
             previousDialogueText = menuDialogueText.text;
-            
-            Debug.Log(
-                "[메뉴 열기] 저장된 원래 대사: " +
-                previousDialogueText
-            );
 
             // 게임 메뉴 안내 대사 표시
             menuDialogueText.text =
@@ -433,4 +438,9 @@ public class GameMenuController : MonoBehaviour
         }
     }
 
+    private bool IsBattleActive()
+    {
+        return battleManager != null &&
+               battleManager.isBattleActive;
+    }
 }

@@ -11,6 +11,8 @@ public class BattleManager : MonoBehaviour
     public TMP_Text dialogueText;
 
     public GameObject attackButton;
+    public GameObject defendButton;
+    public GameObject battleItemButton;
     public GameObject runButton;
 
     public GameObject enemyinfoPanel;
@@ -35,6 +37,7 @@ public class BattleManager : MonoBehaviour
     [Header("적 이미지")]
     public Image enemyImage;
     public Sprite corruptedTreeSpiritSprite;
+    public Sprite mazeGuardianSprite;
 
     [Header("적 피격 모션")]
     public float hitDuration = 0.3f;
@@ -75,6 +78,8 @@ public class BattleManager : MonoBehaviour
     {
         attackButton.SetActive(false);
         runButton.SetActive(false);
+        defendButton.SetActive(false);
+        battleItemButton.SetActive(false);
         enemyinfoPanel.SetActive(false);
         restartButton.SetActive(false);
 
@@ -121,6 +126,8 @@ public class BattleManager : MonoBehaviour
         enemyinfoPanel.SetActive(true);
         attackButton.SetActive(true);
         runButton.SetActive(true);
+        defendButton.SetActive(true);
+        battleItemButton.SetActive(true);
 
         enemyNameText.text = currentEnemyName;
 
@@ -141,16 +148,19 @@ public class BattleManager : MonoBehaviour
             return;
         }
 
-        if (corruptedTreeSpiritSprite == null)
+        if (enemyImage.sprite == null)
         {
-            Debug.LogError("나무 정령 Sprite가 연결되지 않았습니다!");
-            return;
+            Debug.LogWarning(enemyName + "의 이미지가 연결되지 않았습니다.");
         }
 
         switch (enemyName)
         {
             case "타락한 나무":
                 enemyImage.sprite = corruptedTreeSpiritSprite;
+                break;
+
+            case "미궁의 수호자":
+                enemyImage.sprite = mazeGuardianSprite;
                 break;
 
             default:
@@ -251,7 +261,6 @@ public class BattleManager : MonoBehaviour
         damageFlashImage.color = flashColor;
     }
 
-
     private IEnumerator EnemyCounterAttack(int finalAttack)
     {
         if (audioManager != null)
@@ -268,7 +277,7 @@ public class BattleManager : MonoBehaviour
         playerStatus.TakeDamage(currentEnemyAttack);
 
         // 화면 붉은 점멸
-        yield return StartCoroutine(PlayerDamageFlash());
+        yield return new WaitForSeconds(damageFlashDuration);
 
         // 플레이어 HP가 0이면 게임 오버
         if (playerStatus.currentHP <= 0)
@@ -280,12 +289,10 @@ public class BattleManager : MonoBehaviour
 
         dialogueText.text =
             "* 유나가 " + finalAttack +
-            "의 피해를 주었다.\n" +
+            "의 피해를 주었다!\n" +
             "* " + currentEnemyName + "가 " +
             currentEnemyAttack +
-            "의 피해로 반격했다.\n" +
-            "* " + currentEnemyName +
-            " HP: " + enemyCurrentHP;
+            "의 피해로 반격했다!";
 
         isTurnProcessing = false;
     }
@@ -335,6 +342,8 @@ public class BattleManager : MonoBehaviour
         // 처치 모션 중 버튼 입력 방지
         attackButton.SetActive(false);
         runButton.SetActive(false);
+        defendButton.SetActive(false);
+        battleItemButton.SetActive(false);
 
         // 현재 전투 정보 저장
         bool bossVictory = isBossBattle;
@@ -426,28 +435,104 @@ public class BattleManager : MonoBehaviour
         StartCoroutine(EnemyCounterAttack(finalAttack));
     }
 
-    public void OnItemUsed()
+
+    public void PlayerDefend()
     {
-        // 전투 중이 아니거나 게임 오버라면 반격하지 않음
-        if (!isBattleActive || isGameOver || isBattleEnding)
+        // 전투 중에만 방어 가능
+        if (!isBattleActive || isGameOver ||
+            isBattleEnding || isTurnProcessing)
             return;
 
-        // 아이템 사용 후 적의 반격은 한 번만 실행
+        // 중복 입력 방지
+        isTurnProcessing = true;
+
+        StartCoroutine(DefendTurn());
+    }
+
+    private IEnumerator DefendTurn()
+    {
+        dialogueText.text = "* 유나는 방어 자세를 취했다!";
+
+        // 적의 공격 전 잠시 대기
+        yield return new WaitForSeconds(0.4f);
+
+        // 적의 공격 피해 50% 감소 (소수점 올림)
+        int reducedDamage =
+            Mathf.CeilToInt(currentEnemyAttack * 0.5f);
+
+        if (audioManager != null)
+        {
+            audioManager.PlayPlayerHit();
+        }
+
+        // 플레이어에게 피해 적용
+        playerStatus.TakeDamage(reducedDamage);
+
+        // 기존 피격 효과 재사용
+        yield return StartCoroutine(PlayerDamageFlash());
+
+        // HP가 0이 되면 게임 오버
+        if (playerStatus.currentHP <= 0)
+        {
+            isTurnProcessing = false;
+            LoseBattle();
+            yield break;
+        }
+
+        dialogueText.text =
+            "* 유나는 공격을 방어했다!\n" +
+            "* " + currentEnemyName + "의 공격으로 " +
+            reducedDamage + "의 피해를 받았다.";
+
+        isTurnProcessing = false;
+    }
+
+    public void OnItemUsed()
+    {
+        // 전투 중이며 행동 가능한 상태인지 확인
+        if (!CanUseBattleItem)
+            return;
+
+        // 아이템을 사용한 턴은 진행 중으로 처리
+        isTurnProcessing = true;
+
+        StartCoroutine(ItemCounterAttack());
+    }
+
+    private IEnumerator ItemCounterAttack()
+    {
+        dialogueText.text =
+            "* 유나는 반창고를 사용했다!\n" +
+            "* HP를 회복했다!";
+
+        // 반격 전 잠시 대기
+        yield return new WaitForSeconds(0.4f);
+
+        // 적 반격
         playerStatus.TakeDamage(currentEnemyAttack);
+
+        if (audioManager != null)
+            audioManager.PlayPlayerHit();
+
+        // 기존 피격 연출 재사용
+        yield return StartCoroutine(PlayerDamageFlash());
 
         if (playerStatus.currentHP <= 0)
         {
+            isTurnProcessing = false;
             LoseBattle();
-            return;
+            yield break;
         }
 
         dialogueText.text =
             "* 유나는 반창고를 사용했다!\n" +
-            "* 유나는 30 HP를 회복했다!\n" +
             "* " + currentEnemyName + "가 " +
-            currentEnemyAttack +
-            "의 피해로 반격했다.";
+            currentEnemyAttack + "의 피해로 반격했다.";
+
+        // 여기서 다음 턴 시작
+        isTurnProcessing = false;
     }
+
 
     void LoseBattle()
     {
@@ -458,7 +543,9 @@ public class BattleManager : MonoBehaviour
         // 전투 UI 숨기기
         attackButton.SetActive(false);
         runButton.SetActive(false);
+        defendButton.SetActive(false);
         enemyinfoPanel.SetActive(false);
+        battleItemButton.SetActive(false);
 
         // 적 이미지 숨기기
         if (enemyImage != null)
@@ -521,6 +608,8 @@ public class BattleManager : MonoBehaviour
 
         attackButton.SetActive(false);
         runButton.SetActive(false);
+        defendButton.SetActive(false);
+        battleItemButton.SetActive(false);
 
         dialogueText.text = message;
 
@@ -538,5 +627,57 @@ public class BattleManager : MonoBehaviour
         }
 
         isBossBattle = false;
+    }
+
+    public bool CanUseBattleItem
+    {
+        get
+        {
+            return isBattleActive &&
+                   !isGameOver &&
+                   !isBattleEnding &&
+                   !isTurnProcessing;
+        }
+    }
+
+    private void OnEnable()
+    {
+        if (playerStatus != null)
+        {
+            playerStatus.OnDamaged += HandlePlayerDamaged;
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (playerStatus != null)
+        {
+            playerStatus.OnDamaged -= HandlePlayerDamaged;
+        }
+    }
+
+
+    private Coroutine playerDamageCoroutine;
+
+    private void HandlePlayerDamaged(int damage)
+    {
+        if (damageFlashImage != null)
+        {
+            // 이전 피격 효과가 실행 중이면 중지
+            if (playerDamageCoroutine != null)
+            {
+                StopCoroutine(playerDamageCoroutine);
+            }
+
+            // 새로운 피격 효과 실행
+            playerDamageCoroutine =
+                StartCoroutine(PlayerDamageFlash());
+        }
+
+        // 피해 효과음
+        if (audioManager != null)
+        {
+            audioManager.PlayPlayerHit();
+        }
     }
 }

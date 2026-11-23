@@ -1,8 +1,9 @@
+using NUnit.Framework.Internal;
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
-using NUnit.Framework.Internal;
-using System.Collections.Generic;
 
 public class RoomManager : MonoBehaviour
 {
@@ -50,6 +51,17 @@ public class RoomManager : MonoBehaviour
 
     // 깊은 숲에 들어갈 때마다 부적을 무한히 지급하지 않도록 하기 위함임.
     private bool returnCharmGiven = false;
+
+    // 깊은 숲에서 앞으로 이동한 횟수
+    private int deepForestSteps = 0;
+
+    // 단검 발견 확률 추가 보정
+    [SerializeField, Range(0f, 1f)]
+    private float daggerBonusChance = 0.08f;
+
+    // 최대 8번 이동하면 단검 발견 보장
+    [SerializeField]
+    private int guaranteedDaggerStep = 8;
 
     // 대사 중복 방지
     private bool foggyStoryCompleted = false;
@@ -178,10 +190,19 @@ public class RoomManager : MonoBehaviour
     [SerializeField]
     private int mazeGamblerStartMove = 11;
 
+    [Header("미궁 도박꾼 이미지")]
+    public GameObject gamblerImage;
+    public CanvasGroup gamblerCanvasGroup;
+
     [Header("미궁 도박꾼")]
     [Range(0f, 1f)]
     [SerializeField]
     private float mazeGamblerChance = 0.12f;
+
+    [Header("도박꾼 퇴장 연출")]
+    [SerializeField] private float gamblerFadeDuration = 0.5f;
+    [SerializeField] private float gamblerShrinkScale = 0.9f;
+
 
     // 마지막 도박꾼 등장 시점
     private int lastMazeGamblerMoveCount = -1000;
@@ -390,7 +411,8 @@ public class RoomManager : MonoBehaviour
         ShowRoom();
 
         // 실제로 장소가 변경되었다면 인카운터 검사
-        if (previousRoom != currentRoom)
+        if (previousRoom != currentRoom &&
+            currentRoom != RoomType.DeepForest)
         {
             CheckRoomEncounter();
         }
@@ -827,6 +849,11 @@ public class RoomManager : MonoBehaviour
                 TryMoveByChoice("앞으로");
                 return;
 
+            case RoomType.DeepForest:
+
+                ExploreDeepForest();
+                return;
+
             case RoomType.ForestLeft:
                 TryMoveByChoice("앞으로");
                 return;
@@ -1230,6 +1257,7 @@ public class RoomManager : MonoBehaviour
         // 깊은 숲에서 전투가 끝났을 때
         if (currentRoom == RoomType.DeepForest)
         {
+            backButton.SetActive(false);
             backButton.SetActive(true);
         }
     }
@@ -1367,8 +1395,13 @@ public class RoomManager : MonoBehaviour
                     returnCharmGiven = true;
                 }
 
-                // 일반 탐험 선택지 표시
-                ShowChoicesFromData();
+                // 단검을 찾기 전에는 앞으로만 탐험
+                leftButton.SetActive(false);
+                rightButton.SetActive(false);
+                backButton.SetActive(false);
+
+                frontButton.SetActive(true);
+
                 break;
 
             case RoomType.OldCabin:
@@ -1841,8 +1874,63 @@ public class RoomManager : MonoBehaviour
             }
         }
     }
+
+    private void ExploreDeepForest()
+    {
+        if (battleManager.isBattleActive ||
+            battleManager.isGameOver)
+            return;
+
+        // 단검을 이미 가지고 있다면 복귀
+        if (inventoryManager.HasItem("낡은 단검"))
+        {
+            currentRoom = RoomType.ForestCrossroad;
+            ShowRoom();
+            return;
+        }
+
+        // 탐험 횟수 증가
+        deepForestSteps++;
+
+        // 기존 인카운터 확률 사용
+        EncounterManager.EncounterType encounter =
+            encounterManager.CheckEncounter();
+
+        // 최대 이동 횟수에 도달하면 단검 확정
+        if (deepForestSteps >= guaranteedDaggerStep)
+        {
+            encounter = EncounterManager.EncounterType.Item;
+        }
+        // 단검이 나오지 않았다면 추가 발견 기회
+        else if (encounter != EncounterManager.EncounterType.Item &&
+                 Random.value < daggerBonusChance)
+        {
+            encounter = EncounterManager.EncounterType.Item;
+        }
+
+        if (encounter == EncounterManager.EncounterType.None)
+        {
+            dialogueText.text =
+                "* 유나는 숲속을 조금 더 걸어갔다.\n" +
+                "유나: \"아직 아무것도 발견하지 못했어...\"";
+
+            return;
+        }
+
+        // 인카운터 중 이동 버튼 숨기기
+        frontButton.SetActive(false);
+        backButton.SetActive(false);
+
+        HandleEncounter(encounter);
+    }
+
     private void GenerateMazeRoom()
     {
+        if (gamblerImage != null)
+        {
+            gamblerImage.SetActive(false);
+        }
+
         // 게임 오버 상태라면 이동하지 않음
         if (battleManager != null && battleManager.isGameOver)
             return;
@@ -2483,6 +2571,8 @@ public class RoomManager : MonoBehaviour
 
         HideMazeGamblerButtons();
 
+        ShowGamblerImage();
+
         dialogueManager.StartDialogue(
             new string[]
             {
@@ -2501,6 +2591,51 @@ public class RoomManager : MonoBehaviour
         return true;
     }
 
+    private void ShowGamblerImage()
+    {
+        if (gamblerImage == null)
+            return;
+
+        gamblerImage.SetActive(true);
+
+        if (gamblerCanvasGroup != null)
+        {
+            gamblerCanvasGroup.alpha = 1f;
+        }
+
+        gamblerImage.transform.localScale = Vector3.one;
+    }
+
+    private IEnumerator FadeOutGamblerImage()
+    {
+        if (gamblerImage == null)
+            yield break;
+
+        if (gamblerCanvasGroup == null)
+        {
+            gamblerImage.SetActive(false);
+            yield break;
+        }
+
+        float elapsed = 0f;
+        Vector3 startScale = Vector3.one;
+        Vector3 endScale = Vector3.one * gamblerShrinkScale;
+
+        while (elapsed < gamblerFadeDuration)
+        {
+            elapsed += Time.deltaTime;
+            float t = elapsed / gamblerFadeDuration;
+
+            gamblerCanvasGroup.alpha = Mathf.Lerp(1f, 0f, t);
+            gamblerImage.transform.localScale = Vector3.Lerp(startScale, endScale, t);
+
+            yield return null;
+        }
+
+        gamblerCanvasGroup.alpha = 0f;
+        gamblerImage.transform.localScale = endScale;
+        gamblerImage.SetActive(false);
+    }
 
     private void HideMazeGamblerButtons()
     {
@@ -2683,6 +2818,12 @@ public class RoomManager : MonoBehaviour
             return;
 
         mazeGamblerPhase = MazeGamblerPhase.ReadyToLeave;
+
+        // 도박꾼이 떠났으므로 이미지 숨기기
+        if (gamblerImage != null)
+        {
+            StartCoroutine(FadeOutGamblerImage());
+        }
 
         HideMazeGamblerButtons();
 
@@ -2886,42 +3027,51 @@ public class RoomManager : MonoBehaviour
         backButton.SetActive(false);
         switch (type)
         {
+
             case EncounterManager.EncounterType.Item:
 
-                // 소지품에 해당 아이템이 없다면,
                 if (!inventoryManager.HasItem("낡은 단검"))
                 {
+                    // 단검 획득
                     inventoryManager.AddItem("낡은 단검");
 
-                    dialogueManager.StartDialogue(new string[]
+                    dialogueManager.StartDialogue(
+                        new string[]
                         {
                             "* 나무 아래에서 작은 상자를 발견했다.",
                             "* 상자 안에는 낡은 단검이 들어 있었다.",
-                            "유나: 이건 나중에 쓸 수 있을 것 같아.",
-                            "* 낡은 단검을 획득했다."
+                            "유나: \"이건 나중에 쓸 수 있을 것 같아.\"",
+                            "* 낡은 단검을 획득했다.",
+                            "유나: \"이제 더 둘러볼 건 없는 것 같아.\"",
+                            "유나: \"일단 갈림길로 돌아가자.\""
                         },
                         () =>
                         {
-                            // 대화가 끝나면 뒤로가기 버튼 표시
-                            backButton.SetActive(true);
+                            // 대사가 끝나면 갈림길로 자동 이동
+                            currentRoom = RoomType.ForestCrossroad;
+
+                            // 갈림길 화면 갱신
+                            ShowRoom();
                         }
                     );
                 }
                 else
                 {
-                    dialogueManager.StartDialogue(new string[]
+                    dialogueManager.StartDialogue(
+                        new string[]
                         {
                             "* 나무 아래 작은 상자를 발견했다.",
                             "* 하지만 상자 안은 아무것도 없었다."
                         },
                         () =>
                         {
-                            // 이미 단검이 있어도 대화 종료 후 버튼 표시
                             backButton.SetActive(true);
                         }
                     );
                 }
+
                 break;
+
 
             case EncounterManager.EncounterType.Trap:
             dialogueManager.StartDialogue(new string[]
@@ -2933,7 +3083,7 @@ public class RoomManager : MonoBehaviour
                 },
                 () =>
                 {
-                    backButton.SetActive(true);
+                    frontButton.SetActive(true);
                 }
             );
 

@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using System;
 
 public class PlayerStatus : MonoBehaviour
 {
@@ -14,6 +15,9 @@ public class PlayerStatus : MonoBehaviour
     
     // 현재 HP
     public int currentHP = 100;
+
+    // 유나가 피해를 입었을 때 발생하는 이벤트
+    public event Action<int> OnDamaged;
 
     // "경험치 및 레벨 시스템"
     public int playerLevel = 1;
@@ -41,17 +45,31 @@ public class PlayerStatus : MonoBehaviour
         // 화면의 HP 텍스트 갱신
         UpdateHP();
     }
+
     public void TakeDamage(int damage)
     {
-        currentHP -= damage;
+        // 0 이하의 피해는 무시
+        if (damage <= 0 || currentHP <= 0)
+            return;
 
-        if (currentHP < 0)
-        {
-            currentHP = 0;
-        }
+        // 실제 피해 적용
+        int previousHP = currentHP;
 
+        currentHP = Mathf.Max(0, currentHP - damage);
+
+        // HP 텍스트 갱신
         UpdateHP();
+
+        // 실제 감소한 HP 계산
+        int actualDamage = previousHP - currentHP;
+
+        // 피해가 발생했다면 이벤트 실행
+        if (actualDamage > 0)
+        {
+            OnDamaged?.Invoke(actualDamage);
+        }
     }
+
 
     public void TestHeal()
     {

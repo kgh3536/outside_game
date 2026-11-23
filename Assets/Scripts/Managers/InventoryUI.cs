@@ -24,6 +24,11 @@ public class InventoryUI : MonoBehaviour
     public GameObject useItemButton;
     private string selectedItemName = "";
 
+    [Header("아이템 이미지")]
+    public Sprite oldDaggerSprite;
+    public Sprite returnAmuletSprite;
+    public Sprite bandageSprite;
+
     [Header("인벤토리 열림 중 잠글 버튼")]
     public UnityEngine.UI.Button[] buttonsToLock;
 
@@ -83,6 +88,8 @@ public class InventoryUI : MonoBehaviour
         useItemButton.SetActive(false);
 
         inventoryPanel.SetActive(true);
+
+        inventoryPanel.transform.SetAsLastSibling();
         itemDescriptionText.text = "아이템을 선택해 주세요.";
 
         UpdateItemList();
@@ -130,6 +137,16 @@ public class InventoryUI : MonoBehaviour
             buttonText.text = itemName;
 
             Button button = newButton.GetComponent<Button>();
+
+            Image itemIcon = newButton.transform.Find("ItemIcon")?.GetComponent<Image>();
+
+            if (itemIcon != null)
+            {
+                Sprite sprite = GetItemSprite(itemName);
+
+                itemIcon.sprite = sprite;
+                itemIcon.enabled = sprite != null;
+            }
 
             button.onClick.AddListener(() =>
             {
@@ -183,8 +200,34 @@ public class InventoryUI : MonoBehaviour
         useItemButton.SetActive(itemName == "반창고");
     }
 
+    private Sprite GetItemSprite(string itemName)
+    {
+        switch (itemName)
+        {
+            case "낡은 단검":
+                return oldDaggerSprite;
+
+            case "귀환의 부적":
+                return returnAmuletSprite;
+
+            case "반창고":
+                return bandageSprite;
+
+            default:
+                return null;
+        }
+    }
+
     public void UseSelectedItem()
     {
+        // 전투 중에는 자신의 턴일 때만 아이템 사용 가능
+        if (battleManager != null &&
+            battleManager.isBattleActive &&
+            !battleManager.CanUseBattleItem)
+        {
+            return;
+        }
+
         // 반창고를 선택했는지 확인
         if (selectedItemName != "반창고")
             return;
@@ -220,6 +263,13 @@ public class InventoryUI : MonoBehaviour
 
     public bool ApplyBandageToYuna()
     {
+        if (battleManager != null &&
+            battleManager.isBattleActive &&
+            !battleManager.CanUseBattleItem)
+        {
+            return false;
+        }
+
         if (inventoryManager == null || playerStatus == null)
             return false;
 
