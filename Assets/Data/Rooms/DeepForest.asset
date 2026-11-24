@@ -14,8 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoomData
   roomID: DeepForest
   background: {fileID: 6888969592235408377, guid: f4b4a0312738fe542ba23bb5e2eed722, type: 3}
+  alternateBackgruond: {fileID: 0}
   defaultDialogue: "* \uC232\uC774 \uAE4A\uC5B4\uC9C8\uC218\uB85D \uBD88\uAE38\uD55C \uAE30\uC6B4\uC774 \uB290\uAEF4\uC9C4\uB2E4."
   choices:
   - choiceText: "\uB4A4\uB85C\uAC00\uAE30"
     targetRoom: {fileID: 11400000, guid: 1d97c01142ba93c4eaa17c70040a6e4d, type: 2}
   roomEvent: 2
+  alternateBackground: {fileID: 0}
+  poweredBackground: {fileID: 0}
+  inspectActions: []

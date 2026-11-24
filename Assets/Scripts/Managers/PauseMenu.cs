@@ -14,6 +14,10 @@ public class PauseMenu : MonoBehaviour
 
     private bool isPaused = false;
 
+
+    [SerializeField]
+    private GameObject inventoryPanel;
+
     // "환경설정 패널"
     [SerializeField]
     private GameObject settingsPanel;
@@ -21,57 +25,33 @@ public class PauseMenu : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        pausePanel.SetActive(false);
+        if (pausePanel != null)
+            pausePanel.SetActive(false);
+
+        if (settingsPanel != null)
+            settingsPanel.SetActive(false);
 
         isPaused = false;
-        Time.timeScale = 1f;
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        if (Keyboard.current != null &&
-            Keyboard.current.escapeKey.wasPressedThisFrame)
-        {
-            // 설정창이 열려 있으면 설정창만 닫기
-            if (settingsPanel != null &&
-                settingsPanel.activeSelf)
-            {
-                CloseSettings();
-                return;
-            }
-
-            // ESC 메뉴 열기 / 닫기
-            if (isPaused)
-            {
-                ResumeGame();
-            }
-            else
-            {
-                PauseGame();
-            }
-        }
     }
 
 
     public void PauseGame()
     {
+        // 이미 일시정지 메뉴가 열려 있다면
         if (isPaused)
             return;
 
+        // 인벤토리가 열려 있다면 ESC 메뉴 차단
+        if (inventoryPanel != null &&
+            inventoryPanel.activeInHierarchy)
+        {
+            return;
+        }
+
+        // 다른 메뉴가 없을 때만 일시정지
         isPaused = true;
 
         pausePanel.SetActive(true);
-
-        Debug.Log(
-            "[PauseMenu] Panel 활성화 상태: " +
-            pausePanel.activeSelf
-        );
-
-        Debug.Log(
-            "[PauseMenu] 실제 Hierarchy 활성화 상태: " +
-            pausePanel.activeInHierarchy
-        );
 
         Time.timeScale = 0f;
     }
@@ -103,16 +83,14 @@ public class PauseMenu : MonoBehaviour
         SceneManager.LoadScene(titleSceneName);
     }
 
-    private void OnDestroy()
-    {
-        // 일시정지 상태가 다른 씬에 남지 않도록 처리
-        Time.timeScale = 1f;
-    }
-
     public void OpenSettings()
     {
-        if (!isPaused || settingsPanel == null)
+        if (pausePanel == null ||
+            !pausePanel.activeInHierarchy ||
+            settingsPanel == null)
+        {
             return;
+        }
 
         settingsPanel.SetActive(true);
     }

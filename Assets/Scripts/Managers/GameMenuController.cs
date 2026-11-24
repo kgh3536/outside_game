@@ -21,8 +21,26 @@ public class GameMenuController : MonoBehaviour
     [Header("플레이어 정보")]
     public PlayerStatus playerStatus;
 
+    [Header("회복 물약")]
+    public InventoryManager inventoryManager;
+
+    [SerializeField]
+    private int potionHealAmount = 10;
+
+    
+
     [Header("전투 상태 확인")]
     public BattleManager battleManager;
+
+
+
+    [Header("다른 메뉴와 충돌 방지")]
+    public GameObject settingsPanel;
+
+    [Header("일시정지 메뉴 충돌 방지")]
+    [SerializeField]
+    private GameObject pausePanel;
+
 
     // 메뉴 대사창
     public TMP_Text menuDialogueText;
@@ -32,6 +50,9 @@ public class GameMenuController : MonoBehaviour
 
     private bool isMenuOpen = false;
     private float previousTimeScale = 1f;
+
+    // 기존 PausePanel로 전환했는지 확인
+    private bool isPauseSubmenuOpen = false;
 
     public bool IsMenuOpen => isMenuOpen;
 
@@ -55,9 +76,9 @@ public class GameMenuController : MonoBehaviour
 
     private void Update()
     {
-        // 다른 스크립트가 GameMenuPanel을 닫았을 때도
-        // 원래 게임 상태와 대사를 복구
+        // PausePanel로 전환하는 경우에는 게임 메뉴를 종료하지 않음
         if (isMenuOpen &&
+            !isPauseSubmenuOpen &&
             gameMenuPanel != null &&
             !gameMenuPanel.activeInHierarchy)
         {
@@ -75,10 +96,32 @@ public class GameMenuController : MonoBehaviour
         bool xPressed =
             Keyboard.current.xKey.wasPressedThisFrame;
 
+        bool escPressed =
+            Keyboard.current.escapeKey.wasPressedThisFrame;
+
         // 1. 게임 메뉴가 열려 있는 경우
         if (isMenuOpen)
         {
-            // Esc 또는 X로 게임 화면 복귀
+            // PausePanel 또는 환경설정 화면에서는
+            // C/X 키로 바로 게임을 재개하지 않음
+            if (isPauseSubmenuOpen)
+            {
+                if (cPressed || xPressed)
+                {
+                    if (settingsPanel != null &&
+                        settingsPanel.activeInHierarchy)
+                    {
+                        settingsPanel.SetActive(false);
+                    }
+                    else
+                    {
+                        ReturnToGameMenu();
+                    }
+                }
+
+                return;
+            }
+
             if (cPressed || xPressed)
             {
                 CloseMenu();
@@ -113,6 +156,18 @@ public class GameMenuController : MonoBehaviour
     // 게임 메뉴 열기
     public void OpenMenu()
     {
+        if (pausePanel != null &&
+            pausePanel.activeInHierarchy)
+        {
+            return;
+        }
+        // 설정 메뉴가 열려 있으면 게임 메뉴 열기 금지
+        if (settingsPanel != null &&
+            settingsPanel.activeInHierarchy)
+        {
+            return;
+        }
+
         // 전투 중에는 게임 메뉴를 열 수 없음
         if (IsBattleActive())
         {
@@ -157,6 +212,66 @@ public class GameMenuController : MonoBehaviour
 
     }
 
+    public void OpenSettingsMenu()
+    {
+        if (!isMenuOpen || isPauseSubmenuOpen)
+            return;
+
+        if (gameMenuPanel == null || pausePanel == null)
+        {
+            Debug.LogWarning(
+                "GameMenuPanel 또는 PausePanel 연결을 확인하세요."
+            );
+            return;
+        }
+
+        // 기존 게임 메뉴의 부가 UI 정리
+        if (inventoryPanel != null &&
+            inventoryPanel.activeInHierarchy)
+        {
+            if (inventoryUI != null)
+                inventoryUI.CloseInventory();
+            else
+                inventoryPanel.SetActive(false);
+        }
+
+        if (characterTargetButton != null)
+            characterTargetButton.SetActive(false);
+
+        if (statusContentPanel != null)
+            statusContentPanel.SetActive(false);
+
+        isChoosingHealTarget = false;
+
+        // GameMenuPanel에서 PausePanel로 전환
+        isPauseSubmenuOpen = true;
+
+        gameMenuPanel.SetActive(false);
+        pausePanel.SetActive(true);
+
+        Time.timeScale = 0f;
+    }
+
+    public void ReturnToGameMenu()
+    {
+        if (!isMenuOpen || !isPauseSubmenuOpen)
+            return;
+
+        if (settingsPanel != null)
+            settingsPanel.SetActive(false);
+
+        if (pausePanel != null)
+            pausePanel.SetActive(false);
+
+        if (gameMenuPanel != null)
+            gameMenuPanel.SetActive(true);
+
+        isPauseSubmenuOpen = false;
+
+        // 아직 메뉴가 열려 있으므로 게임 일시정지 유지
+        Time.timeScale = 0f;
+    }
+
     // 게임 화면으로 돌아가기
     public void CloseMenu()
     {
@@ -186,11 +301,17 @@ public class GameMenuController : MonoBehaviour
             statusContentPanel.SetActive(false);
 
         // 게임 메뉴 닫기
+        if (settingsPanel != null)
+            settingsPanel.SetActive(false);
+
+        if (pausePanel != null)
+            pausePanel.SetActive(false);
+
         if (gameMenuPanel != null)
             gameMenuPanel.SetActive(false);
 
+        isPauseSubmenuOpen = false;
         isMenuOpen = false;
-
 
         if (menuDialogueText != null)
         {
@@ -443,4 +564,54 @@ public class GameMenuController : MonoBehaviour
         return battleManager != null &&
                battleManager.isBattleActive;
     }
+
+
+    public void UseHealingPotion()
+    {
+        // 게임 메뉴에서만 사용
+        if (!isMenuOpen)
+            return;
+
+        if (playerStatus == null || inventoryManager == null)
+        {
+            Debug.LogWarning("PlayerStatus 또는 InventoryManager 연결 누락");
+            return;
+        }
+
+        // 회복 물약 보유 여부 확인
+        if (!inventoryManager.HasItem("회복 물약"))
+        {
+            if (menuDialogueText != null)
+                menuDialogueText.text = "* 회복 물약이 없습니다.";
+
+            return;
+        }
+
+        // 체력이 가득 찼다면 물약 소비하지 않음
+        if (playerStatus.currentHP >= playerStatus.maxHP)
+        {
+            if (menuDialogueText != null)
+                menuDialogueText.text = "* HP가 이미 가득 차 있습니다.";
+
+            return;
+        }
+
+        // 회복 물약 1개 소비
+        if (!inventoryManager.RemoveItem("회복 물약"))
+            return;
+
+        int beforeHP = playerStatus.currentHP;
+
+        // HP 회복
+        playerStatus.Heal(potionHealAmount);
+
+        int healedHP = playerStatus.currentHP - beforeHP;
+
+        if (menuDialogueText != null)
+        {
+            menuDialogueText.text =
+                $"* 회복 물약을 사용하여 HP가 {healedHP} 회복되었습니다.";
+        }
+    }
+
 }

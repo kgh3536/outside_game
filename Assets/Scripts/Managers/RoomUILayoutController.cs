@@ -1,6 +1,7 @@
+using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using System.Collections.Generic;
 
 public class RoomUILayoutController : MonoBehaviour
 {
@@ -156,51 +157,168 @@ public class RoomUILayoutController : MonoBehaviour
         }
 
     }
+
+
+
     public void ApplyLivingRoomLayout()
     {
-        // 앞으로: 거실의 계단 앞
-        SetPosition(frontButton,
-            0.61f, 0.37f,  // Anchor X, Y
-            0.5f, 0.5f,    // Pivot X, Y
-            0f, 0f,        // Pos X, Y
-            200f, 56f);   // Width, Height
-
-        // 오른쪽으로: 복도 입구
-        SetPosition(rightButton,
-            0.81f, 0.45f,
+        // 1. 사진 조사 / 테이블 조사
+        // 두 조사에 동일한 HouseInspectButton 사용
+        SetPosition(houseInspectButton,
+            0.46f, 0.42f,
             0.5f, 0.5f,
             0f, 0f,
-            200f, 56f);
+            160f, 48f);
+
+        // 2. 앞으로: 2층 계단
+        SetPosition(frontButton,
+            0.61f, 0.36f,
+            0.5f, 0.5f,
+            0f, 0f,
+            160f, 48f);
+
+        // 3. 오른쪽: 1층 복도
+        SetPosition(rightButton,
+            0.82f, 0.53f,
+            0.5f, 0.5f,
+            0f, 0f,
+            180f, 48f);
+
+        // 4. 뒤로가기: 왼쪽 아래
+        SetPosition(backButton,
+            0.28f, 0.25f,
+            0.5f, 0.5f,
+            0f, 0f,
+            150f, 46f);
+
+        // 위치 적용 확인용 로그
+        if (houseInspectButton != null)
+        {
+            Debug.Log(
+                "[거실 조사 버튼] 위치: " +
+                houseInspectButton.anchoredPosition +
+                " / Anchor: " +
+                houseInspectButton.anchorMin
+            );
+        }
     }
+
+    public void UpdateLivingRoomInspectPosition(bool isPhotoInspect)
+    {
+        if (houseInspectButton == null)
+            return;
+
+        if (isPhotoInspect)
+        {
+            // 사진 조사: 장식장 앞
+            SetPosition(houseInspectButton,
+                0.46f, 0.6f,
+                0.5f, 0.5f,
+                0f, 0f,
+                160f, 48f);
+        }
+        else
+        {
+            // 테이블 조사: 테이블 위
+            SetPosition(houseInspectButton,
+                0.35f, 0.29f,
+                0.5f, 0.5f,
+                0f, 0f,
+                160f, 48f);
+        }
+    }
+
+
+    // 저택 1층 복도 전용 버튼 배치
+    public void ApplyHallwayLayout()
+    {
+        // 왼쪽: 저택 출구
+        SetPosition(leftButton,
+            0.30f, 0.48f,
+            0.5f, 0.5f,
+            0f, 0f,
+            180f, 50f);
+
+        // 오른쪽: 발전기실 문
+        SetPosition(rightButton,
+            0.76f, 0.48f,
+            0.5f, 0.5f,
+            0f, 0f,
+            180f, 50f);
+
+        // 뒤로가기: 저택 거실
+        SetPosition(backButton,
+            0.30f, 0.23f,
+            0.5f, 0.5f,
+            0f, 0f,
+            160f, 48f);
+    }
+
     public void ApplyUpstairsLandingLayout()
     {
-        // 정면 서재 문
+        // 중앙 문: 서재로 이동
         SetPosition(frontButton,
-            0.54f, 0.49f,
+            0.54f, 0.48f,
             0.5f, 0.5f,
             0f, 0f,
-            200f, 52f);
+            180f, 50f);
 
-        // 오른쪽 화장실 문
+        // 오른쪽 문: 화장실로 이동
         SetPosition(rightButton,
-            0.9f, 0.5f,
+            0.88f, 0.48f,
             0.5f, 0.5f,
             0f, 0f,
-            200f, 52f);
+            180f, 50f);
 
-        // 왼쪽 아래 계단
+        // 왼쪽 계단: 1층으로 이동
         SetPosition(backButton,
-            0.24f, 0.25f,
+            0.30f, 0.22f,
             0.5f, 0.5f,
             0f, 0f,
-            160f, 50f);
+            150f, 48f);
     }
+
+    public void ApplyStudyLayout()
+    {
+        // 책상 조사: 실제 책상 위에 배치
+        SetPosition(mansionInspectButton,
+            0.33f, 0.34f,
+            0.5f, 0.5f,
+            0f, 0f,
+            160f, 48f);
+
+        // 뒤로가기: 오른쪽 출입문 근처
+        SetPosition(backButton,
+            0.83f, 0.37f,
+            0.5f, 0.5f,
+            0f, 0f,
+            160f, 48f);
+    }
+
+
+    public void ApplyBathroomLayout()
+    {
+        // 수납장 조사: 중앙 수납장 근처
+        SetPosition(mansionInspectButton,
+            0.48f, 0.43f,
+            0.5f, 0.5f,
+            0f, 0f,
+            150f, 46f);
+
+        // 뒤로가기: 오른쪽 하단
+        SetPosition(backButton,
+            0.80f, 0.31f,
+            0.5f, 0.5f,
+            0f, 0f,
+            150f, 46f);
+    }
+
 
     public void UpdateUpstairsLandingLabels(
         bool studyVisited,
         bool bathroomVisited)
     {
-        // 정면 서재 버튼
+        // 중앙 문
         if (frontButton != null)
         {
             TMPro.TMP_Text frontText =
@@ -209,12 +327,12 @@ public class RoomUILayoutController : MonoBehaviour
             if (frontText != null)
             {
                 frontText.text = studyVisited
-                    ? "서재 (방문)"
-                    : "앞으로";
+                    ? "서재"
+                    : "???";
             }
         }
 
-        // 오른쪽 화장실 버튼
+        // 오른쪽 문
         if (rightButton != null)
         {
             TMPro.TMP_Text rightText =
@@ -223,11 +341,22 @@ public class RoomUILayoutController : MonoBehaviour
             if (rightText != null)
             {
                 rightText.text = bathroomVisited
-                    ? "화장실 (방문)"
-                    : "오른쪽으로";
+                    ? "화장실"
+                    : "???";
             }
         }
+
+        // 왼쪽 계단
+        if (backButton != null)
+        {
+            TMPro.TMP_Text backText =
+                backButton.GetComponentInChildren<TMPro.TMP_Text>(true);
+
+            if (backText != null)
+                backText.text = "1층으로";
+        }
     }
+
 
     public void UpdateLivingRoomFrontLabel()
     {
@@ -239,7 +368,7 @@ public class RoomUILayoutController : MonoBehaviour
 
         if (buttonText != null)
         {
-            buttonText.text = "앞으로";
+            buttonText.text = "2층으로";
         }
     }
 
@@ -279,4 +408,20 @@ public class RoomUILayoutController : MonoBehaviour
         // Inspector에 저장된 위치 적용
         mansionInspectButton.anchoredPosition = position;
     }
+
+    // 뒤로가기 버튼 문구 초기화
+    public void ResetBackButtonLabel()
+    {
+        if (backButton == null)
+            return;
+
+        TMPro.TMP_Text backText =
+            backButton.GetComponentInChildren<TMPro.TMP_Text>(true);
+
+        if (backText != null)
+        {
+            backText.text = "뒤로가기";
+        }
+    }
+
 }

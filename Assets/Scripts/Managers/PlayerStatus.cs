@@ -111,4 +111,12 @@ public class PlayerStatus : MonoBehaviour
 
         Debug.Log("현재 경험치: " + currentExp + " / " + expToNextLevel);
     }
+
+
+    public void RefreshStatusUI()
+    {
+        UpdateHP();
+        UpdateLevel();
+    }
+
 }

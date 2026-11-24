@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoomData
   roomID: ForestCrossroad
   background: {fileID: -5226731463618487223, guid: 14485b4b4a23c694080f1c2ed53ef2f8, type: 3}
+  alternateBackgruond: {fileID: 0}
   defaultDialogue: "* \uC138 \uAC08\uB798 \uAE38\uC774 \uB098\uD0C0\uB0AC\uB2E4."
   choices:
   - choiceText: "\uC67C\uCABD"
@@ -23,3 +24,6 @@ MonoBehaviour:
   - choiceText: "\uC624\uB978\uCABD"
     targetRoom: {fileID: 11400000, guid: 53d8238c7b2b93c43b9183df78734522, type: 2}
   roomEvent: 5
+  alternateBackground: {fileID: 0}
+  poweredBackground: {fileID: 0}
+  inspectActions: []

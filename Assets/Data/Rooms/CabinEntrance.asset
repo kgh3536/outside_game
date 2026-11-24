@@ -13,9 +13,13 @@ MonoBehaviour:
   m_Name: CabinEntrance
   m_EditorClassIdentifier: Assembly-CSharp::RoomData
   roomID: CabinEntrance
-  background: {fileID: 21300000, guid: bbd0eb795869dc340aa44dc2dbd7488a, type: 3}
-  defaultDialogue: "* \uC624\uB450\uB9C9 \uC785\uAD6C\uC5D0 \uB3C4\uCC29\uD588\uB2E4."
+  background: {fileID: -1507865677235214345, guid: 1187c839bda21bb42b14b29d16349932, type: 3}
+  alternateBackgruond: {fileID: 0}
+  defaultDialogue: "* \uC624\uB450\uB9C9 \uC548\uC740 \uC801\uB9C9\uD558\uB2E4."
   choices:
   - choiceText: "\uB4A4\uB85C\uAC00\uAE30"
     targetRoom: {fileID: 11400000, guid: 53d8238c7b2b93c43b9183df78734522, type: 2}
   roomEvent: 3
+  alternateBackground: {fileID: 0}
+  poweredBackground: {fileID: 0}
+  inspectActions: []
