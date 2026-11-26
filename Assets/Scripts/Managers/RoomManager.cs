@@ -2621,47 +2621,20 @@ public class RoomManager : MonoBehaviour
         rightButton.SetActive(false);
         backButton.SetActive(false);
 
-        dialogueManager.StartDialogue(
-            new string[]
+        mazeEventManager.PlayRestEvent(
+            dialogueManager,
+            playerStatus,
+            mazeRestHealAmount,
+            () => currentRoom == RoomType.MazeExploration && mazeRestActive,
+            healedHP =>
             {
-                "* 미궁을 걷던 중 작은 공간을 발견했다.",
-                "* 이곳에는 따뜻한 빛이 희미하게 퍼져 있다.",
-                "유나: 여긴... 다른 곳보다 조용하네.",
-                "* 주변에서는 적의 기척이 느껴지지 않는다.",
-                "유나: 잠깐 쉬어 가도 괜찮겠어.",
-                "* 유나는 잠시 앉아 지친 몸을 쉬었다."
-            },
-            () =>
-            {
-                if (currentRoom != RoomType.MazeExploration ||
-                    !mazeRestActive)
-                    return;
+                dialogueText.text = healedHP > 0
+                    ? $"* 휴식을 취해 HP가 {healedHP} 회복되었다."
+                    : "* 체력이 이미 가득 차 있다.";
 
-                // 회복 전 HP 저장
-                int beforeHP = playerStatus.currentHP;
-
-                // 플레이어 HP 회복
-                playerStatus.Heal(mazeRestHealAmount);
-
-                // 실제 회복량 계산
-                int healedHP = playerStatus.currentHP - beforeHP;
-
-                if (healedHP > 0)
-                {
-                    dialogueText.text =
-                        $"* 휴식을 취해 HP가 {healedHP} 회복되었다.";
-                }
-                else
-                {
-                    dialogueText.text =
-                        "* 체력이 이미 가득 차 있다.";
-                }
-
-                // 다시 탐험할 수 있도록 버튼 표시
                 frontButton.SetActive(true);
                 SetMazeButtonLabel(frontButton, "탐험 계속");
-            }
-        );
+            });
 
         return true;
     }
@@ -2716,37 +2689,20 @@ public class RoomManager : MonoBehaviour
         // 상자 개방 대사 중 버튼 숨기기
         frontButton.SetActive(false);
 
-        dialogueManager.StartDialogue(
-            new string[]
-            {
-                "* 유나는 조심스럽게 보물상자를 열었다.",
-                "* 끼이이익...",
-                "* 상자 안에서 작은 물약 두 병을 발견했다.",
-                "유나: \"회복 물약이 두 개나 있네!\"",
-                "* 회복 물약 2개를 획득했다."
-            },
+        mazeEventManager.PlayTreasureEvent(
+            dialogueManager,
+            inventoryManager,
+            mazeTreasureItemName,
+            () => currentRoom == RoomType.MazeExploration && mazeTreasureActive,
             () =>
             {
-                if (currentRoom != RoomType.MazeExploration ||
-                    !mazeTreasureActive)
-                    return;
-
-                // 아이템 지급
-                // 보물상자 보상: 회복 물약 2개
-                inventoryManager.AddItem(mazeTreasureItemName);
-                inventoryManager.AddItem(mazeTreasureItemName);
-
                 mazeTreasureOpened = true;
                 mazeTreasureOpening = false;
 
-                dialogueText.text =
-                    "* 보물상자는 텅 비었다.";
-
-                // 탐험 재개 버튼 표시
+                dialogueText.text = "* 보물상자는 텅 비었다.";
                 frontButton.SetActive(true);
                 SetMazeButtonLabel(frontButton, "탐험 계속");
-            }
-        );
+            });
     }
 
 
