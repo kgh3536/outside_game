@@ -3302,7 +3302,7 @@ MonoBehaviour:
   mazeExitOpenedSprite: {fileID: -1030951783060764886, guid: bde8d6a1ed649af4fb816d585e5980a6, type: 3}
   mazeBossStartCount: 30
   progressionData: {fileID: 11400000, guid: 2cfb87d9cc978be469c7117b1b9ced2f, type: 2}
-  debugCheckpoint: 4
+  debugCheckpoint: 2
 --- !u!4 &489265390
 Transform:
   m_ObjectHideFlags: 0
