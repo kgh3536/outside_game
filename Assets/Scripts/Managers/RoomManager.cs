@@ -71,6 +71,9 @@ public class RoomManager : MonoBehaviour
     [SerializeField]
     private int guaranteedDaggerStep = 8;
 
+    [Header("숲 이벤트 분리")]
+    [SerializeField] private ForestEventManager forestEventManager;
+
     // 대사 중복 방지
     private bool foggyStoryCompleted = false;
 
@@ -194,7 +197,7 @@ public class RoomManager : MonoBehaviour
     [SerializeField]
     private float mazeTreasureChance = 0.10f;
 
-    [SerializeField]
+    [SerializeField] 
     private string mazeTreasureItemName = "회복 물약";
 
     // 현재 보물상자 공간에 있는지 확인
@@ -245,11 +248,11 @@ public class RoomManager : MonoBehaviour
     [SerializeField] internal float gamblerFadeDuration = 0.5f;
     [SerializeField] internal float gamblerShrinkScale = 0.9f;
 
-    // "미궁 함정 설정"
+// "미궁 함정 설정"
     [Range(0f, 1f)]
     [SerializeField]
     private float mazeTrapDodgeChance = 0.3f;
-
+     
     private bool mazeBossEventStarted = false;
 
     // 최종 보스 처치 여부
@@ -790,6 +793,11 @@ public class RoomManager : MonoBehaviour
             mansionEventManager = GetComponent<MansionEventManager>();
         if (mansionEventManager == null)
             mansionEventManager = gameObject.AddComponent<MansionEventManager>();
+
+        if (forestEventManager == null)
+            forestEventManager = GetComponent<ForestEventManager>();
+        if (forestEventManager == null)
+            forestEventManager = gameObject.AddComponent<ForestEventManager>();
     }
 
     internal bool IsMazeExploration() => currentRoom == RoomType.MazeExploration;
@@ -847,7 +855,7 @@ public class RoomManager : MonoBehaviour
             return;
         }
 
-
+        
         if (currentRoom == RoomType.MansionBasementEntrance)
         {
             currentRoom = ResolveRouteDestination(RoomType.MansionGeneratorRoom, "앞으로");
@@ -1046,7 +1054,7 @@ public class RoomManager : MonoBehaviour
             return;
         }
 
-        if (currentRoom == RoomType.MansionStudy ||
+        if(currentRoom == RoomType.MansionStudy ||
             currentRoom == RoomType.MansionBasementEntrance)
         {
             TryMoveByChoice("뒤로가기");
@@ -1054,7 +1062,7 @@ public class RoomManager : MonoBehaviour
         }
 
         // 2층이거나 1층 복도일 때
-        if (currentRoom == RoomType.UpstairsLanding ||
+        if(currentRoom == RoomType.UpstairsLanding ||
             currentRoom == RoomType.MansionHallway)
         {
             // 1층 거실로 돌아가기.
@@ -1118,7 +1126,7 @@ public class RoomManager : MonoBehaviour
             beyondDoorReturnAttempted = true;
 
             // 뒤로가기 대사 중 사진 조사 버튼 숨김
-            if (houseInspectButton != null)
+            if(houseInspectButton != null)
             {
                 houseInspectButton.SetActive(false);
             }
@@ -1148,7 +1156,7 @@ public class RoomManager : MonoBehaviour
                     backButton.SetActive(false);
 
                     // 사진 조사 전이라면 조사 버튼 다시 표시
-                    if (currentRoom == RoomType.BeyondDoor &&
+                    if(currentRoom == RoomType.BeyondDoor &&
                     houseInspectButton != null &&
                     beyondDoorStoryCompleted && !houseClueFound)
                     {
@@ -1187,7 +1195,7 @@ public class RoomManager : MonoBehaviour
                 return;
 
             case RoomType.DeepForest:
-                if (inventoryManager.RemoveItem("귀환의 부적"))
+                if(inventoryManager.RemoveItem("귀환의 부적"))
                 {
                     // 귀환 부적 사용 : 갈림길로 즉시 이동
                     currentRoom = ResolveRouteDestination(RoomType.ForestCrossroad, "뒤로가기");
@@ -1233,7 +1241,7 @@ public class RoomManager : MonoBehaviour
             return;
         }
 
-
+        
         if (currentRoom == RoomType.MazeExploration)
         {
             if (leftButton.activeSelf)
@@ -1493,7 +1501,7 @@ public class RoomManager : MonoBehaviour
         backButton.SetActive(false);
 
         // 사진 조사 버튼 초기화
-        if (houseInspectButton != null)
+        if(houseInspectButton != null)
         {
             houseInspectButton.SetActive(false);
         }
@@ -1818,11 +1826,11 @@ public class RoomManager : MonoBehaviour
                     );
                 }
                 break;
-
+            
 
             case RoomType.UpstairsLanding:
-                ShowDefaultDialogue();
-                ShowChoicesFromData();
+                ShowDefaultDialogue(); 
+                ShowChoicesFromData(); 
                 break;
 
 
@@ -1953,7 +1961,7 @@ public class RoomManager : MonoBehaviour
                     TMP_Text entranceText =
                         frontButton.GetComponentInChildren<TMP_Text>(true);
 
-                    if (entranceText != null)
+                    if(entranceText != null)
                     {
                         entranceText.text = "미궁 진입";
                     }
@@ -2046,7 +2054,7 @@ public class RoomManager : MonoBehaviour
         if (uiLayout != null)
         {
             // 2층 계단참에서는 방문 기록 표시
-            if (currentRoom == RoomType.UpstairsLanding)
+            if(currentRoom == RoomType.UpstairsLanding)
             {
                 uiLayout.UpdateUpstairsLandingLabels(
                     mansionStudyVisited,
@@ -2080,7 +2088,7 @@ public class RoomManager : MonoBehaviour
         // 단검을 이미 가지고 있다면 복귀
         if (inventoryManager.HasItem("낡은 단검"))
         {
-            currentRoom = RoomType.ForestCrossroad;
+            currentRoom = ResolveRouteDestination(RoomType.ForestCrossroad, "단검 소지 후 복귀");
             ShowRoom();
             return;
         }
@@ -2088,21 +2096,11 @@ public class RoomManager : MonoBehaviour
         // 탐험 횟수 증가
         deepForestSteps++;
 
-        // 기존 인카운터 확률 사용
+        // 단검 발견 조건 및 숲 인카운터 확률은 ForestEventManager에서 판정
         EncounterManager.EncounterType encounter =
-            encounterManager.CheckEncounter();
-
-        // 최대 이동 횟수에 도달하면 단검 확정
-        if (deepForestSteps >= guaranteedDaggerStep)
-        {
-            encounter = EncounterManager.EncounterType.Item;
-        }
-        // 단검이 나오지 않았다면 추가 발견 기회
-        else if (encounter != EncounterManager.EncounterType.Item &&
-                 Random.value < daggerBonusChance)
-        {
-            encounter = EncounterManager.EncounterType.Item;
-        }
+            forestEventManager.SelectDeepForestEncounter(
+                encounterManager, deepForestSteps,
+                daggerBonusChance, guaranteedDaggerStep);
 
         if (encounter == EncounterManager.EncounterType.None)
         {
@@ -2935,7 +2933,7 @@ public class RoomManager : MonoBehaviour
                         () =>
                         {
                             // 대사가 끝나면 갈림길로 자동 이동
-                            currentRoom = RoomType.ForestCrossroad;
+                            currentRoom = ResolveRouteDestination(RoomType.ForestCrossroad, "단검 획득 후 복귀");
 
                             // 갈림길 화면 갱신
                             ShowRoom();
@@ -2961,21 +2959,21 @@ public class RoomManager : MonoBehaviour
 
 
             case EncounterManager.EncounterType.Trap:
-                dialogueManager.StartDialogue(new string[]
-                    {
+            dialogueManager.StartDialogue(new string[]
+                {
                     "* 갑자기 발밑에서 무언가 움직였다!",
                     "* 숨겨진 가시 잎이 당신을 덮쳤다!",
                     "유나: 아얏!",
                     "* ... 당신은 상처를 입었다."
-                    },
-                    () =>
-                    {
-                        frontButton.SetActive(true);
-                    }
-                );
+                },
+                () =>
+                {
+                    frontButton.SetActive(true);
+                }
+            );
 
-                playerStatus.TakeDamage(10);
-                break;
+            playerStatus.TakeDamage(10);
+            break;
 
             case EncounterManager.EncounterType.Enemy:
 
@@ -2993,7 +2991,7 @@ public class RoomManager : MonoBehaviour
                     battleManager.StartBattle();
                 }
             );
-                break;
+            break;
         }
     }
 
@@ -3148,7 +3146,7 @@ public class RoomManager : MonoBehaviour
     public void InspectHouse()
     {
         // BeyondDoor에서만 실행
-        if (currentRoom != RoomType.BeyondDoor)
+        if(currentRoom != RoomType.BeyondDoor)
         {
             return;
         }
@@ -3160,7 +3158,7 @@ public class RoomManager : MonoBehaviour
         }
 
         // 이미 조사했거나 조사 중이라면 실행하지 않는다.
-        if (houseClueFound || houseInspectPlaying)
+        if(houseClueFound || houseInspectPlaying)
         {
             return;
         }
@@ -3168,7 +3166,7 @@ public class RoomManager : MonoBehaviour
         houseInspectPlaying = true;
 
         // 대사 진행 중에는 버튼을 숨긴다.
-        if (houseInspectButton != null)
+        if(houseInspectButton != null)
         {
             houseInspectButton.SetActive(false);
         }
@@ -3316,7 +3314,7 @@ public class RoomManager : MonoBehaviour
             // 1층 거실
             case RoomType.BeyondDoor:
                 {
-                    if (!beyondDoorStoryCompleted ||
+                    if(!beyondDoorStoryCompleted ||
                         beyondDoorStoryPlaying ||
                         houseInspectPlaying ||
                         fuseInspectPlaying)
@@ -3688,5 +3686,5 @@ public class RoomManager : MonoBehaviour
             Debug.Log("체크포인트 이동: " + currentRoom);
         }
 #endif
-}
+    }
 }

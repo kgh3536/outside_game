@@ -1,0 +1,112 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c69918fde9b5c3c489659fef564c34c7, type: 3}
+  m_Name: OutsideProgressionData
+  m_EditorClassIdentifier: Assembly-CSharp::OutsideProgressionData
+  mazeBossStartCount: 25
+  mazeWarningBeforeBoss: 3
+  mazeBossRoom: {fileID: 11400000, guid: 01b0403c75dabf44c95e50f70c4c594e, type: 2}
+  mazeExitRoom: {fileID: 11400000, guid: 0bf39115dd6df4f4a98f2dbc620738b0, type: 2}
+  mazeFairyRoom: {fileID: 11400000, guid: 64743d46d24aaf149ac8afc41df836c2, type: 2}
+  mansionToMazeRoom: {fileID: 11400000, guid: 1e015558d3ca66840860b051042c12d2, type: 2}
+  routeOverrides:
+  - fromRoom: 8
+    direction: "\uC55E\uC73C\uB85C"
+    targetRoom: {fileID: 11400000, guid: 602105f37e1c70d438afa22886db3db9, type: 2}
+  - fromRoom: 11
+    direction: "\uC55E\uC73C\uB85C"
+    targetRoom: {fileID: 11400000, guid: b34117e7cdf37f54d9390792aa91937d, type: 2}
+  - fromRoom: 10
+    direction: "\uC55E\uC73C\uB85C"
+    targetRoom: {fileID: 11400000, guid: 19c15e0513deebd46a36122aa15d73aa, type: 2}
+  - fromRoom: 9
+    direction: "\uB4A4\uB85C\uAC00\uAE30"
+    targetRoom: {fileID: 11400000, guid: 602105f37e1c70d438afa22886db3db9, type: 2}
+  - fromRoom: 13
+    direction: "\uB4A4\uB85C\uAC00\uAE30"
+    targetRoom: {fileID: 11400000, guid: 602105f37e1c70d438afa22886db3db9, type: 2}
+  - fromRoom: 11
+    direction: "\uB4A4\uB85C\uAC00\uAE30"
+    targetRoom: {fileID: 11400000, guid: aa33128e1c6976e4984d03bc0ed02192, type: 2}
+  - fromRoom: 12
+    direction: "\uB4A4\uB85C\uAC00\uAE30"
+    targetRoom: {fileID: 11400000, guid: aa33128e1c6976e4984d03bc0ed02192, type: 2}
+  - fromRoom: 10
+    direction: "\uB4A4\uB85C\uAC00\uAE30"
+    targetRoom: {fileID: 11400000, guid: 6bc00d4eb23538e439e18f83e774f32a, type: 2}
+  - fromRoom: 14
+    direction: "\uB4A4\uB85C\uAC00\uAE30"
+    targetRoom: {fileID: 11400000, guid: 6bc00d4eb23538e439e18f83e774f32a, type: 2}
+  - fromRoom: 15
+    direction: "\uB4A4\uB85C\uAC00\uAE30"
+    targetRoom: {fileID: 11400000, guid: 6bc00d4eb23538e439e18f83e774f32a, type: 2}
+  - fromRoom: 12
+    direction: "\uC67C\uCABD"
+    targetRoom: {fileID: 11400000, guid: 807d406ced003d84fbfddfb687381b1a, type: 2}
+  - fromRoom: 12
+    direction: "\uC624\uB978\uCABD"
+    targetRoom: {fileID: 11400000, guid: 19c15e0513deebd46a36122aa15d73aa, type: 2}
+  - fromRoom: 8
+    direction: "\uC624\uB978\uCABD"
+    targetRoom: {fileID: 11400000, guid: 6bc00d4eb23538e439e18f83e774f32a, type: 2}
+  - fromRoom: 11
+    direction: "\uC624\uB978\uCABD"
+    targetRoom: {fileID: 11400000, guid: 2e81b8fedf7876848818df4ee16000c4, type: 2}
+  mazeWarningDialogues:
+  - "* \uBBF8\uAD81\uC744 \uD55C\uCC38 \uAC77\uB358 \uC911, \uBA40\uB9AC\uC11C \uD76C\uBBF8\uD55C \uBE5B\uC774 \uBCF4\uC600\uB2E4."
+  - "\uC720\uB098: \uC800 \uBE5B\uC740 \uBB50\uC9C0...?"
+  - "* \uCC28\uAC00\uC6B4 \uBC14\uB78C\uC774 \uBBF8\uAD81 \uAE4A\uC740 \uACF3\uC5D0\uC11C \uBD88\uC5B4\uC654\uB2E4."
+  - "\uC720\uB098: \uD639\uC2DC... \uCD9C\uAD6C\uAC00 \uAC00\uAE4C\uC6CC\uC9C4 \uAC78\uAE4C?"
+  bossIntroductionDialogues:
+  - "* \uBBF8\uAD81\uC758 \uB05D\uC5D0 \uAC70\uB300\uD55C \uCCA0\uBB38\uC774 \uB098\uD0C0\uB0AC\uB2E4."
+  - "\uC720\uB098: \uC800\uAE30\uAC00... \uCD9C\uAD6C\uC778\uAC00?"
+  - "* \uD558\uC9C0\uB9CC \uCCA0\uBB38 \uC55E\uC5D0\uB294 \uAC70\uB300\uD55C \uD615\uCCB4\uAC00 \uC11C \uC788\uC5C8\uB2E4."
+  - "* \uADF8\uAC83\uC740 \uB9C8\uCE58 \uB204\uAD70\uAC00\uC758 \uC811\uADFC\uC744 \uAE30\uB2E4\uB9AC\uACE0 \uC788\uC5C8\uB358 \uAC83\uCC98\uB7FC \uC6C0\uC9C1\uC774\uC9C0 \uC54A\uC558\uB2E4."
+  - "\uC720\uB098: \uB2F9\uC2E0\uC774 \uC774 \uBBF8\uAD81\uC758 \uC218\uD638\uC790\uC57C...?"
+  - "* \uC218\uD638\uC790\uAC00 \uCC9C\uCC9C\uD788 \uC720\uB098\uB97C \uD5A5\uD574 \uB3CC\uC544\uC130\uB2E4."
+  - "* \uBBF8\uAD81\uC758 \uCD5C\uC885 \uBCF4\uC2A4\uAC00 \uB098\uD0C0\uB0AC\uB2E4!"
+  bossVictoryDialogues:
+  - "* \uBBF8\uAD81\uC758 \uC218\uD638\uC790\uAC00 \uB9C8\uCE68\uB0B4 \uBB34\uB108\uC84C\uB2E4."
+  - "\uC720\uB098: \"\uD558\uC544... \uB4DC\uB514\uC5B4 \uC4F0\uB7EC\uB728\uB838\uC5B4.\""
+  - "* \uBBF8\uAD81\uC744 \uB4A4\uB36E\uC5C8\uB358 \uBD88\uAE38\uD55C \uAE30\uC6B4\uC774 \uC0AC\uB77C\uC84C\uB2E4."
+  - "* \uC720\uB098\uB294 \uC228\uC744 \uACE0\uB978 \uB4A4 \uAC70\uB300\uD55C \uCCA0\uBB38 \uC55E\uC73C\uB85C \uB2E4\uAC00\uAC14\uB2E4."
+  - "\uC720\uB098: \"\uC774 \uBB38\uC744 \uC5F4\uBA74... \uC815\uB9D0 \uBC16\uC73C\uB85C \uB098\uAC08 \uC218 \uC788\uB294 \uAC78\uAE4C?\""
+  mazeDoorOpeningDialogues:
+  - "* \uC720\uB098\uB294 \uAC70\uB300\uD55C \uCCA0\uBB38 \uC55E\uC5D0 \uC130\uB2E4."
+  - "\uC720\uB098: \"\uC774 \uBB38\uB9CC \uC9C0\uB098\uAC00\uBA74...\""
+  - "* \uC720\uB098\uB294 \uC870\uC2EC\uC2A4\uB7FD\uAC8C \uCCA0\uBB38\uC5D0 \uC190\uC744 \uAC00\uC838\uAC14\uB2E4."
+  - "* \uADF8 \uC21C\uAC04, \uCCA0\uBB38 \uC548\uCABD\uC5D0\uC11C \uB0AE\uC740 \uC9C4\uB3D9\uC774 \uB290\uAEF4\uC84C\uB2E4."
+  - "\uC720\uB098: \"\uC5B4...?\""
+  - "* \uCFE0\uAD6C\uAD6C\uAD6C\uAD81..."
+  - "* \uBB34\uAC70\uC6B4 \uCCA0\uBB38\uC774 \uCC9C\uCC9C\uD788 \uC591\uC606\uC73C\uB85C \uC5F4\uB9AC\uAE30 \uC2DC\uC791\uD588\uB2E4."
+  - "* \uBB38 \uB108\uBA38\uB294 \uC9D9\uC740 \uC548\uAC1C\uC5D0 \uAC00\uB824\uC838 \uC544\uBB34\uAC83\uB3C4 \uBCF4\uC774\uC9C0 \uC54A\uB294\uB2E4."
+  - "\uC720\uB098: \"\uB300\uCCB4... \uC774 \uB108\uBA38\uC5D0\uB294 \uBB50\uAC00 \uC788\uB294 \uAC70\uC9C0?\""
+  mazeDoorPassageDialogues:
+  - "* \uC720\uB098\uB294 \uC870\uC2EC\uC2A4\uB7FD\uAC8C \uC5F4\uB9B0 \uCCA0\uBB38\uC744 \uD1B5\uACFC\uD588\uB2E4."
+  - "* \uCC28\uAC00\uC6B4 \uBC14\uB78C\uC774 \uC5BC\uAD74\uC744 \uC2A4\uCCD0 \uC9C0\uB098\uAC04\uB2E4."
+  - "\uC720\uB098: \"\uC5EC\uAE34... \uC5B4\uB514\uC9C0?\""
+  - "* \uC8FC\uBCC0\uC740 \uC9D9\uC740 \uC548\uAC1C\uB85C \uB4A4\uB36E\uC5EC \uC788\uB2E4."
+  - "* \uADF8 \uC21C\uAC04, \uC548\uAC1C \uB108\uBA38\uC5D0\uC11C \uC791\uC740 \uBE5B\uC774 \uBC18\uC9DD\uC600\uB2E4."
+  - "\uC720\uB098: \"...\uB204\uAD6C \uC788\uC5B4?\""
+  fairyEndingDialogues:
+  - "* \uC548\uAC1C \uB108\uBA38\uC5D0\uC11C \uC791\uC740 \uBE5B\uC774 \uBAA8\uC2B5\uC744 \uB4DC\uB7EC\uB0C8\uB2E4."
+  - "* \uBE5B \uC18D\uC5D0\uB294 \uB0A0\uAC1C\uB97C \uAC00\uC9C4 \uC694\uC815\uC758 \uC2E4\uB8E8\uC5E3\uC774 \uBCF4\uC600\uB2E4."
+  - "\uC720\uB098: \"\uB2F9\uC2E0\uC740... \uB204\uAD6C\uC138\uC694?\""
+  - "\uC694\uC815: \"...\uC774\uC815\uB3C4\uBA74 \uD6CC\uB96D\uD55C\uB370..?\""
+  - "\uC694\uC815: \"....\uC55E\uB0A0\uC774 \uC5B4\uB5BB\uAC8C \uB420\uC9C4 \uBAA8\uB974\uACA0\uC9C0\uB9CC, \uB9CC\uC871\uD574.\""
+  - "\uC694\uC815: \"\uC88B\uC544, \uC774\uBC29\uC778. \uB530\uB77C\uC624\uB77C\uACE0.\""
+  mansionExitDialogues:
+  - "* \uC720\uB098\uB294 \uC5F4\uB9B0 \uCD9C\uAD6C\uB97C \uD5A5\uD574 \uAC78\uC5B4\uAC14\uB2E4."
+  - "* \uCC28\uAC00\uC6B4 \uBC14\uB78C\uC774 \uC5BC\uAD74\uC744 \uC2A4\uCE5C\uB2E4."
+  - "\uC720\uB098: \"\uB4DC\uB514\uC5B4 \uBC16\uC774\uC57C...\""
+  - "* \uD558\uC9C0\uB9CC \uC800\uD0DD \uBC16\uC5D0\uB294 \uB05D\uC5C6\uC774 \uC774\uC5B4\uC9C0\uB294 \uBBF8\uAD81\uC774 \uC788\uC5C8\uB2E4."
+  - "\uC720\uB098: \"...\uC5EC\uAE34 \uB610 \uC5B4\uB514\uC57C?\""
