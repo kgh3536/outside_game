@@ -3195,6 +3195,10 @@ GameObject:
   - component: {fileID: 489265391}
   - component: {fileID: 489265392}
   - component: {fileID: 489265393}
+  - component: {fileID: 489265394}
+  - component: {fileID: 489265395}
+  - component: {fileID: 489265396}
+  - component: {fileID: 489265397}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -3252,9 +3256,11 @@ MonoBehaviour:
   inspectButton: {fileID: 1889915341}
   doorButton: {fileID: 1375423573}
   studyInspectButton: {fileID: 1364980062}
+  mansionEventManager: {fileID: 489265397}
   studyInspectController: {fileID: 1364980067}
   daggerBonusChance: 0.08
   guaranteedDaggerStep: 8
+  forestEventManager: {fileID: 489265396}
   cabinClueFound: 0
   inspectImage: {fileID: 0}
   inspectDescriptionText: {fileID: 0}
@@ -3272,7 +3278,8 @@ MonoBehaviour:
   - {fileID: 4317670303412615048, guid: 9dc38616aca97a3489245c7c1a3efa97, type: 3}
   - {fileID: 6358499421149019252, guid: 3ea4cb68572608f4fbbc72fad700629c, type: 3}
   - {fileID: -5944966522645566026, guid: f7306b9a6d676ab40b15af943abd99f6, type: 3}
-  mazeRestAreaBackground: {fileID: 21300000, guid: bdd64e52b1070344b915aac1e75b7d2f, type: 3}
+  mazeEventManager: {fileID: 489265395}
+  mazeRestAreaBackground: {fileID: -3971940407783711569, guid: bdd64e52b1070344b915aac1e75b7d2f, type: 3}
   mazeRestChance: 0.1
   mazeRestHealAmount: 25
   mazeTreasureBackground: {fileID: 21300000, guid: 8ddd916faa973184e9f12c88e855ad15, type: 3}
@@ -3288,12 +3295,14 @@ MonoBehaviour:
   yutDoSprite: {fileID: 21300000, guid: ce45e840f0bf5864991c6dc110e22769, type: 3}
   yutAudioSource: {fileID: 1343775921}
   yutThrowSound: {fileID: 8300000, guid: a5abd7500ecb36f4396e6e99b0e97d90, type: 3}
+  mazeGamblerEvent: {fileID: 489265394}
   gamblerFadeDuration: 0.8
   gamblerShrinkScale: 0.9
   mazeTrapDodgeChance: 0.2
-  mazeExitOpenedSprite: {fileID: 0}
+  mazeExitOpenedSprite: {fileID: -1030951783060764886, guid: bde8d6a1ed649af4fb816d585e5980a6, type: 3}
   mazeBossStartCount: 30
-  debugCheckpoint: 4
+  progressionData: {fileID: 11400000, guid: 2cfb87d9cc978be469c7117b1b9ced2f, type: 2}
+  debugCheckpoint: 2
 --- !u!4 &489265390
 Transform:
   m_ObjectHideFlags: 0
@@ -3372,6 +3381,55 @@ MonoBehaviour:
   livingRoomInspectPos: {x: 0, y: -100}
   studyInspectPos: {x: 120, y: -80}
   bathroomInspectPos: {x: 0, y: -100}
+--- !u!114 &489265394
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 489265388}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dacb95fa4b189f546ada9a71c51bda9b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MazeGamblerEvent
+--- !u!114 &489265395
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 489265388}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d10448ddc17eecc43bb806d30a68f90d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MazeEventManager
+--- !u!114 &489265396
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 489265388}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9d5c41bc01b3834b833592a8bbaa42b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestEventManager
+  balanceData: {fileID: 0}
+--- !u!114 &489265397
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 489265388}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb3d5095e2933a24cbf5211ad815b5e0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MansionEventManager
 --- !u!1 &499238348
 GameObject:
   m_ObjectHideFlags: 0
