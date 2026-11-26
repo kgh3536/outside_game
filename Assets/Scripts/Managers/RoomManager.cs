@@ -49,6 +49,9 @@ public class RoomManager : MonoBehaviour
     public GameObject doorButton;
     public GameObject studyInspectButton;
 
+    [Header("저택 이벤트 처리 (미연결 시 자동 추가)")]
+    [SerializeField] private MansionEventManager mansionEventManager;
+
     // 저택 공통 조사 시스템
     public StudyInspectController studyInspectController;
 
@@ -782,6 +785,11 @@ public class RoomManager : MonoBehaviour
             mazeEventManager = GetComponent<MazeEventManager>();
         if (mazeEventManager == null)
             mazeEventManager = gameObject.AddComponent<MazeEventManager>();
+
+        if (mansionEventManager == null)
+            mansionEventManager = GetComponent<MansionEventManager>();
+        if (mansionEventManager == null)
+            mansionEventManager = gameObject.AddComponent<MansionEventManager>();
     }
 
     internal bool IsMazeExploration() => currentRoom == RoomType.MazeExploration;
@@ -1287,67 +1295,23 @@ public class RoomManager : MonoBehaviour
                 return;
             }
 
-            // 발전기실 열쇠가 없는 경우
-            if (!inventoryManager.HasItem("발전기실 열쇠"))
-            {
-                dialogueManager.StartDialogue(
-                    new string[]
-                    {
-                        "* 문이 굳게 잠겨 있다.",
-                        "유나: \"열쇠가 필요할 것 같아.\""
-                    }
-                );
-
-                return;
-            }
-
-            // 열쇠가 있을 때만 최초 1회만 실행
-            generatorDoorOpening = true;
-
-            // 문 개방 대사가 끝날 때까지 이동 버튼 숨기기
-            leftButton.SetActive(false);
-            frontButton.SetActive(false);
-            rightButton.SetActive(false);
-            backButton.SetActive(false);
-
-            // 조사 버튼도 숨기기
-            if (houseInspectButton != null)
-                houseInspectButton.SetActive(false);
-
-            if (inspectButton != null)
-                inspectButton.SetActive(false);
-
-            if (doorButton != null)
-                doorButton.SetActive(false);
-
-            // 열쇠가 있는 경우
-            dialogueManager.StartDialogue(
-                new string[]
-                {
-                    "* 유나는 발전기실 열쇠를 꺼냈다.",
-                    "* 철컥!",
-                    "* 잠겨 있던 문이 열렸다.",
-                    "유나: \"아래로 내려가는 계단이 있네...\""
-                },
+            // 문 개방 연출/열쇠 확인은 MansionEventManager가 담당한다.
+            // generatorDoorOpening 상태는 기존 저장/이동 보호 로직과 호환되도록 RoomManager에 유지.
+            if (mansionEventManager == null) return;
+            mansionEventManager.TryOpenGeneratorDoor(
+                dialogueManager, inventoryManager,
+                leftButton, frontButton, rightButton, backButton,
+                houseInspectButton, inspectButton, doorButton,
+                () => generatorDoorOpening = true,
                 () =>
                 {
                     generatorDoorOpening = false;
                     generatorDoorOpened = true;
-
-                    // 열쇠는 최초 개방 시 한 번만 사용
-                    inventoryManager.RemoveItem("발전기실 열쇠");
-
-                    // 지하로 자동 이동하지 않고 1층 복도 유지
                     currentRoom = RoomType.MansionHallway;
-
-                    // 열린 문 배경과 이동 버튼 갱신
                     ShowRoom();
-
-                    dialogueText.text =
-                        "* 발전기실 문이 열린 채로 남아 있다.";
+                    dialogueText.text = "* 발전기실 문이 열린 채로 남아 있다.";
                 }
             );
-
             return;
         }
 
@@ -3256,163 +3220,59 @@ public class RoomManager : MonoBehaviour
     private void InspectLivingRoomTable()
     {
         if (currentRoom != RoomType.BeyondDoor ||
-            !houseClueFound ||
-            spareFuseCollected ||
-            fuseInspectPlaying)
-        {
+            !houseClueFound || spareFuseCollected || fuseInspectPlaying)
             return;
-        }
 
+        if (mansionEventManager == null) return;
         fuseInspectPlaying = true;
-
-        if (houseInspectButton != null)
+        if (houseInspectButton != null) houseInspectButton.SetActive(false);
+        mansionEventManager.InspectLivingRoomFuse(dialogueManager, inventoryManager, () =>
         {
-            houseInspectButton.SetActive(false);
-        }
-
-        string[] fuseDialogues =
-        {
-        "* 유나는 거실의 테이블을 살펴보았다.",
-        "* 테이블 아래에서 작은 서랍을 발견했다.",
-        "유나: \"뭔가 들어 있는데...?\"",
-        "* 서랍 안에는 예비 퓨즈가 들어 있었다.",
-        "유나: \"발전기를 수리할 때 필요하겠어.\"",
-        "* 예비 퓨즈를 획득했다."
-    };
-
-        dialogueManager.StartDialogue(
-            fuseDialogues,
-            () =>
-            {
-                if (!spareFuseCollected)
-                {
-                    if (!inventoryManager.HasItem("예비 퓨즈"))
-                    {
-                        inventoryManager.AddItem("예비 퓨즈");
-                    }
-
-                    spareFuseCollected = true;
-                }
-
-                fuseInspectPlaying = false;
-
-                if (currentRoom == RoomType.BeyondDoor)
-                {
-                    RefreshMansionInspectButton();
-                }
-            }
-        );
+            spareFuseCollected = true;
+            fuseInspectPlaying = false;
+            if (currentRoom == RoomType.BeyondDoor)
+                RefreshMansionInspectButton();
+        });
     }
 
     private void InspectBathroomCabinet()
     {
-        if (mansionItemInspectPlaying ||
-            bathroomHealCollected)
+        if (mansionItemInspectPlaying || bathroomHealCollected)
             return;
-
+        if (mansionEventManager == null) return;
         mansionItemInspectPlaying = true;
-
-        if (houseInspectButton != null)
-            houseInspectButton.SetActive(false);
-
-        dialogueManager.StartDialogue(
-            new string[]
+        if (houseInspectButton != null) houseInspectButton.SetActive(false);
+        mansionEventManager.InspectBathroomCabinet(dialogueManager, inventoryManager,
+            bathroomHealItemName, () =>
             {
-            "* 유나는 세면대 아래의 수납장을 열었다.",
-            "* 안쪽에는 오래된 수건과 작은 약병이 있었다.",
-            "유나: \"이건 아직 사용할 수 있겠어.\"",
-            "* 회복 물약을 획득했다."
-            },
-            () =>
-            {
-                if (!bathroomHealCollected)
-                {
-                    inventoryManager.AddItem(
-                        bathroomHealItemName
-                    );
-
-                    bathroomHealCollected = true;
-                }
-
+                bathroomHealCollected = true;
                 mansionItemInspectPlaying = false;
-
                 if (currentRoom == RoomType.MansionBathroom)
                     RefreshMansionInspectButton();
-            }
-        );
+            });
     }
 
     private void InspectGenerator()
     {
-        if (generatorRepairPlaying)
+        if (generatorRepairPlaying || mansionEventManager == null)
             return;
-
         generatorRepairPlaying = true;
+        if (houseInspectButton != null) houseInspectButton.SetActive(false);
 
-        if (houseInspectButton != null)
-            houseInspectButton.SetActive(false);
-
-        // 이미 전력을 복구한 경우
-        if (mansionPowerRestored)
-        {
-            dialogueManager.StartDialogue(
-                new string[]
-                {
-                "* 발전기가 정상적으로 작동하고 있다.",
-                "유나: \"이제 다른 곳을 확인해 보자.\""
-                },
-                FinishGeneratorInspect
-            );
-
-            return;
-        }
-
-        // 예비 퓨즈가 없는 경우
-        if (!inventoryManager.HasItem("예비 퓨즈"))
-        {
-            dialogueManager.StartDialogue(
-                new string[]
-                {
-                "* 오래된 발전기가 멈춰 있다.",
-                "* 내부의 퓨즈가 손상된 것 같다.",
-                "유나: \"교체할 퓨즈가 필요하겠어.\""
-                },
-                FinishGeneratorInspect
-            );
-
-            return;
-        }
-
-        // 예비 퓨즈가 있는 경우
-        dialogueManager.StartDialogue(
-            new string[]
+        mansionEventManager.InspectGenerator(dialogueManager, inventoryManager,
+            mansionPowerRestored, restoredNow =>
             {
-            "* 유나는 발전기의 덮개를 열었다.",
-            "* 손상된 퓨즈를 발견했다.",
-            "유나: \"이걸 교체하면 되겠어.\"",
-            "* 예비 퓨즈를 끼워 넣었다.",
-            "* 발전기의 스위치를 올렸다.",
-            "* ...",
-            "* 발전기가 다시 작동하기 시작했다!",
-            "유나: \"됐다! 전기가 돌아왔어!\""
-            },
-            () =>
-            {
-                if (inventoryManager.RemoveItem("예비 퓨즈"))
+                if (restoredNow)
                 {
                     mansionPowerRestored = true;
                     Debug.Log("저택 전력 복구 완료!");
                 }
 
                 FinishGeneratorInspect();
-
                 if (mansionPowerRestored &&
                     currentRoom == RoomType.MansionGeneratorRoom)
-                {
                     ShowRoom();
-                }
-            }
-        );
+            });
     }
 
     private void FinishGeneratorInspect()
