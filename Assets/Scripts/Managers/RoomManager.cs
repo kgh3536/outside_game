@@ -163,6 +163,9 @@ public class RoomManager : MonoBehaviour
     // 미궁에서 이동한 횟수
     private int mazeMoveCount = 0;
 
+    [Header("미궁 이벤트 판정 컨트롤러 (자동 추가 가능)")]
+    [SerializeField] private MazeEventManager mazeEventManager;
+
     // 미궁 휴식 공간
     [SerializeField]
     private Sprite mazeRestAreaBackground;
@@ -774,6 +777,11 @@ public class RoomManager : MonoBehaviour
             mazeGamblerEvent = GetComponent<MazeGamblerEvent>();
         if (mazeGamblerEvent == null)
             mazeGamblerEvent = gameObject.AddComponent<MazeGamblerEvent>();
+
+        if (mazeEventManager == null)
+            mazeEventManager = GetComponent<MazeEventManager>();
+        if (mazeEventManager == null)
+            mazeEventManager = gameObject.AddComponent<MazeEventManager>();
     }
 
     internal bool IsMazeExploration() => currentRoom == RoomType.MazeExploration;
@@ -2626,30 +2634,15 @@ public class RoomManager : MonoBehaviour
 
     private bool TryStartMazeRestArea()
     {
-        // 일반 미궁 탐험 중에만 발생
-        if (currentRoom != RoomType.MazeExploration)
-            return false;
-
-        // 다른 이벤트가 진행 중이면 발생하지 않음
-        if (mazeRestActive || mazeEncounterActive)
-            return false;
-
-        // 미궁에 처음 진입한 직후에는 발생하지 않음
-        if (mazeMoveCount < 5)
-            return false;
-
-        // 마지막 휴식 공간 이후 8턴 동안 재등장 방지
-        if (mazeMoveCount - lastMazeRestMoveCount <= 8)
-        {
-            return false;
-        }
-
-        // 휴식 공간 이미지가 없다면 실행하지 않음
-        if (mazeRestAreaBackground == null)
-            return false;
-
-        // 15% 확률 판정
-        if (Random.value >= mazeRestChance)
+        // 미궁 이벤트 등장 판정은 MazeEventManager에 위임
+        if (mazeEventManager == null ||
+            !mazeEventManager.CanStartRest(
+                currentRoom == RoomType.MazeExploration,
+                mazeRestActive || mazeEncounterActive,
+                mazeMoveCount,
+                lastMazeRestMoveCount,
+                mazeRestChance,
+                mazeRestAreaBackground != null))
             return false;
 
         // 이번 휴식 공간의 이동 횟수 기록
@@ -2713,30 +2706,15 @@ public class RoomManager : MonoBehaviour
 
     private bool TryStartMazeTreasureArea()
     {
-        // 일반 미궁에서만 발생
-        if (currentRoom != RoomType.MazeExploration)
-            return false;
-
-        // 다른 이벤트 중에는 발생하지 않음
-        if (mazeRestActive || mazeEncounterActive ||
-            mazeTreasureActive)
-            return false;
-
-        // 미궁 진입 직후에는 등장하지 않음
-        if (mazeMoveCount < 3)
-            return false;
-
-        // 마지막 보물상자 이후 3턴 제한
-        if (mazeMoveCount - lastMazeTreasureMoveCount <= 6)
-            return false;
-
-        // 배경 및 인벤토리 연결 확인
-        if (mazeTreasureBackground == null ||
-            inventoryManager == null)
-            return false;
-
-        // 보물상자 등장 확률 판정
-        if (Random.value >= mazeTreasureChance)
+        // 미궁 이벤트 등장 판정은 MazeEventManager에 위임
+        if (mazeEventManager == null ||
+            !mazeEventManager.CanStartTreasure(
+                currentRoom == RoomType.MazeExploration,
+                mazeRestActive || mazeEncounterActive || mazeTreasureActive,
+                mazeMoveCount,
+                lastMazeTreasureMoveCount,
+                mazeTreasureChance,
+                mazeTreasureBackground != null && inventoryManager != null))
             return false;
 
         lastMazeTreasureMoveCount = mazeMoveCount;
