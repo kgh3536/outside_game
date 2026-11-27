@@ -126,4 +126,24 @@ public sealed class MansionEventManager : MonoBehaviour
             onDone?.Invoke(repaired);
         });
     }
+    /// <summary>
+    /// 거실의 가족사진 조사 대사를 담당한다.
+    /// 조사 완료 상태와 버튼 복원은 기존 RoomManager가 관리한다.
+    /// </summary>
+    public void InspectFamilyPhoto(DialogueManager dialogue, Action onDone)
+    {
+        if (dialogue == null) return;
+
+        dialogue.StartDialogue(new string[]
+        {
+            "* 거실 구석에 낡은 사진이 놓여 있다.",
+            "유나: ... 이건 뭐지?",
+            "* 유나는 먼지가 쌓인 액자를 들어 올렸다.",
+            "* 사진 안에는 어떤 가족사진이 있었다.",
+            "* 유나가 모르는 사람이었다.",
+            "유나: 누구지...?",
+            "유나: 더 찾아봐야겠어."
+        }, () => onDone?.Invoke());
+    }
+
 }

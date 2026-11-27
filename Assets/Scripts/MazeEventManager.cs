@@ -1,5 +1,6 @@
 using UnityEngine;
 using System;
+using Random = UnityEngine.Random;
 
 /// <summary>
 /// 미궁의 휴식 공간 및 보물상자 등장 규칙을 담당합니다.
