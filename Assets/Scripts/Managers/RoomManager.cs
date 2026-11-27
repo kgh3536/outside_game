@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -51,6 +51,9 @@ public class RoomManager : MonoBehaviour
 
     [Header("저택 이벤트 처리 (미연결 시 자동 추가)")]
     [SerializeField] private MansionEventManager mansionEventManager;
+
+    [Header("장소 화면 처리 (미연결 시 자동 추가)")]
+    [SerializeField] private RoomViewController roomViewController;
 
     // 저택 공통 조사 시스템
     public StudyInspectController studyInspectController;
@@ -171,6 +174,9 @@ public class RoomManager : MonoBehaviour
 
     [Header("미궁 이벤트 판정 컨트롤러 (자동 추가 가능)")]
     [SerializeField] private MazeEventManager mazeEventManager;
+
+    [Header("미궁 보스/출구/엔딩 연출 (자동 추가 가능)")]
+    [SerializeField] private MazeEndingController mazeEndingController;
 
     // 미궁 휴식 공간
     [SerializeField]
@@ -354,49 +360,13 @@ public class RoomManager : MonoBehaviour
 
     private void ApplyRoomBackground(RoomData roomData)
     {
-        if (roomData == null)
-        {
-            Debug.LogWarning("RoomData가 연결되지 않았습니다.");
-            return;
-        }
-
-        if (roomData.background == null)
-        {
-            Debug.LogWarning(
-                roomData.roomID + "의 배경 이미지가 없습니다."
-            );
-            return;
-        }
-
-        // 기본 배경
-        Sprite selectedBackground = roomData.background;
-
-        // 전력 복구 후 기존 밝은 배경
-        if (mansionPowerRestored &&
-            roomData.poweredBackground != null)
-        {
-            selectedBackground = roomData.poweredBackground;
-        }
-
-        // 1층 복도에서 발전기실 문이 열린 상태라면
-        if (currentRoom == RoomType.MansionHallway &&
-            generatorDoorOpened)
-        {
-            if (mansionPowerRestored)
-            {
-                // 전력 복구 후 밝은 열린 문
-                if (hallwayBrightOpenedBackground != null)
-                    selectedBackground = hallwayBrightOpenedBackground;
-            }
-            else
-            {
-                // 전력 복구 전 어두운 열린 문
-                if (hallwayOpenedBackground != null)
-                    selectedBackground = hallwayOpenedBackground;
-            }
-        }
-
-        backgroundImage.sprite = selectedBackground;
+        roomViewController.ApplyRoomBackground(
+            roomData, backgroundImage,
+            mansionPowerRestored,
+            currentRoom == RoomType.MansionHallway,
+            generatorDoorOpened,
+            hallwayOpenedBackground,
+            hallwayBrightOpenedBackground);
     }
 
 
@@ -543,74 +513,17 @@ public class RoomManager : MonoBehaviour
 
     private void ShowChoicesFromData()
     {
-        if (currentRoomData == null)
-        {
-            Debug.LogWarning("현재 RoomData가 없습니다.");
-            return;
-        }
-
-        // 일단 모든 방향 버튼 숨기기
-        leftButton.SetActive(false);
-        frontButton.SetActive(false);
-        rightButton.SetActive(false);
-        backButton.SetActive(false);
-
-        if (currentRoomData.choices == null)
-        {
-            return;
-        }
-
-        // RoomData에 등록된 선택지만 표시
-        foreach (RoomChoice choice in currentRoomData.choices)
-        {
-            if (choice == null || choice.targetRoom == null)
-            {
-                continue;
-            }
-
-            switch (choice.choiceText)
-            {
-                case "왼쪽":
-                    leftButton.SetActive(true);
-                    break;
-
-                case "앞으로":
-                    frontButton.SetActive(true);
-                    break;
-
-                case "오른쪽":
-                    rightButton.SetActive(true);
-                    break;
-
-                case "뒤로가기":
-                    backButton.SetActive(true);
-                    break;
-            }
-        }
+        roomViewController.ShowChoicesFromData(
+            currentRoomData, leftButton, frontButton, rightButton, backButton);
     }
 
     // 기본 대사
     private void ShowDefaultDialogue()
     {
-        if (currentRoomData == null)
-        {
-            Debug.LogWarning("현재 RoomData가 없습니다.");
-            return;
-        }
-
-        // 발전기실에서 전력이 복구된 경우
-        if (currentRoom == RoomType.MansionGeneratorRoom &&
-            mansionPowerRestored)
-        {
-            dialogueText.text =
-                "* 발전기가 일정한 소음을 내며 작동하고 있다.\n" +
-                "* 천장의 조명이 밝게 켜져 있다.";
-
-            return;
-        }
-
-        // 그 외에는 기존 RoomData의 기본 대사 출력
-        dialogueText.text = currentRoomData.defaultDialogue;
+        roomViewController.ShowDefaultDialogue(
+            currentRoomData, dialogueText,
+            currentRoom == RoomType.MansionGeneratorRoom,
+            mansionPowerRestored);
     }
 
     private void OnEnable()
@@ -779,6 +692,11 @@ public class RoomManager : MonoBehaviour
     // 이벤트 처리 책임을 전용 컴포넌트에 위임한다. 기존 Inspector 필드는 유지.
     private void Awake()
     {
+        if (roomViewController == null)
+            roomViewController = GetComponent<RoomViewController>();
+        if (roomViewController == null)
+            roomViewController = gameObject.AddComponent<RoomViewController>();
+
         if (mazeGamblerEvent == null)
             mazeGamblerEvent = GetComponent<MazeGamblerEvent>();
         if (mazeGamblerEvent == null)
@@ -788,6 +706,11 @@ public class RoomManager : MonoBehaviour
             mazeEventManager = GetComponent<MazeEventManager>();
         if (mazeEventManager == null)
             mazeEventManager = gameObject.AddComponent<MazeEventManager>();
+
+        if (mazeEndingController == null)
+            mazeEndingController = GetComponent<MazeEndingController>();
+        if (mazeEndingController == null)
+            mazeEndingController = gameObject.AddComponent<MazeEndingController>();
 
         if (mansionEventManager == null)
             mansionEventManager = GetComponent<MansionEventManager>();
@@ -1494,79 +1417,11 @@ public class RoomManager : MonoBehaviour
             return;
         }
 
-        leftButton.SetActive(false);
-        frontButton.SetActive(false);
-        rightButton.SetActive(false);
-        doorButton.SetActive(false);
-        backButton.SetActive(false);
-
-        // 사진 조사 버튼 초기화
-        if(houseInspectButton != null)
-        {
-            houseInspectButton.SetActive(false);
-        }
-
-        // 현재 장소가 저택인가?
-        bool isMansion =
-            currentRoom == RoomType.BeyondDoor ||
-            currentRoom == RoomType.MansionStudy ||
-            currentRoom == RoomType.MansionBasementEntrance ||
-            currentRoom == RoomType.UpstairsLanding ||
-            currentRoom == RoomType.MansionHallway ||
-            currentRoom == RoomType.MansionBathroom ||
-            currentRoom == RoomType.MansionGeneratorRoom ||
-            currentRoom == RoomType.MansionExitDoor;
-
-        if (yunaImage != null)
-        {
-            yunaImage.SetActive(!isMansion);
-
-            Debug.Log(
-                "현재 장소: " + currentRoom +
-                " / 저택 여부: " + isMansion +
-                " / 유나 이미지 활성화: " + yunaImage.activeSelf
-            );
-        }
-        else
-        {
-            Debug.LogWarning("Yuna Image가 Inspector에 연결되지 않았습니다.");
-        }
-
-        // 저택에서는 대사를 흰색으로 표시
-        if (dialogueText != null)
-        {
-            dialogueText.color = isMansion
-                ? Color.white
-                : originalDialogueColor;
-        }
-
-        if (uiLayout != null)
-        {
-            uiLayout.ApplyLayout(isMansion);
-
-            uiLayout.ResetBackButtonLabel();
-
-            if (currentRoom == RoomType.BeyondDoor)
-            {
-                uiLayout.ApplyLivingRoomLayout();
-            }
-            else if (currentRoom == RoomType.MansionStudy)
-            {
-                uiLayout.ApplyStudyLayout();
-            }
-            else if (currentRoom == RoomType.MansionBathroom)
-            {
-                uiLayout.ApplyBathroomLayout();
-            }
-            else if (currentRoom == RoomType.MansionHallway)
-            {
-                uiLayout.ApplyHallwayLayout();
-            }
-            else if (currentRoom == RoomType.UpstairsLanding)
-            {
-                uiLayout.ApplyUpstairsLandingLayout();
-            }
-        }
+        roomViewController.PrepareRoomView(
+            currentRoom,
+            leftButton, frontButton, rightButton, doorButton, backButton,
+            houseInspectButton, yunaImage, dialogueText,
+            originalDialogueColor, uiLayout);
 
         switch (currentRoom)
         {
@@ -2269,204 +2124,71 @@ public class RoomManager : MonoBehaviour
 
     private void StartMazeBossEncounter()
     {
-        // 보스 이벤트가 이미 시작되었다면 중복 실행 방지
-        if (mazeBossEventStarted)
-            return;
-
-        if (battleManager == null || dialogueManager == null)
+        if (mazeBossEventStarted || mazeEndingController == null) return;
+        if (mazeEndingController.PlayBossIntroduction(
+            dialogueManager, battleManager, progressionData,
+            leftButton, frontButton, rightButton, backButton))
         {
-            Debug.LogError("보스 이벤트에 필요한 매니저가 없습니다.");
-            return;
+            mazeBossEventStarted = true;
         }
-
-        mazeBossEventStarted = true;
-
-        // 보스 등장 중 이동 불가
-        leftButton.SetActive(false);
-        frontButton.SetActive(false);
-        rightButton.SetActive(false);
-        backButton.SetActive(false);
-
-        dialogueManager.StartDialogue(
-            GetConfiguredDialogue(progressionData != null ? progressionData.bossIntroductionDialogues : null,
-                new string[]
-            {
-                "* 미궁의 끝에 거대한 철문이 나타났다.",
-                "유나: 저기가... 출구인가?",
-                "* 하지만 철문 앞에는 거대한 형체가 서 있었다.",
-                "* 그것은 마치 누군가의 접근을 기다리고 있었던 것처럼 움직이지 않았다.",
-                "유나: 당신이 이 미궁의 수호자야...?",
-                "* 수호자가 천천히 유나를 향해 돌아섰다.",
-                "* 미궁의 최종 보스가 나타났다!"
-            }),
-            () =>
-            {
-                battleManager.StartBattle();
-            }
-        );
     }
+
     public void OnMazeBossVictory()
     {
-        if (currentRoom != RoomType.MazeBossRoom)
-            return;
-
-        if (mazeBossDefeated)
-            return;
-
+        if (currentRoom != RoomType.MazeBossRoom || mazeBossDefeated) return;
         mazeBossDefeated = true;
-
-        // 철문 앞으로 이동
-        currentRoom = GetConfiguredDestination(progressionData != null ? progressionData.mazeExitRoom : null, RoomType.MazeExit);
+        currentRoom = GetConfiguredDestination(
+            progressionData != null ? progressionData.mazeExitRoom : null, RoomType.MazeExit);
         ShowRoom();
-
-        // 승리 대사 중 철문 열기 버튼 숨기기
-        frontButton.SetActive(false);
-
-        // 승리 대사를 한 문장씩 출력
-        dialogueManager.StartDialogue(
-            GetConfiguredDialogue(progressionData != null ? progressionData.bossVictoryDialogues : null,
-                new string[]
+        if (mazeEndingController == null) return;
+        mazeEndingController.PlayBossVictory(dialogueManager, progressionData, frontButton, () =>
+        {
+            if (currentRoom == RoomType.MazeExit && !mazeExitDoorOpened)
             {
-            "* 미궁의 수호자가 마침내 무너졌다.",
-            "유나: \"하아... 드디어 쓰러뜨렸어.\"",
-            "* 미궁을 뒤덮었던 불길한 기운이 사라졌다.",
-            "* 유나는 숨을 고른 뒤 거대한 철문 앞으로 다가갔다.",
-            "유나: \"이 문을 열면... 정말 밖으로 나갈 수 있는 걸까?\""
-            }),
-            () =>
-            {
-                // 대사가 끝나면 철문 열기 버튼 표시
-                if (currentRoom == RoomType.MazeExit &&
-                    !mazeExitDoorOpened)
-                {
-                    frontButton.SetActive(true);
-                    SetMazeButtonLabel(frontButton, "철문 열기");
-                }
+                frontButton.SetActive(true);
+                SetMazeButtonLabel(frontButton, "철문 열기");
             }
-        );
+        });
     }
-
-
 
     private void OpenMazeExitDoor()
     {
-        // 출구가 아니라면 실행하지 않음
-        if (currentRoom != RoomType.MazeExit)
+        if (currentRoom != RoomType.MazeExit || mazeExitDoorOpened || mazeExitDoorOpening || mazeEndingController == null)
             return;
-
-        // 이미 열렸거나 개방 중이라면 실행하지 않음
-        if (mazeExitDoorOpened || mazeExitDoorOpening)
-            return;
-
         mazeExitDoorOpening = true;
-
-        // 대사 중에는 열기 버튼 숨기기
-        frontButton.SetActive(false);
-
-        dialogueManager.StartDialogue(
-            GetConfiguredDialogue(progressionData != null ? progressionData.mazeDoorOpeningDialogues : null,
-                new string[]
-            {
-                "* 유나는 거대한 철문 앞에 섰다.",
-                "유나: \"이 문만 지나가면...\"",
-                "* 유나는 조심스럽게 철문에 손을 가져갔다.",
-                "* 그 순간, 철문 안쪽에서 낮은 진동이 느껴졌다.",
-                "유나: \"어...?\"",
-                "* 쿠구구구궁...",
-                "* 무거운 철문이 천천히 양옆으로 열리기 시작했다.",
-                "* 문 너머는 짙은 안개에 가려져 아무것도 보이지 않는다.",
-                "유나: \"대체... 이 너머에는 뭐가 있는 거지?\""
-            }),
-
-            () =>
-            {
-                mazeExitDoorOpened = true;
-                mazeExitDoorOpening = false;
-
-                ShowRoom();
-
-                dialogueText.text =
-                    "* 열린 철문 너머에서 낯선 기운이 흘러나온다.";
-            }
-        );
+        mazeEndingController.PlayDoorOpening(dialogueManager, progressionData, frontButton, () =>
+        {
+            mazeExitDoorOpened = true;
+            mazeExitDoorOpening = false;
+            ShowRoom();
+            dialogueText.text = "* 열린 철문 너머에서 낯선 기운이 흘러나온다.";
+        });
     }
-
 
     private void PassMazeExitDoor()
     {
-        // 현재 장소가 미궁 출구인지 확인
-        if (currentRoom != RoomType.MazeExit)
+        if (currentRoom != RoomType.MazeExit || !mazeExitDoorOpened || mazeEndingController == null)
             return;
-
-        // 철문이 열리지 않았다면 통과 불가
-        if (!mazeExitDoorOpened)
-            return;
-
-        // 요정이 있는 장소로 이동
-        currentRoom = GetConfiguredDestination(progressionData != null ? progressionData.mazeFairyRoom : null, RoomType.MazeFairyEncounter);
+        currentRoom = GetConfiguredDestination(
+            progressionData != null ? progressionData.mazeFairyRoom : null, RoomType.MazeFairyEncounter);
         ShowRoom();
-
-        // 대사 진행 중 방향 버튼 숨기기
-        leftButton.SetActive(false);
-        frontButton.SetActive(false);
-        rightButton.SetActive(false);
-        backButton.SetActive(false);
-
-        // 철문을 통과한 직후의 대사
-        dialogueManager.StartDialogue(
-            GetConfiguredDialogue(progressionData != null ? progressionData.mazeDoorPassageDialogues : null,
-                new string[]
+        mazeEndingController.PlayDoorPassage(dialogueManager, progressionData,
+            leftButton, frontButton, rightButton, backButton, () =>
+        {
+            if (currentRoom == RoomType.MazeFairyEncounter)
             {
-                "* 유나는 조심스럽게 열린 철문을 통과했다.",
-                "* 차가운 바람이 얼굴을 스쳐 지나간다.",
-                "유나: \"여긴... 어디지?\"",
-                "* 주변은 짙은 안개로 뒤덮여 있다.",
-                "* 그 순간, 안개 너머에서 작은 빛이 반짝였다.",
-                "유나: \"...누구 있어?\""
-            }),
-            () =>
-            {
-                // 마지막 대사가 끝나면 앞으로 버튼 표시
-                if (currentRoom == RoomType.MazeFairyEncounter)
-                {
-                    frontButton.SetActive(true);
-                    SetMazeButtonLabel(frontButton, "앞으로");
-                }
+                frontButton.SetActive(true);
+                SetMazeButtonLabel(frontButton, "앞으로");
             }
-        );
+        });
     }
 
     private void StartFairyEnding()
     {
-        // 엔딩 중복 실행 방지
-        if (fairyEndingStarted)
-            return;
-
+        if (fairyEndingStarted || mazeEndingController == null) return;
         fairyEndingStarted = true;
-
-        // 방향 버튼 숨기기
-        leftButton.SetActive(false);
-        frontButton.SetActive(false);
-        rightButton.SetActive(false);
-        backButton.SetActive(false);
-
-        dialogueManager.StartDialogue(
-            GetConfiguredDialogue(progressionData != null ? progressionData.fairyEndingDialogues : null,
-                new string[]
-            {
-                "* 안개 너머에서 작은 빛이 모습을 드러냈다.",
-                "* 빛 속에는 날개를 가진 요정의 실루엣이 보였다.",
-                "유나: \"당신은... 누구세요?\"",
-                "요정: \"...이정도면 훌륭한데..?\"",
-                "요정: \"....앞날이 어떻게 될진 모르겠지만, 만족해.\"",
-                "요정: \"좋아, 이방인. 따라오라고.\""
-            }),
-            () =>
-            {
-                dialogueText.text =
-                    "OUTSIDE\nTo Be Continued";
-            }
-        );
+        mazeEndingController.PlayFairyEnding(dialogueManager, progressionData,
+            leftButton, frontButton, rightButton, backButton, dialogueText);
     }
 
     private void CheckMazeEncounter()
@@ -3119,6 +2841,9 @@ public class RoomManager : MonoBehaviour
             return;
         }
 
+        if (mansionEventManager == null || dialogueManager == null)
+            return;
+
         houseInspectPlaying = true;
 
         // 대사 진행 중에는 버튼을 숨긴다.
@@ -3129,25 +2854,8 @@ public class RoomManager : MonoBehaviour
 
         backButton.SetActive(false);
 
-        string[] houseDialogues =
-        {
-            "* 거실 구석에 낡은 사진이 놓여 있다.",
-
-            "유나: ... 이건 뭐지?",
-
-            "* 유나는 먼지가 쌓인 액자를 들어 올렸다.",
-
-            "* 사진 안에는 어떤 가족사진이 있었다.",
-
-            "* 유나가 모르는 사람이었다.",
-
-            "유나: 누구지...?",
-
-            "유나: 더 찾아봐야겠어."
-        };
-
-        dialogueManager.StartDialogue(
-            houseDialogues,
+        mansionEventManager.InspectFamilyPhoto(
+            dialogueManager,
             () =>
             {
                 // 사진 조사 완료
@@ -3358,83 +3066,39 @@ public class RoomManager : MonoBehaviour
         data.mazeExitDoorOpened = mazeExitDoorOpened;
     }
 
-    // 저장·복원을 지원하는 장소인지 확인
+    // 공개 API 유지: SaveManager가 호출하는 기존 메서드 이름은 변경하지 않음.
     public bool CanRestoreSavedRoom(string roomID)
     {
-        if (string.IsNullOrWhiteSpace(roomID))
-            return false;
-
-        if (!System.Enum.TryParse(
-            roomID, true, out RoomType room) ||
-            !System.Enum.IsDefined(typeof(RoomType), room))
-            return false;
-
-        if (FindRoomData(room) == null)
-            return false;
-
-        switch (room)
-        {
-            case RoomType.ForestPath:
-            case RoomType.ForestCrossroad:
-            case RoomType.ForestLeft:
-            case RoomType.OldCabin:
-            case RoomType.ForestDoor:
-            case RoomType.CabinEntrance:
-
-            case RoomType.BeyondDoor:
-            case RoomType.MansionStudy:
-            case RoomType.UpstairsLanding:
-            case RoomType.MansionHallway:
-            case RoomType.MansionBathroom:
-            case RoomType.MansionBasementEntrance:
-            case RoomType.MansionGeneratorRoom:
-
-            case RoomType.MazeEntrance:
-                return true;
-
-            default:
-                return false;
-        }
+        return RoomSavePolicy.CanRestoreRoom(roomID,
+            id => System.Enum.TryParse(id, true, out RoomType room) &&
+                  System.Enum.IsDefined(typeof(RoomType), room) &&
+                  FindRoomData(room) != null);
     }
 
-    // 지금 저장해도 되는지 확인
     public bool CanSaveGame()
     {
-        if (!CanRestoreSavedRoom(currentRoom.ToString()))
-            return false;
+        bool inBattle = battleManager != null &&
+                        (battleManager.isBattleActive || battleManager.isGameOver);
+        bool eventInProgress = crossroadClueEventPlaying ||
+            beyondDoorStoryPlaying || houseInspectPlaying ||
+            mansionItemInspectPlaying || fuseInspectPlaying ||
+            generatorRepairPlaying || generatorDoorOpening || dataInspectPlaying;
 
-        if (battleManager != null &&
-            (battleManager.isBattleActive ||
-             battleManager.isGameOver))
-            return false;
-
-        // 진행 중인 주요 스토리 이벤트 차단
-        if (crossroadClueEventPlaying ||
-            beyondDoorStoryPlaying ||
-            houseInspectPlaying ||
-            mansionItemInspectPlaying ||
-            fuseInspectPlaying ||
-            generatorRepairPlaying ||
-            generatorDoorOpening ||
-            dataInspectPlaying)
-            return false;
-
-        return true;
+        return RoomSavePolicy.CanSave(
+            currentRoom.ToString(), CanRestoreSavedRoom, inBattle, eventInProgress);
     }
-
-
 
     public bool RestoreRoomState(SaveDto data)
     {
-        if (!CanRestoreSavedRoom(data.roomID))
-        {
-            Debug.LogWarning("복원을 지원하지 않는 장소입니다.");
-            return false;
-        }
-
         if (data == null)
         {
             Debug.LogWarning("복원할 데이터가 없습니다.");
+            return false;
+        }
+
+        if (!CanRestoreSavedRoom(data.roomID))
+        {
+            Debug.LogWarning("복원을 지원하지 않는 장소입니다.");
             return false;
         }
 
