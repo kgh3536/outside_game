@@ -3058,7 +3058,7 @@ public class RoomManager : MonoBehaviour
 
         // 공통 조사 완료 기록
         data.completedInspectActions =
-            new List<string>(completedInspectActions);
+            RoomStateValidationService.CopyInspectActions(completedInspectActions);
 
         // 미궁 진행 기록
         data.mazeBossDefeated = mazeBossDefeated;
@@ -3090,49 +3090,33 @@ public class RoomManager : MonoBehaviour
 
     public bool RestoreRoomState(SaveDto data)
     {
-        if (data == null)
+        if (!RoomStateValidationService.TryValidate(
+                data,
+                CanRestoreSavedRoom,
+                roomID =>
+                {
+                    if (!System.Enum.TryParse(roomID, true, out RoomType parsedRoom) ||
+                        !System.Enum.IsDefined(typeof(RoomType), parsedRoom))
+                        return false;
+
+                    return FindRoomData(parsedRoom) != null;
+                },
+                roomID =>
+                {
+                    if (!System.Enum.TryParse(roomID, true, out RoomType parsedRoom))
+                        return true;
+
+                    return parsedRoom == RoomType.MazeExploration ||
+                           parsedRoom == RoomType.MazeBossRoom ||
+                           parsedRoom == RoomType.MazeFairyEncounter;
+                },
+                out string validationError))
         {
-            Debug.LogWarning("복원할 데이터가 없습니다.");
+            Debug.LogWarning(validationError);
             return false;
         }
 
-        if (!CanRestoreSavedRoom(data.roomID))
-        {
-            Debug.LogWarning("복원을 지원하지 않는 장소입니다.");
-            return false;
-        }
-
-        // 1. 저장한 장소가 실제로 존재하는지 확인
-        if (!System.Enum.TryParse(
-                data.roomID, true, out RoomType savedRoom) ||
-            !System.Enum.IsDefined(typeof(RoomType), savedRoom))
-        {
-            Debug.LogWarning("잘못된 저장 장소: " + data.roomID);
-            return false;
-        }
-
-        // 2. 해당 장소의 RoomData 확인
-        if (FindRoomData(savedRoom) == null)
-        {
-            Debug.LogWarning("RoomData가 없는 장소입니다: " + savedRoom);
-            return false;
-        }
-
-        // 3. 현재 저장 시스템에서 지원하지 않는 장소 차단
-        if (savedRoom == RoomType.MazeExploration ||
-            savedRoom == RoomType.MazeBossRoom ||
-            savedRoom == RoomType.MazeFairyEncounter)
-        {
-            Debug.LogWarning("현재 복원을 지원하지 않는 장소입니다.");
-            return false;
-        }
-
-        // 4. 조사 기록 검사
-        if (data.completedInspectActions == null)
-        {
-            Debug.LogWarning("조사 기록이 없습니다.");
-            return false;
-        }
+        System.Enum.TryParse(data.roomID, true, out RoomType savedRoom);
 
         // 5. 숲 진행 상태 복원
         cabinClueFound = data.cabinClueFound;
@@ -3164,7 +3148,7 @@ public class RoomManager : MonoBehaviour
 
         // 7. 조사 완료 기록 복원
         completedInspectActions =
-            new HashSet<string>(data.completedInspectActions);
+            RoomStateValidationService.RestoreInspectActions(data.completedInspectActions);
 
         // 8. 미궁 진행 상태 복원
         mazeBossDefeated = data.mazeBossDefeated;
