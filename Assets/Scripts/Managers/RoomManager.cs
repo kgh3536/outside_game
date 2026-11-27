@@ -3022,48 +3022,33 @@ public class RoomManager : MonoBehaviour
     }
 
 
+    // SaveManager가 호출하는 기존 API를 그대로 유지합니다.
     public void CaptureRoomState(SaveDto data)
     {
-        if (data == null)
-            return;
+        if (data == null) return;
 
-        // 현재 장소
-        data.roomID = currentRoom.ToString();
-
-        // 숲 진행 기록
-        data.cabinClueFound = cabinClueFound;
-        data.crossroadClueEventCompleted =
-            crossroadClueEventCompleted;
-        data.foggyStoryCompleted = foggyStoryCompleted;
-        data.forestDoorOpened = forestDoorOpened;
-        data.returnCharmGiven = returnCharmGiven;
-
-        // 저택 진행 기록
-        data.beyondDoorStoryCompleted =
-            beyondDoorStoryCompleted;
-        data.beyondDoorReturnAttempted =
-            beyondDoorReturnAttempted;
-
-        data.houseClueFound = houseClueFound;
-        data.mansionStudyVisited = mansionStudyVisited;
-        data.mansionBathroomVisited =
-            mansionBathroomVisited;
-
-        data.bathroomHealCollected =
-            bathroomHealCollected;
-        data.spareFuseCollected = spareFuseCollected;
-
-        data.generatorDoorOpened = generatorDoorOpened;
-        data.mansionPowerRestored = mansionPowerRestored;
-
-        // 공통 조사 완료 기록
-        data.completedInspectActions =
-            RoomStateValidationService.CopyInspectActions(completedInspectActions);
-
-        // 미궁 진행 기록
-        data.mazeBossDefeated = mazeBossDefeated;
-        data.mazeBossEventStarted = mazeBossEventStarted;
-        data.mazeExitDoorOpened = mazeExitDoorOpened;
+        RoomStateTransferService.Capture(data, new RoomStateTransferService.Snapshot
+        {
+            roomID = currentRoom.ToString(),
+            cabinClueFound = cabinClueFound,
+            crossroadClueEventCompleted = crossroadClueEventCompleted,
+            foggyStoryCompleted = foggyStoryCompleted,
+            forestDoorOpened = forestDoorOpened,
+            returnCharmGiven = returnCharmGiven,
+            beyondDoorStoryCompleted = beyondDoorStoryCompleted,
+            beyondDoorReturnAttempted = beyondDoorReturnAttempted,
+            houseClueFound = houseClueFound,
+            mansionStudyVisited = mansionStudyVisited,
+            mansionBathroomVisited = mansionBathroomVisited,
+            bathroomHealCollected = bathroomHealCollected,
+            spareFuseCollected = spareFuseCollected,
+            generatorDoorOpened = generatorDoorOpened,
+            mansionPowerRestored = mansionPowerRestored,
+            mazeBossDefeated = mazeBossDefeated,
+            mazeBossEventStarted = mazeBossEventStarted,
+            mazeExitDoorOpened = mazeExitDoorOpened,
+            completedInspectActions = completedInspectActions
+        });
     }
 
     // 공개 API 유지: SaveManager가 호출하는 기존 메서드 이름은 변경하지 않음.
@@ -3117,43 +3102,27 @@ public class RoomManager : MonoBehaviour
         }
 
         System.Enum.TryParse(data.roomID, true, out RoomType savedRoom);
+        RoomStateTransferService.Snapshot state = RoomStateTransferService.Read(data);
 
-        // 5. 숲 진행 상태 복원
-        cabinClueFound = data.cabinClueFound;
-
-        crossroadClueEventCompleted =
-            data.crossroadClueEventCompleted;
-
-        foggyStoryCompleted = data.foggyStoryCompleted;
-        forestDoorOpened = data.forestDoorOpened;
-        returnCharmGiven = data.returnCharmGiven;
-
-        // 6. 저택 진행 상태 복원
-        beyondDoorStoryCompleted =
-            data.beyondDoorStoryCompleted;
-
-        beyondDoorReturnAttempted =
-            data.beyondDoorReturnAttempted;
-
-        houseClueFound = data.houseClueFound;
-
-        mansionStudyVisited = data.mansionStudyVisited;
-        mansionBathroomVisited = data.mansionBathroomVisited;
-
-        bathroomHealCollected = data.bathroomHealCollected;
-        spareFuseCollected = data.spareFuseCollected;
-
-        generatorDoorOpened = data.generatorDoorOpened;
-        mansionPowerRestored = data.mansionPowerRestored;
-
-        // 7. 조사 완료 기록 복원
-        completedInspectActions =
-            RoomStateValidationService.RestoreInspectActions(data.completedInspectActions);
-
-        // 8. 미궁 진행 상태 복원
-        mazeBossDefeated = data.mazeBossDefeated;
-        mazeBossEventStarted = data.mazeBossEventStarted;
-        mazeExitDoorOpened = data.mazeExitDoorOpened;
+        // 영속 진행 상태를 복원합니다. 저장 파일의 필드 매핑은 서비스가 담당합니다.
+        cabinClueFound = state.cabinClueFound;
+        crossroadClueEventCompleted = state.crossroadClueEventCompleted;
+        foggyStoryCompleted = state.foggyStoryCompleted;
+        forestDoorOpened = state.forestDoorOpened;
+        returnCharmGiven = state.returnCharmGiven;
+        beyondDoorStoryCompleted = state.beyondDoorStoryCompleted;
+        beyondDoorReturnAttempted = state.beyondDoorReturnAttempted;
+        houseClueFound = state.houseClueFound;
+        mansionStudyVisited = state.mansionStudyVisited;
+        mansionBathroomVisited = state.mansionBathroomVisited;
+        bathroomHealCollected = state.bathroomHealCollected;
+        spareFuseCollected = state.spareFuseCollected;
+        generatorDoorOpened = state.generatorDoorOpened;
+        mansionPowerRestored = state.mansionPowerRestored;
+        mazeBossDefeated = state.mazeBossDefeated;
+        mazeBossEventStarted = state.mazeBossEventStarted;
+        mazeExitDoorOpened = state.mazeExitDoorOpened;
+        completedInspectActions = state.completedInspectActions;
 
         // 9. 진행 중인 임시 이벤트 상태 초기화
         crossroadClueEventPlaying = false;
