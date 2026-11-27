@@ -1581,7 +1581,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Ver. 0.13.0
+  m_text: Ver. 0.14.1
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 1154d9d7a3b3eee47a9dfe79586270aa, type: 2}
   m_sharedMaterial: {fileID: 4011178645841295479, guid: 1154d9d7a3b3eee47a9dfe79586270aa, type: 2}
@@ -1883,6 +1883,7 @@ MonoBehaviour:
   mazeBGM: {fileID: 8300000, guid: fad86e38880f7fb4fb957155b2026dea, type: 3}
   battleBGM: {fileID: 8300000, guid: 9a3d4cda9d0406340b2a3bcf445d6771, type: 3}
   bossBGM: {fileID: 8300000, guid: df51f545f72bb804bbebb0e85fb05f57, type: 3}
+  gameOverBGM: {fileID: 0}
 --- !u!4 &1944102696
 Transform:
   m_ObjectHideFlags: 0
