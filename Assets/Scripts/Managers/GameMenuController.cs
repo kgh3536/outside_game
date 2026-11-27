@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.InputSystem;
 using TMPro;
 
@@ -10,6 +10,10 @@ public class GameMenuController : MonoBehaviour
     [Header("기존 인벤토리")]
     public GameObject inventoryPanel;
     public InventoryUI inventoryUI;
+
+    [Header("키 조작 안내")]
+    [SerializeField] 
+    private TMP_Text bottomHelpText;
 
     [Header("캐릭터 선택")]
     public GameObject characterTargetButton;
@@ -41,6 +45,11 @@ public class GameMenuController : MonoBehaviour
     [SerializeField]
     private GameObject pausePanel;
 
+    [Header("대사 진행 버튼")]
+    [SerializeField] private GameObject nextButton;
+
+    private bool nextButtonWasActive = false;
+
 
     // 메뉴 대사창
     public TMP_Text menuDialogueText;
@@ -58,6 +67,19 @@ public class GameMenuController : MonoBehaviour
 
     // 회복 아이템의 사용 대상을 선택 중인지 확인
     private bool isChoosingHealTarget = false;
+    private string pendingHealingItem = "반창고";
+
+    [Header("메뉴 선택 안내 (선택)")]
+    [SerializeField] private TMP_Text selectionGuideText;
+
+    private void ShowSelectionGuide(string message)
+    {
+        if (selectionGuideText != null)
+        {
+            selectionGuideText.gameObject.SetActive(!string.IsNullOrEmpty(message));
+            selectionGuideText.text = message;
+        }
+    }
 
 
     private void Start()
@@ -122,9 +144,13 @@ public class GameMenuController : MonoBehaviour
                 return;
             }
 
-            if (cPressed || xPressed)
+            if (xPressed)
             {
                 CloseMenu();
+            }
+            else if (cPressed)
+            {
+                BackToGameMenu();
             }
 
             return;
@@ -203,13 +229,23 @@ public class GameMenuController : MonoBehaviour
                 "* X키로 나갈 수 있습니다.";
         }
 
+        // Next 버튼의 기존 활성 상태 저장
+        if (nextButton != null)
+        {
+            nextButtonWasActive = nextButton.activeSelf;
+            nextButton.SetActive(false);
+        }
+
         // 메뉴 열기
         gameMenuPanel.SetActive(true);
         isMenuOpen = true;
+        ShowSelectionGuide("");
 
         // 게임 일시정지
         Time.timeScale = 0f;
 
+        // 기본 게임 메뉴 키 안내 표시
+        UpdateBottomHelp(false);
     }
 
     public void OpenSettingsMenu()
@@ -270,6 +306,8 @@ public class GameMenuController : MonoBehaviour
 
         // 아직 메뉴가 열려 있으므로 게임 일시정지 유지
         Time.timeScale = 0f;
+
+        UpdateBottomHelp(false);
     }
 
     // 게임 화면으로 돌아가기
@@ -278,6 +316,8 @@ public class GameMenuController : MonoBehaviour
         Debug.Log("[메뉴 닫기] CloseMenu 호출됨");
 
         isChoosingHealTarget = false;
+        pendingHealingItem = "반창고";
+        ShowSelectionGuide("");
 
         if (!isMenuOpen)
             return;
@@ -337,8 +377,94 @@ public class GameMenuController : MonoBehaviour
 
         // 게임 시간 복구
         Time.timeScale = previousTimeScale;
+
+        // 게임 메뉴 종료 후 Next 버튼 상태 복원
+        if (nextButton != null)
+        {
+            nextButton.SetActive(nextButtonWasActive);
+        }
     }
 
+
+    // C 키 또는 하위 화면의 '돌아가기' 버튼에 연결
+    public void BackToGameMenu()
+    {
+        if (!isMenuOpen || isPauseSubmenuOpen)
+            return;
+
+        bool isInventoryOpen = inventoryPanel != null &&
+                               inventoryPanel.activeInHierarchy;
+
+        bool isStatusOpen = statusContentPanel != null &&
+                            statusContentPanel.activeInHierarchy;
+
+        bool isTargetSelecting = characterTargetButton != null &&
+                                 characterTargetButton.activeInHierarchy;
+
+        // 1. 인벤토리가 열려 있다면 인벤토리 닫기
+        if (isInventoryOpen)
+        {
+            if (inventoryUI != null)
+                inventoryUI.CloseInventory();
+            else
+                inventoryPanel.SetActive(false);
+
+            ResetSubmenu();
+            return;
+        }
+
+        // 2. 스테이터스 정보가 표시 중이라면 정보창 닫기
+        if (isStatusOpen)
+        {
+            statusContentPanel.SetActive(false);
+
+            ResetSubmenu();
+            return;
+        }
+
+        // 3. 캐릭터 선택 중이라면 선택 상태 종료
+        if (isTargetSelecting || isChoosingHealTarget)
+        {
+            ResetSubmenu();
+            return;
+        }
+
+        // 4. 하위 메뉴가 아니라면 게임 메뉴 닫기
+        CloseMenu();
+    }
+
+    private void ResetSubmenu()
+    {
+        // 캐릭터 선택 버튼 숨기기
+        if (characterTargetButton != null)
+            characterTargetButton.SetActive(false);
+
+        // 스테이터스 정보창 숨기기
+        if (statusContentPanel != null)
+            statusContentPanel.SetActive(false);
+
+        // 선택 상태 초기화
+        isChoosingHealTarget = false;
+        pendingHealingItem = "반창고";
+
+        // 선택 안내 숨기기
+        ShowSelectionGuide("");
+
+        // 게임 메뉴 유지
+        if (gameMenuPanel != null)
+            gameMenuPanel.SetActive(true);
+
+        // 기본 메뉴 대사 복원
+        if (menuDialogueText != null)
+        {
+            menuDialogueText.text =
+                "* 메뉴를 선택해주십시오.\n" +
+                "* C키: 이전 / X키: 게임으로 돌아가기";
+        }
+
+        // 기본 게임 메뉴 키 안내 복원
+        UpdateBottomHelp(false);
+    }
 
     // 메뉴에서 인벤토리 열기
     public void OpenInventoryFromMenu()
@@ -382,6 +508,9 @@ public class GameMenuController : MonoBehaviour
         // 기존 인벤토리 열기
         inventoryUI.OpenInventory();
 
+        // 인벤토리 키 안내 표시
+        UpdateBottomHelp(true);
+
         Debug.Log(
             "[인벤토리] 패널 활성 상태: " +
             inventoryPanel.activeInHierarchy
@@ -420,9 +549,13 @@ public class GameMenuController : MonoBehaviour
 
         // 회복 대상 선택 상태로 변경
         isChoosingHealTarget = true;
+        pendingHealingItem = "반창고";
 
         // 유나 선택 버튼 활성화
         characterTargetButton.SetActive(true);
+        ShowSelectionGuide("유나를 선택하세요 (C: 돌아가기)");
+
+        UpdateBottomHelp(true);
 
         // 안내 문구
         if (menuDialogueText != null)
@@ -430,6 +563,27 @@ public class GameMenuController : MonoBehaviour
             menuDialogueText.text =
                 "* 반창고를 사용할 캐릭터를 선택하세요.";
         }
+    }
+
+    public void BeginPotionTargetSelection()
+    {
+        if (!isMenuOpen || characterTargetButton == null)
+            return;
+
+        if (inventoryPanel != null && inventoryPanel.activeInHierarchy)
+        {
+            if (inventoryUI != null) inventoryUI.CloseInventory();
+            else inventoryPanel.SetActive(false);
+        }
+        if (statusContentPanel != null) statusContentPanel.SetActive(false);
+        isChoosingHealTarget = true;
+        pendingHealingItem = "회복 물약";
+        characterTargetButton.SetActive(true);
+        ShowSelectionGuide("유나를 선택하세요 (C: 돌아가기)");
+        UpdateBottomHelp(true);
+
+        if (menuDialogueText != null)
+            menuDialogueText.text = "* 회복 물약을 사용할 캐릭터를 선택하세요.";
     }
 
     public void OpenStatusSelection()
@@ -467,6 +621,9 @@ public class GameMenuController : MonoBehaviour
         }
 
         // 안내 대사 출력
+        ShowSelectionGuide("유나를 선택하세요 (C: 돌아가기)");
+        UpdateBottomHelp(true);
+
         if (menuDialogueText != null)
         {
             menuDialogueText.text =
@@ -489,15 +646,18 @@ public class GameMenuController : MonoBehaviour
             if (characterTargetButton != null)
                 characterTargetButton.SetActive(false);
 
-            // 유나에게 반창고 사용
+            // 인벤토리에서 선택한 회복 아이템을 유나에게 사용
+            string itemUsed = pendingHealingItem;
             bool used = inventoryUI != null &&
-                        inventoryUI.ApplyBandageToYuna();
+                        inventoryUI.ApplyHealingItemToYuna(itemUsed);
+            ShowSelectionGuide("");
+            UpdateBottomHelp(false);
 
             if (menuDialogueText != null)
             {
                 menuDialogueText.text = used
-                    ? "* 유나가 반창고를 사용했다."
-                    : "* 반창고를 사용할 수 없습니다.";
+                    ? $"* 유나가 {itemUsed}을(를) 사용했다."
+                    : $"* {itemUsed}을(를) 사용할 수 없습니다.";
             }
 
             return;
@@ -537,6 +697,9 @@ public class GameMenuController : MonoBehaviour
 
         // 상세 정보 패널 활성화
         statusContentPanel.SetActive(true);
+        statusContentPanel.transform.SetAsLastSibling();
+        ShowSelectionGuide("C: 돌아가기 / X: 게임으로 돌아가기");
+        UpdateBottomHelp(true);
 
         if (menuDialogueText != null)
         {
@@ -614,4 +777,18 @@ public class GameMenuController : MonoBehaviour
         }
     }
 
+    private void UpdateBottomHelp(bool isSubMenu)
+    {
+        if (bottomHelpText == null)
+        {
+            Debug.LogWarning("[메뉴] Bottom Help Text가 연결되지 않았습니다.");
+            return;
+        }
+
+        bottomHelpText.text = isSubMenu
+            ? "C : 이전 메뉴 / X : 게임으로 돌아가기"
+            : "C / X : 게임으로 돌아가기";
+
+        Debug.Log("[메뉴] 키 안내 변경: " + bottomHelpText.text);
+    }
 }

@@ -258,7 +258,11 @@ public class RoomManager : MonoBehaviour
     [Range(0f, 1f)]
     [SerializeField]
     private float mazeTrapDodgeChance = 0.3f;
-     
+
+    [Header("미궁 추가 전투 확률")]
+    [SerializeField, Range(0f, 1f)]
+    private float mazeExtraBattleChance = 0.25f;
+
     private bool mazeBossEventStarted = false;
 
     // 최종 보스 처치 여부
@@ -299,6 +303,9 @@ public class RoomManager : MonoBehaviour
     private readonly Dictionary<CanvasGroup, DialogueButtonState>
         dialogueButtonStates =
         new Dictionary<CanvasGroup, DialogueButtonState>();
+
+    [Header("장소별 BGM")]
+    [SerializeField] private RoomBGMController roomBGMController;
 
 
     // 배경들
@@ -1417,6 +1424,10 @@ public class RoomManager : MonoBehaviour
             return;
         }
 
+        // 현재 장소에 맞는 BGM 적용
+        if (roomBGMController != null)
+            roomBGMController.ApplyRoomBGM(currentRoom);
+
         roomViewController.PrepareRoomView(
             currentRoom,
             leftButton, frontButton, rightButton, doorButton, backButton,
@@ -2203,9 +2214,14 @@ public class RoomManager : MonoBehaviour
         if (battleManager != null && battleManager.isGameOver)
             return;
 
-        // 기존 EncounterManager로 무작위 결과 판정
-        EncounterManager.EncounterType result =
-            encounterManager.CheckEncounter();
+        EncounterManager.EncounterType result = encounterManager.CheckEncounter();
+
+        // 기존 판정에서 이벤트가 없으면 추가 전투 판정
+        if (result == EncounterManager.EncounterType.None &&
+            Random.value < mazeExtraBattleChance)
+        {
+            result = EncounterManager.EncounterType.Enemy;
+        }
 
         // 아무 이벤트도 발생하지 않은 경우
         if (result == EncounterManager.EncounterType.None)
@@ -2260,6 +2276,14 @@ public class RoomManager : MonoBehaviour
                             },
                             () =>
                             {
+                                // 함정으로 HP가 0이 되었다면 게임오버
+                                if (playerStatus.currentHP <= 0)
+                                {
+                                    battleManager.CheckPlayerGameOver();
+                                    return;
+                                }
+
+                                // 살아 있을 때만 탐색 버튼 복구
                                 FinishMazeEncounter();
                             }
                         );
@@ -2646,6 +2670,14 @@ public class RoomManager : MonoBehaviour
                 },
                 () =>
                 {
+                    // 함정으로 HP가 0이 되었다면 게임오버
+                    if (playerStatus.currentHP <= 0)
+                    {
+                        battleManager.CheckPlayerGameOver();
+                        return;
+                    }
+
+                    // 살아 있을 때만 탐색 버튼 복구
                     frontButton.SetActive(true);
                 }
             );

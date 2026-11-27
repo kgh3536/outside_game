@@ -20,6 +20,9 @@ public class AudioManager : MonoBehaviour
     public AudioClip battleBGM;
     public AudioClip bossBGM;
 
+    [Header("게임오버 BGM")]
+    public AudioClip gameOverBGM;
+
     public void PlaySFX(AudioClip clip)
     {
         if (sfxSource == null || clip == null)
@@ -40,6 +43,11 @@ public class AudioManager : MonoBehaviour
 
     public void PlayPlayerHit()
     {
+        Debug.Log(
+            "[SFX] 플레이어 피격 효과음 호출",
+            this
+        );
+
         PlaySFX(playerHit);
     }
 
@@ -64,11 +72,6 @@ public class AudioManager : MonoBehaviour
         bgmSource.clip = clip;
         bgmSource.loop = true;
         bgmSource.Play();
-    }
-
-    private void Start()
-    {
-        PlayForestBGM();
     }
 
     public void PlayForestBGM()
@@ -96,6 +99,17 @@ public class AudioManager : MonoBehaviour
         PlayBGM(bossBGM);
     }
 
+    public void PlayGameOverBGM()
+    {
+        PlayBGM(gameOverBGM);
+
+        if (bgmSource != null)
+        {
+            bgmSource.loop = false;
+        }
+    }
+
+
     public void StopBGM()
     {
         if (bgmSource != null)
@@ -111,8 +125,6 @@ public class AudioManager : MonoBehaviour
 
         PlayerPrefs.SetFloat("BGMVolume", volume);
         PlayerPrefs.Save();
-
-        Debug.Log("[볼륨 저장] BGM: " + volume);
     }
 
     public void SetSFXVolume(float volume)
@@ -124,31 +136,22 @@ public class AudioManager : MonoBehaviour
 
         PlayerPrefs.SetFloat("SFXVolume", volume);
         PlayerPrefs.Save();
-
-        Debug.Log("[볼륨 저장] SFX: " + volume);
     }
 
     private void Awake()
     {
-        float bgmVolume =
-            PlayerPrefs.GetFloat("BGMVolume", 0.3f);
+        // BGM과 SFX가 같은 AudioSource를 사용하는지 확인
+        if (bgmSource != null &&
+            sfxSource != null &&
+            bgmSource == sfxSource)
+        {
+            Debug.LogError(
+                "[AudioManager] BGM과 SFX가 동일한 AudioSource에 연결되어 있습니다!",
+                this
+            );
+        }
 
-        float sfxVolume =
-            PlayerPrefs.GetFloat("SFXVolume", 0.7f);
-
-        if (bgmSource != null)
-            bgmSource.volume = bgmVolume;
-
-        if (sfxSource != null)
-            sfxSource.volume = sfxVolume;
-
-        Debug.Log(
-            "[볼륨 불러오기] 씬: " +
-            UnityEngine.SceneManagement.SceneManager.GetActiveScene().name +
-            " / BGM: " + bgmVolume +
-            " / SFX: " + sfxVolume
-        );
-
+        // 저장된 볼륨 적용
         LoadVolumeSettings();
     }
 

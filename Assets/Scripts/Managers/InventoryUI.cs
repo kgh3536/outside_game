@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
@@ -28,6 +28,9 @@ public class InventoryUI : MonoBehaviour
     public Sprite oldDaggerSprite;
     public Sprite returnAmuletSprite;
     public Sprite bandageSprite;
+    public Sprite spareFuseSprite;
+    public Sprite healPotionSprite;
+    public Sprite generatorKeySprite;
 
     [Header("인벤토리 열림 중 잠글 버튼")]
     public UnityEngine.UI.Button[] buttonsToLock;
@@ -41,6 +44,7 @@ public class InventoryUI : MonoBehaviour
 
     private void LockButtons()
     {
+        if (buttonsToLock == null) return;
         previousInteractableStates = new bool[buttonsToLock.Length];
 
         for(int i = 0; i < buttonsToLock.Length; i++)
@@ -58,7 +62,7 @@ public class InventoryUI : MonoBehaviour
 
     private void UnlockButtons()
     {
-        if(previousInteractableStates == null)
+        if(previousInteractableStates == null || buttonsToLock == null)
         {
             return;
         }
@@ -85,7 +89,7 @@ public class InventoryUI : MonoBehaviour
         LockButtons();
 
         selectedItemName = "";
-        useItemButton.SetActive(false);
+        if (useItemButton != null) useItemButton.SetActive(false);
 
         inventoryPanel.SetActive(true);
 
@@ -109,6 +113,7 @@ public class InventoryUI : MonoBehaviour
         {
             Destroy(child.gameObject);
         }
+        // 목록 스크롤은 ScrollRect / Viewport / Content 설정으로 처리
 
         // 기존 텍스트 목록은 중복 표시하지 않음
         itemListText.text = "";
@@ -185,9 +190,22 @@ public class InventoryUI : MonoBehaviour
 
             case "반창고":
                 itemDescriptionText.text =
-                    "작은 반창고 \n\n" +
-                    "다친 부분을 치료한다. \n" +
-                    "HP 30 회복";
+                    "작은 반창고\n\n다친 부분을 치료한다.\nHP 30 회복";
+                break;
+
+            case "회복 물약":
+                itemDescriptionText.text =
+                    "회복 물약\n\n상처를 완화하는 물약이다.\nHP 10 회복";
+                break;
+
+            case "예비 퓨즈":
+                itemDescriptionText.text =
+                    "예비 퓨즈\n\n저택 발전기 수리에 사용할 수 있는 부품이다.";
+                break;
+
+            case "발전기실 열쇠":
+                itemDescriptionText.text =
+                    "발전기실 열쇠\n\n저택 발전기실의 잠긴 문을 여는 열쇠다.";
                 break;
 
             default:
@@ -196,8 +214,9 @@ public class InventoryUI : MonoBehaviour
                 break;
         }
 
-        // 반창고를 선택했을 때만 사용 버튼 활성화
-        useItemButton.SetActive(itemName == "반창고");
+        // 회복 아이템만 사용 가능. 퀘스트 아이템은 해당 장소에서 사용됨
+        if (useItemButton != null)
+            useItemButton.SetActive(itemName == "반창고" || itemName == "회복 물약");
     }
 
     private Sprite GetItemSprite(string itemName)
@@ -212,6 +231,15 @@ public class InventoryUI : MonoBehaviour
 
             case "반창고":
                 return bandageSprite;
+
+            case "예비 퓨즈":
+                return spareFuseSprite;
+
+            case "회복 물약":
+                return healPotionSprite;
+
+            case "발전기실 열쇠":
+                return generatorKeySprite;
 
             default:
                 return null;
@@ -228,15 +256,13 @@ public class InventoryUI : MonoBehaviour
             return;
         }
 
-        // 반창고를 선택했는지 확인
-        if (selectedItemName != "반창고")
+        if (selectedItemName != "반창고" && selectedItemName != "회복 물약")
             return;
 
         if (inventoryManager == null || playerStatus == null)
             return;
 
-        // 반창고 보유 여부 확인
-        if (!inventoryManager.HasItem("반창고"))
+        if (!inventoryManager.HasItem(selectedItemName))
             return;
 
         // HP가 가득 찼다면 사용하지 않음
@@ -252,61 +278,53 @@ public class InventoryUI : MonoBehaviour
         if (gameMenuController != null &&
             gameMenuController.IsMenuOpen)
         {
-            gameMenuController.BeginHealTargetSelection();
+            if (selectedItemName == "회복 물약")
+                gameMenuController.BeginPotionTargetSelection();
+            else
+                gameMenuController.BeginHealTargetSelection();
             return;
         }
 
         // 기존 독립 인벤토리에서는
         // 현재 사용 기능 유지
-        ApplyBandageToYuna();
+        ApplyHealingItemToYuna(selectedItemName);
     }
 
     public bool ApplyBandageToYuna()
     {
+        return ApplyHealingItemToYuna("반창고");
+    }
+
+    public bool ApplyHealingItemToYuna(string itemName)
+    {
+        if (itemName != "반창고" && itemName != "회복 물약")
+            return false;
+
         if (battleManager != null &&
             battleManager.isBattleActive &&
             !battleManager.CanUseBattleItem)
-        {
             return false;
-        }
 
         if (inventoryManager == null || playerStatus == null)
             return false;
 
-        // 대상 선택 전에는 사용되지 않도록 확인
-        if (selectedItemName != "반창고")
-            return false;
-
-        if (!inventoryManager.HasItem("반창고"))
+        if (selectedItemName != itemName || !inventoryManager.HasItem(itemName))
             return false;
 
         if (playerStatus.currentHP >= playerStatus.maxHP)
             return false;
 
-        // HP 30 회복
-        playerStatus.Heal(30);
+        int healAmount = itemName == "반창고" ? 30 : 10;
+        playerStatus.Heal(healAmount);
+        inventoryManager.RemoveItem(itemName);
+        Debug.Log($"유나에게 {itemName} 사용");
 
-        // 반창고 1개 제거
-        inventoryManager.RemoveItem("반창고");
-
-        Debug.Log("유나에게 반창고를 사용했다.");
-
-        // 선택 초기화
         selectedItemName = "";
+        if (useItemButton != null) useItemButton.SetActive(false);
+        if (inventoryPanel != null && inventoryPanel.activeSelf) CloseInventory();
 
-        if (useItemButton != null)
-            useItemButton.SetActive(false);
-
-        // 인벤토리가 열려 있다면 닫기
-        if (inventoryPanel != null && inventoryPanel.activeSelf)
-            CloseInventory();
-
-        // 전투 중이라면 기존 반격 처리 유지
-        if (battleManager != null &&
-            battleManager.isBattleActive)
-        {
+        if (battleManager != null && battleManager.isBattleActive)
             battleManager.OnItemUsed();
-        }
 
         return true;
     }

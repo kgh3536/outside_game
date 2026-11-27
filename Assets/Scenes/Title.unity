@@ -630,7 +630,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8669089494213199242, guid: 2602026027634a24cae9967c77c3c4f6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 555761569}
   m_SourcePrefab: {fileID: 100100000, guid: 2602026027634a24cae9967c77c3c4f6, type: 3}
 --- !u!224 &555761565 stripped
 RectTransform:
@@ -642,6 +645,20 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 8669089494213199242, guid: 2602026027634a24cae9967c77c3c4f6, type: 3}
   m_PrefabInstance: {fileID: 555761564}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &555761569
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 555761566}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54c9f4aa7ecde6f4fa0ce4e0b9bdd106, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SettingsVolumeUI
+  bgmSlider: {fileID: 567199952}
+  sfxSlider: {fileID: 1273680337}
 --- !u!1 &557220831
 GameObject:
   m_ObjectHideFlags: 0
@@ -775,6 +792,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 557220831}
   m_CullTransparentMesh: 1
+--- !u!114 &567199952 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6054096510576949910, guid: 2602026027634a24cae9967c77c3c4f6, type: 3}
+  m_PrefabInstance: {fileID: 555761564}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -1211,6 +1239,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1273680337 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8846178872043351758, guid: 2602026027634a24cae9967c77c3c4f6, type: 3}
+  m_PrefabInstance: {fileID: 555761564}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!1 &1352707379
 GameObject:
   m_ObjectHideFlags: 0
@@ -1834,16 +1873,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   sfxSource: {fileID: 0}
-  swordSwing: {fileID: 0}
-  enemyHit: {fileID: 0}
-  playerHit: {fileID: 0}
-  enemyDeath: {fileID: 0}
+  swordSwing: {fileID: 8300000, guid: 191fddb9f5aacc0448769091f1aba0c8, type: 3}
+  enemyHit: {fileID: 8300000, guid: ae7fa6aae60193740a7dd0436e9a1cc7, type: 3}
+  playerHit: {fileID: 8300000, guid: ebd21409a7e50dc4eae0d12e15b333a0, type: 3}
+  enemyDeath: {fileID: 8300000, guid: ac68fabe47ca8344bbcddd192c6ff763, type: 3}
   bgmSource: {fileID: 0}
-  forestBGM: {fileID: 0}
-  mansionBGM: {fileID: 0}
-  mazeBGM: {fileID: 0}
-  battleBGM: {fileID: 0}
-  bossBGM: {fileID: 0}
+  forestBGM: {fileID: 8300000, guid: 5dbb94ac0a71cc949b0d6283205e726b, type: 3}
+  mansionBGM: {fileID: 8300000, guid: 1d622680a22f8544fa90b45d80defebe, type: 3}
+  mazeBGM: {fileID: 8300000, guid: fad86e38880f7fb4fb957155b2026dea, type: 3}
+  battleBGM: {fileID: 8300000, guid: 9a3d4cda9d0406340b2a3bcf445d6771, type: 3}
+  bossBGM: {fileID: 8300000, guid: df51f545f72bb804bbebb0e85fb05f57, type: 3}
 --- !u!4 &1944102696
 Transform:
   m_ObjectHideFlags: 0
