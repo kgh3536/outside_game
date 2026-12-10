@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ForestPath
   m_EditorClassIdentifier: Assembly-CSharp::RoomData
   roomID: ForestPath
-  background: {fileID: -1343518637512107228, guid: e1a7d19045ff19b4395c56e30a0c596b, type: 3}
+  background: {fileID: 21300000, guid: e1a7d19045ff19b4395c56e30a0c596b, type: 3}
   alternateBackgruond: {fileID: 0}
   defaultDialogue: "* \uB2F9\uC2E0\uC740 \uC5B4\uB450\uC6B4 \uC232\uAE38\uC5D0 \uC11C \uC788\uB2E4."
   choices:

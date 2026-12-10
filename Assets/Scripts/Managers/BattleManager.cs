@@ -1,7 +1,6 @@
 using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
-using UnityEngine.SceneManagement;
 using System.Collections;
 
 public class BattleManager : MonoBehaviour
@@ -24,19 +23,15 @@ public class BattleManager : MonoBehaviour
     public int enemyCurrentHP;
 
     public int playerAttack = 10;
-    public int enemyAttack = 5;
-
-    [Header("적 공격 데미지 변동폭")]
-    [SerializeField, Range(0, 10)]
-    private int enemyDamageVariance = 2;
-
-    [Header("도망 확률 설정")]
-    [SerializeField, Range(0f, 1f)]
-    private float escapeFailChance = 0.4f;
+    [Tooltip("타락한 나무의 최소 공격 피해")]
+    public int enemyMinAttack = 5;
+    [Tooltip("타락한 나무의 최대 공격 피해 (포함)")]
+    public int enemyAttack = 10;
 
     [Header("최종 보스 설정")]
-    public int bossMaxHP = 60;
-    public int bossAttack = 8;
+    public int bossMaxHP = 90;
+    public int bossMinAttack = 10;
+    public int bossMaxAttack = 20;
 
     [Header("게임 오버 UI")]
     [SerializeField]
@@ -47,19 +42,13 @@ public class BattleManager : MonoBehaviour
     public Sprite corruptedTreeSpiritSprite;
     public Sprite mazeGuardianSprite;
 
-    [Header("길 잃은 망령 설정")]
-    public Sprite lostWraithSprite;
-
-    [SerializeField] private int wraithMaxHP = 25;
-    [SerializeField] private int wraithAttack = 6;
-
-    [SerializeField, Range(0f, 1f)]
-    private float wraithSpawnChance = 0.5f;
-
-    [SerializeField, Range(0f, 1f)]
-    private float wraithDodgeChance = 0.25f;
-
-    private bool isWraithBattle = false;
+    [Header("길 잃은 망령")]
+    public Sprite lostGhostSprite;
+    public int ghostMaxHP = 30;
+    public int ghostMinAttack = 4;
+    public int ghostMaxAttack = 8;
+    [Range(0f, 1f)] public float ghostDodgeChance = 0.2f;
+    [Range(0f, 1f)] public float ghostEscapeFailChance = 0.4f;
 
     [Header("적 피격 모션")]
     public float hitDuration = 0.3f;
@@ -84,6 +73,7 @@ public class BattleManager : MonoBehaviour
 
     // 현재 전투 정보
     private bool isBossBattle = false;
+    private bool isGhostBattle = false;
     private string currentEnemyName;
     private int currentEnemyMaxHP;
     private int currentEnemyAttack;
@@ -95,6 +85,9 @@ public class BattleManager : MonoBehaviour
 
     // 재시작 버튼
     public GameObject restartButton;
+
+    [Header("비동기 씬 전환")]
+    [SerializeField] private SceneTransitionLoader sceneTransitionLoader;
 
     void Start()
     {
@@ -125,31 +118,29 @@ public class BattleManager : MonoBehaviour
             roomManager != null &&
             roomManager.IsMazeBossRoom();
 
-        isWraithBattle = false;
+        // 미궁 일반 인카운터는 타락한 나무 또는 길 잃은 망령(각 50%)
+        isGhostBattle = !isBossBattle && roomManager != null &&
+                        roomManager.IsMazeExploration() && Random.value < 0.5f;
 
         if (isBossBattle)
         {
             currentEnemyName = "미궁의 수호자";
             currentEnemyMaxHP = bossMaxHP;
-            currentEnemyAttack = bossAttack;
+            currentEnemyAttack = bossMinAttack;
         }
-        else if (roomManager != null &&
-                 roomManager.IsMazeExploration() &&
-                 Random.value < wraithSpawnChance)
+        else if (isGhostBattle)
         {
-            // 미궁에서 망령 등장
-            isWraithBattle = true;
-
             currentEnemyName = "길 잃은 망령";
-            currentEnemyMaxHP = wraithMaxHP;
-            currentEnemyAttack = wraithAttack;
+            currentEnemyMaxHP = ghostMaxHP;
+            currentEnemyAttack = Random.Range(
+                Mathf.Min(ghostMinAttack, ghostMaxAttack),
+                Mathf.Max(ghostMinAttack, ghostMaxAttack) + 1);
         }
         else
         {
-            // 기존 일반 몬스터
             currentEnemyName = "타락한 나무";
             currentEnemyMaxHP = enemyMaxHP;
-            currentEnemyAttack = enemyAttack;
+            currentEnemyAttack = enemyMinAttack;
         }
 
         isBattleActive = true;
@@ -193,12 +184,12 @@ public class BattleManager : MonoBehaviour
                 enemyImage.sprite = corruptedTreeSpiritSprite;
                 break;
 
-            case "길 잃은 망령":
-                enemyImage.sprite = lostWraithSprite;
-                break;
-
             case "미궁의 수호자":
                 enemyImage.sprite = mazeGuardianSprite;
+                break;
+
+            case "길 잃은 망령":
+                enemyImage.sprite = lostGhostSprite;
                 break;
 
             default:
@@ -299,29 +290,45 @@ public class BattleManager : MonoBehaviour
         damageFlashImage.color = flashColor;
     }
 
-    private int GetRandomEnemyDamage()
+    // 피해가 발생하는 시점마다 새로 뽑는다. 정수 Random.Range의 상한은 제외되므로 +1.
+    private int RollEnemyAttackDamage()
     {
-        int minDamage = Mathf.Max(
-            1, currentEnemyAttack - enemyDamageVariance
-        );
+        int minDamage;
+        int maxDamage;
 
-        int maxDamage = currentEnemyAttack + enemyDamageVariance;
+        if (isBossBattle)
+        {
+            minDamage = bossMinAttack;
+            maxDamage = bossMaxAttack;
+        }
+        else if (isGhostBattle)
+        {
+            minDamage = ghostMinAttack;
+            maxDamage = ghostMaxAttack;
+        }
+        else
+        {
+            minDamage = enemyMinAttack;
+            maxDamage = enemyAttack;
+        }
 
-        // 정수 Random.Range의 최댓값은 포함되지 않음
-        return Random.Range(minDamage, maxDamage + 1);
+        int lower = Mathf.Max(0, Mathf.Min(minDamage, maxDamage));
+        int upper = Mathf.Max(0, Mathf.Max(minDamage, maxDamage));
+        return Random.Range(lower, upper + 1);
     }
 
-    private IEnumerator EnemyCounterAttack(int finalAttack)
+    private IEnumerator EnemyCounterAttack(int finalAttack, bool attackDodged = false, bool escapeFailed = false)
     {
         isTurnProcessing = true;
 
         // 적 피격 모션 종료까지 대기
         yield return new WaitForSeconds(hitDuration);
 
-        // 적의 랜덤 반격 데미지
-        int randomDamage = GetRandomEnemyDamage();
+        // 적 종류와 관계없이 반격할 때마다 랜덤 피해 계산
+        currentEnemyAttack = RollEnemyAttackDamage();
 
-        playerStatus.TakeDamage(randomDamage);
+        // 적의 반격
+        playerStatus.TakeDamage(currentEnemyAttack);
 
         // 화면 붉은 점멸
         yield return new WaitForSeconds(damageFlashDuration);
@@ -335,10 +342,13 @@ public class BattleManager : MonoBehaviour
         }
 
         dialogueText.text =
-            "* 유나가 " + finalAttack +
-            "의 피해를 주었다!\n" +
-            "* " + currentEnemyName + "가 " +
-            randomDamage +
+            (escapeFailed
+                ? "* 길 잃은 망령에게서 도망치지 못했다!\n"
+                : attackDodged
+                    ? "* 길 잃은 망령이 공격을 회피했다!\n"
+                    : "* 유나가 " + finalAttack + "의 피해를 주었다!\n") +
+            "* " + currentEnemyName + "이/(가) " +
+            currentEnemyAttack +
             "의 피해로 반격했다!";
 
         isTurnProcessing = false;
@@ -395,7 +405,7 @@ public class BattleManager : MonoBehaviour
         // 현재 전투 정보 저장
         bool bossVictory = isBossBattle;
         string defeatedEnemyName = currentEnemyName;
-        
+
         if (audioManager != null)
         {
             audioManager.PlayEnemyDeath();
@@ -405,8 +415,7 @@ public class BattleManager : MonoBehaviour
         yield return StartCoroutine(EnemyDeathMotion());
 
         // 경험치 지급
-        int gainedExp = bossVictory ? 30 :
-                isWraithBattle ? 12 : 10;
+        int gainedExp = bossVictory ? 30 : 10;
 
         if (playerStatus != null)
         {
@@ -415,7 +424,7 @@ public class BattleManager : MonoBehaviour
 
         // 기존 전투 종료 처리
         EndBattle(
-            "* " + defeatedEnemyName + "를 쓰러뜨렸다!"
+            "* " + defeatedEnemyName + "을/(를) 쓰러뜨렸다!"
         );
 
         // 보스 승리 시 기존 미궁 진행 처리
@@ -450,25 +459,19 @@ public class BattleManager : MonoBehaviour
             return;
 
         // 레벨에 따른 공격력 계산
-        int levelBonus = (playerStatus.playerLevel - 1) * 2;
+        int levelBonus = (playerStatus.playerLevel - 1) * 5;
         int finalAttack = playerAttack + levelBonus;
 
         // 공격 전 HP 저장 (테스트용)
         int previousEnemyHP = enemyCurrentHP;
 
-        // 길 잃은 망령의 공격 회피 판정
-        if (isWraithBattle && Random.value < wraithDodgeChance)
+        // 망령의 회피 판정: 회피하면 피해를 받지 않고 반격
+        if (isGhostBattle && Random.value < ghostDodgeChance)
         {
             if (audioManager != null)
                 audioManager.PlaySwordSwing();
 
-            dialogueText.text =
-                "* 유나가 검을 휘둘렀다!\n" +
-                "* 길 잃은 망령이 공격을 회피했다!";
-
-            // 공격이 빗나가도 적은 반격
-            StartCoroutine(EnemyCounterAttack(0));
-
+            StartCoroutine(EnemyCounterAttack(0, true));
             return;
         }
 
@@ -520,13 +523,18 @@ public class BattleManager : MonoBehaviour
         // 적의 공격 전 잠시 대기
         yield return new WaitForSeconds(0.4f);
 
-        int randomDamage = GetRandomEnemyDamage();
+        // 방어 턴에서도 이번 공격의 피해를 새로 뽑음
+        currentEnemyAttack = RollEnemyAttackDamage();
 
+        // 적의 공격 피해 50% 감소 (소수점 올림)
         int reducedDamage =
-            Mathf.CeilToInt(randomDamage * 0.5f);
+            Mathf.CeilToInt(currentEnemyAttack * 0.5f);
 
         // 플레이어에게 피해 적용
         playerStatus.TakeDamage(reducedDamage);
+
+        // 기존 피격 효과 재사용
+        yield return StartCoroutine(PlayerDamageFlash());
 
         // HP가 0이 되면 게임 오버
         if (playerStatus.currentHP <= 0)
@@ -565,10 +573,12 @@ public class BattleManager : MonoBehaviour
         // 반격 전 잠시 대기
         yield return new WaitForSeconds(0.4f);
 
-        int randomDamage = GetRandomEnemyDamage();
+        // 아이템 사용 후 반격도 매번 랜덤 피해
+        currentEnemyAttack = RollEnemyAttackDamage();
+        playerStatus.TakeDamage(currentEnemyAttack);
 
-        playerStatus.TakeDamage(randomDamage);
-
+        // 기존 피격 연출 재사용
+        yield return StartCoroutine(PlayerDamageFlash());
 
         if (playerStatus.currentHP <= 0)
         {
@@ -579,22 +589,11 @@ public class BattleManager : MonoBehaviour
 
         dialogueText.text =
             "* 유나는 반창고를 사용했다!\n" +
-            "* " + currentEnemyName + "가 " +
+            "* " + currentEnemyName + "이/(가) " +
             currentEnemyAttack + "의 피해로 반격했다.";
 
         // 여기서 다음 턴 시작
         isTurnProcessing = false;
-    }
-
-    public void CheckPlayerGameOver()
-    {
-        if (isGameOver || playerStatus == null)
-            return;
-
-        if (playerStatus.currentHP <= 0)
-        {
-            LoseBattle();
-        }
     }
 
 
@@ -603,12 +602,6 @@ public class BattleManager : MonoBehaviour
         isBattleActive = false;
         isGameOver = true;
         isBossBattle = false;
-
-        // 게임오버 음악 재생
-        if (audioManager != null)
-        {
-            audioManager.PlayGameOverBGM();
-        }
 
         // 전투 UI 숨기기
         attackButton.SetActive(false);
@@ -643,18 +636,29 @@ public class BattleManager : MonoBehaviour
         }
     }
 
+    // 함정 등 전투 외 피해로 HP가 0이 된 경우에도 게임오버 처리
+    public void CheckPlayerGameOver()
+    {
+        if (playerStatus == null || playerStatus.currentHP > 0 || isGameOver)
+            return;
+
+        LoseBattle();
+    }
+
     public void RestartGame()
     {
+        if (sceneTransitionLoader == null)
+        {
+            Debug.LogError("SceneTransitionLoader가 연결되지 않았습니다.");
+            return;
+        }
 
-        SceneManager.LoadScene(
-            SceneManager.GetActiveScene().buildIndex
-        );
+        sceneTransitionLoader.ReloadCurrentScene();
     }
 
     public void RunAway()
     {
-        if (!isBattleActive || isGameOver ||
-            isBattleEnding || isTurnProcessing)
+        if (!isBattleActive || isGameOver || isBattleEnding || isTurnProcessing)
             return;
 
         // 보스전에서는 도망 불가
@@ -667,54 +671,18 @@ public class BattleManager : MonoBehaviour
             return;
         }
 
-        // 도망 실패 판정 (40%)
-        if (Random.value < escapeFailChance)
+        // 망령전은 40% 확률로 도망에 실패하고 반격을 받음
+        if (isGhostBattle && Random.value < ghostEscapeFailChance)
         {
-            // 중복 입력 방지
-            isTurnProcessing = true;
-
-            StartCoroutine(EscapeFailure());
+            dialogueText.text = "* 길 잃은 망령에게서 도망치지 못했다!";
+            StartCoroutine(EnemyCounterAttack(0, false, true));
             return;
         }
 
-        // 도망 성공 (60%)
+        // 일반 몬스터에게서는 도망 가능
         EndBattle(
-            "* " + currentEnemyName + "에게서 도망쳤다!"
+            "* " + currentEnemyName + "에게서 도망쳤다."
         );
-    }
-
-    private IEnumerator EscapeFailure()
-    {
-        // 도망 실패 메시지
-        dialogueText.text =
-            "* 도망치려고 했지만 실패했다!\n" +
-            "* " + currentEnemyName + "가 공격을 준비한다!";
-
-        // 잠시 대기
-        yield return new WaitForSeconds(0.5f);
-
-        // 적 반격 데미지
-        int damage = GetRandomEnemyDamage();
-
-        // HP 감소
-        // 기존 OnDamaged 이벤트로 피격음과 점멸 효과 실행
-        playerStatus.TakeDamage(damage);
-
-        // HP가 0이면 게임 오버
-        if (playerStatus.currentHP <= 0)
-        {
-            isTurnProcessing = false;
-            LoseBattle();
-            yield break;
-        }
-
-        dialogueText.text =
-            "* 도망에 실패했다!\n" +
-            "* " + currentEnemyName + "의 공격으로 " +
-            damage + "의 피해를 입었다!";
-
-        // 다음 턴 진행 가능
-        isTurnProcessing = false;
     }
 
     void EndBattle(string message)
@@ -742,6 +710,7 @@ public class BattleManager : MonoBehaviour
         }
 
         isBossBattle = false;
+        isGhostBattle = false;
     }
 
     public bool CanUseBattleItem

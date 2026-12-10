@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: CabinEntrance
   m_EditorClassIdentifier: Assembly-CSharp::RoomData
   roomID: CabinEntrance
-  background: {fileID: -1507865677235214345, guid: 1187c839bda21bb42b14b29d16349932, type: 3}
+  background: {fileID: 21300000, guid: 1187c839bda21bb42b14b29d16349932, type: 3}
   alternateBackgruond: {fileID: 0}
   defaultDialogue: "* \uC624\uB450\uB9C9 \uC548\uC740 \uC801\uB9C9\uD558\uB2E4."
   choices:

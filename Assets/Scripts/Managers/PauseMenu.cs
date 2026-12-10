@@ -25,12 +25,8 @@ public class PauseMenu : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        if (pausePanel != null)
-            pausePanel.SetActive(false);
-
-        if (settingsPanel != null)
-            settingsPanel.SetActive(false);
-
+        // PausePanel이 처음 활성화될 때 Start()가 실행될 수도 있으므로
+        // 여기서 패널을 비활성화하지 않는다.
         isPaused = false;
     }
 
@@ -85,14 +81,23 @@ public class PauseMenu : MonoBehaviour
 
     public void OpenSettings()
     {
-        if (pausePanel == null ||
-            !pausePanel.activeInHierarchy ||
-            settingsPanel == null)
+        if (settingsPanel == null)
         {
+            Debug.LogError("[PauseMenu] SettingsPanel 연결 누락");
+            return;
+        }
+
+        if (pausePanel == null || !pausePanel.activeInHierarchy)
+        {
+            Debug.LogWarning("[PauseMenu] PausePanel이 화면에 표시되지 않습니다.");
             return;
         }
 
         settingsPanel.SetActive(true);
+        // SettingsPanel이 PausePanel과 형제여도 맨 앞으로 표시.
+        settingsPanel.transform.SetAsLastSibling();
+        Time.timeScale = 0f;
+        Debug.Log("[PauseMenu] 음량 설정 화면 열림");
     }
 
     public void CloseSettings()
@@ -101,6 +106,11 @@ public class PauseMenu : MonoBehaviour
             return;
 
         settingsPanel.SetActive(false);
+
+        if (pausePanel != null && pausePanel.activeInHierarchy)
+            pausePanel.transform.SetAsLastSibling();
+
+        Debug.Log("[PauseMenu] 음량 설정 화면 닫힘");
     }
 
 }

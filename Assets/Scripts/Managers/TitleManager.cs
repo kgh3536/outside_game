@@ -1,11 +1,13 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class TitleManager : MonoBehaviour
 {
     // "시작할 게임 씬 이름"
     [SerializeField]
     private string gameSceneName;
+
+    [Header("씬 전환")]
+    [SerializeField] private SceneTransitionLoader sceneTransitionLoader;
 
     // 시작하기 버튼
     public void StartGame()
@@ -22,7 +24,13 @@ public class TitleManager : MonoBehaviour
             return;
         }
 
-        SceneManager.LoadScene(gameSceneName);
+        if (sceneTransitionLoader == null)
+        {
+            Debug.LogError("SceneTransitionLoader가 연결되지 않았습니다.");
+            return;
+        }
+
+        sceneTransitionLoader.TryLoadScene(gameSceneName);
     }
 
     public void ExitGame()

@@ -1,11 +1,13 @@
 
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class TitleContinueController : MonoBehaviour
 {
     [Header("이어하기 설정")]
     [SerializeField] private string gameSceneName = "Game";
+
+    [Header("씬 전환")]
+    [SerializeField] private SceneTransitionLoader sceneTransitionLoader;
 
     // Continue 버튼에서 호출
     public void ContinueGame()
@@ -28,6 +30,15 @@ public class TitleContinueController : MonoBehaviour
             return;
         }
 
+        if (sceneTransitionLoader == null)
+        {
+            Debug.LogError("SceneTransitionLoader가 연결되지 않았습니다.");
+            return;
+        }
+
+        if (sceneTransitionLoader.IsLoading)
+            return;
+
         Debug.Log("저장된 게임을 불러옵니다.");
 
         // 이어하기 요청 기록
@@ -37,6 +48,6 @@ public class TitleContinueController : MonoBehaviour
         Time.timeScale = 1f;
 
         // 게임 씬으로 이동
-        SceneManager.LoadScene(gameSceneName);
+        sceneTransitionLoader.TryLoadScene(gameSceneName);
     }
 }

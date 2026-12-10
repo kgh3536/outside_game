@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoomData
   roomID: MansionHallway
   background: {fileID: 21300000, guid: 82f37c40bb1f615479121a0af677344e, type: 3}
-  alternateBackgruond: {fileID: 0}
+  alternateBackgruond: {fileID: 21300000, guid: d8961c7e602ce104f9f2b484f79edbe1, type: 3}
   defaultDialogue: "* \uAE38\uAC8C \uC774\uC5B4\uC9C4 \uBCF5\uB3C4\uC640 \uC5EC\uB7EC \uAC1C\uC758 \uBB38\uC774 \uBCF4\uC778\uB2E4."
   choices: []
   roomEvent: 0

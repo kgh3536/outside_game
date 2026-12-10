@@ -26,6 +26,31 @@ public class RoomUILayoutController : MonoBehaviour
 
     private Color originalDialogueColor;
 
+    // 버튼을 여러 장소에서 재사용하므로 최초 기본 문구를 기억한다.
+    private string originalFrontButtonLabel;
+    private string originalRightButtonLabel;
+
+    private static string ReadButtonLabel(RectTransform button)
+    {
+        if (button == null) return null;
+        TMP_Text label = button.GetComponentInChildren<TMP_Text>(true);
+        return label != null ? label.text : null;
+    }
+
+    private static void SetButtonLabel(RectTransform button, string value)
+    {
+        if (button == null || value == null) return;
+        TMP_Text label = button.GetComponentInChildren<TMP_Text>(true);
+        if (label != null) label.text = value;
+    }
+
+    private void ResetDirectionButtonLabels()
+    {
+        SetButtonLabel(frontButton, originalFrontButtonLabel);
+        SetButtonLabel(rightButton, "오른쪽으로");
+    }
+
+
     // 공통 조사 버튼
     public RectTransform mansionInspectButton;
 
@@ -76,7 +101,10 @@ public class RoomUILayoutController : MonoBehaviour
         SaveLayout(statusPanel);
         SaveLayout(characterImage);
 
-        if(dialoguePanelImage != null)
+        originalFrontButtonLabel = ReadButtonLabel(frontButton);
+        originalRightButtonLabel = ReadButtonLabel(rightButton);
+
+        if (dialoguePanelImage != null)
         {
             originalDialogueColor = dialoguePanelImage.color;
         }
@@ -91,6 +119,11 @@ public class RoomUILayoutController : MonoBehaviour
     // 장소에 따라 UI 배치 변경
     public void ApplyLayout(bool isMansion)
     {
+        // 먼저 이전 장소의 버튼 문구를 초기화한다.
+        // RoomManager.ShowRoom()에서 2층 계단참 방문 기록은
+        // ShowChoicesFromData() 이후 다시 적용된다.
+        ResetDirectionButtonLabels();
+
         if (!isMansion)
         {
             // 기존 숲 UI 배치 복구
@@ -139,11 +172,11 @@ public class RoomUILayoutController : MonoBehaviour
             0.30f, 0.23f, 0.5f, 0.5f,
             0f, 0f, 180f, 52f);
 
-        
+
         SetPosition(houseInspectButton,
             0.57f, 0.23f, 0.5f, 0.5f,
             0f, 0f, 180f, 52f);
-        
+
 
         SetPosition(inventoryButton,
             0.84f, 0.23f, 0.5f, 0.5f,
@@ -326,9 +359,8 @@ public class RoomUILayoutController : MonoBehaviour
 
             if (frontText != null)
             {
-                frontText.text = studyVisited
-                    ? "서재"
-                    : "???";
+                // 중앙 문은 서재로 연결됨: 방문 전 ???, 방문 후 서재
+                frontText.text = studyVisited ? "서재" : "???";
             }
         }
 
@@ -340,9 +372,8 @@ public class RoomUILayoutController : MonoBehaviour
 
             if (rightText != null)
             {
-                rightText.text = bathroomVisited
-                    ? "화장실"
-                    : "???";
+                // 오른쪽 문은 화장실로 연결됨: 방문 전 ???, 방문 후 화장실
+                rightText.text = bathroomVisited ? "화장실" : "???";
             }
         }
 

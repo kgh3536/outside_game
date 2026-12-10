@@ -63,7 +63,7 @@ public sealed class MazeEndingController : MonoBehaviour
     }
 
     public void PlayFairyEnding(DialogueManager dialogue, OutsideProgressionData data,
-        GameObject left, GameObject front, GameObject right, GameObject back, TMP_Text text)
+        GameObject left, GameObject front, GameObject right, GameObject back, TMP_Text text, System.Action onEndingComplete = null)
     {
         HideDirections(left, front, right, back);
         if (dialogue == null) return;
@@ -71,7 +71,19 @@ public sealed class MazeEndingController : MonoBehaviour
             FALLBACK4), () =>
             {
                 if (text != null) text.text = "OUTSIDE\nTo Be Continued";
+
+                StartCoroutine(ReturnToTitleAfterDelay(onEndingComplete));
             });
+    }
+
+    private System.Collections.IEnumerator ReturnToTitleAfterDelay(
+    System.Action onEndingComplete)
+    {
+        // 엔딩 문구 3초간 표시
+        yield return new WaitForSecondsRealtime(3f);
+
+        // RoomManager에서 전달한 타이틀 이동 함수 실행
+        onEndingComplete?.Invoke();
     }
 
     private static readonly string[] FALLBACK0 = new string[]
