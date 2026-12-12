@@ -1,5 +1,6 @@
-
 using UnityEngine;
+using TMPro;
+using System.Collections;
 
 public class TitleContinueController : MonoBehaviour
 {
@@ -8,6 +9,37 @@ public class TitleContinueController : MonoBehaviour
 
     [Header("씬 전환")]
     [SerializeField] private SceneTransitionLoader sceneTransitionLoader;
+
+    [Header("이어하기 결과 표시")]
+    [SerializeField] private TMP_Text titleStatusText;
+    [SerializeField, Min(0.1f)] private float statusDuration = 2.5f;
+    private Coroutine statusCoroutine;
+
+    private void Start()
+    {
+        if (titleStatusText != null)
+            titleStatusText.text = string.Empty;
+    }
+
+    private void ShowTitleStatus(string message)
+    {
+        if (titleStatusText == null)
+            return;
+
+        if (statusCoroutine != null)
+            StopCoroutine(statusCoroutine);
+
+        titleStatusText.text = message;
+        statusCoroutine = StartCoroutine(ClearTitleStatus());
+    }
+
+    private IEnumerator ClearTitleStatus()
+    {
+        yield return new WaitForSecondsRealtime(statusDuration);
+        if (titleStatusText != null)
+            titleStatusText.text = string.Empty;
+        statusCoroutine = null;
+    }
 
     // Continue 버튼에서 호출
     public void ContinueGame()
@@ -18,6 +50,7 @@ public class TitleContinueController : MonoBehaviour
             Debug.LogWarning(
                 "저장 파일이 없어 이어하기를 할 수 없습니다."
             );
+            ShowTitleStatus("저장 파일이 없습니다.");
             return;
         }
 
